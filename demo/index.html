@@ -1057,6 +1057,7 @@ input,textarea{caret-color:var(--accent)}
 .xhold{font-size:12px;font-weight:600;padding:1px 7px;border-radius:9px;background:var(--fill);color:var(--ink);margin-left:2px}
 #xpSeg{margin:14px 16px 0}
 .xpold{font-size:14px;color:var(--muted);padding:0 4px 8px}
+.xprow .xsug{padding:8px 0 0}#xiSug{padding:10px 20px 0}
 .xbadge{font-family:var(--f-round);font-weight:700;font-size:14px;white-space:nowrap;flex:none}
 /* ===== camera scan / OCR (Dec 2026) ===== */
 .scanrow{display:flex;justify-content:center;margin:-4px 0 6px}
@@ -1076,6 +1077,11 @@ input,textarea{caret-color:var(--accent)}
 .sctext{margin:12px 20px 0;font-size:13px;color:var(--muted)}
 .sctext summary{cursor:pointer;padding:4px 0}
 .sctext pre{white-space:pre-wrap;word-break:break-word;font-size:12px;max-height:180px;overflow:auto;background:var(--fill);border-radius:12px;padding:10px;margin:6px 0 0;color:var(--ink)}
+.sclive{position:relative;height:46vh;max-height:420px;background:#000}
+.sclive video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scguide{position:absolute;left:12%;right:12%;top:44%;height:12%;border:2.5px solid #fff;border-radius:12px;box-shadow:0 0 0 9999px rgba(0,0,0,.45)}
+.scguide span{position:absolute;left:0;right:0;top:calc(100% + 10px);text-align:center;color:#fff;font-size:13px;font-weight:600;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+#scShot{font-size:17px}
 .scfile{position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0}
 .xbadge.red{color:var(--red)}.xbadge.org{color:var(--orange)}.xbadge.grn{color:var(--green)}.xbadge.mut{color:var(--muted);font-weight:500}
 .xpstat{display:flex;gap:8px;margin:14px 16px 0}.xpstat>div{flex:1;background:var(--card);border-radius:18px;padding:11px 12px}
@@ -1318,7 +1324,8 @@ input,textarea{caret-color:var(--accent)}
 <div class="sheet short" id="xItem" role="dialog" aria-modal="true" aria-label="Barang">
   <div class="grab"></div>
   <div class="sbar"><button class="round" data-close>Batal</button><b id="xiTitle">Barang</b><button class="black" id="xiSave">Simpan</button></div>
-  <div class="form"><label><span>Nama</span><input id="xiName" placeholder="Misal: Susu UHT" autocomplete="off" autocapitalize="sentences"></label><label><span>Kedaluwarsa</span><input type="date" id="xiDate" aria-label="Tanggal kedaluwarsa"></label></div>
+  <div class="form"><label><span>Nama</span><input id="xiName" placeholder="Misal: Susu UHT" autocomplete="off" autocapitalize="words"></label><label><span>Kedaluwarsa</span><input type="date" id="xiDate" aria-label="Tanggal kedaluwarsa"></label></div>
+  <div class="sugg" id="xiSug" hidden></div>
   <div class="scanrow"><button type="button" class="scanbtn" id="xiScan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h3l1.8-2.6h6.4L17 8.5h3v10H4z"/><circle cx="12" cy="13.2" r="3.4"/></svg>Scan tanggal di kemasan</button></div>
   <div class="xq" id="xiHold"></div>
   <div class="xq" id="xiQuick"></div>
@@ -1453,12 +1460,16 @@ input,textarea{caret-color:var(--accent)}
 <div class="sheet stack" id="scan" role="dialog" aria-modal="true" aria-label="Scan">
   <div class="grab"></div>
   <div class="sbar"><button class="round" data-back="scan">Batal</button><b id="scTitle">Scan</b><button class="black" id="scUse">Pakai</button></div>
-  <div class="scwrap nodrag" id="scWrap"><canvas id="scCv" width="10" height="10"></canvas><div class="scbox" id="scBox" hidden></div></div>
+  <div class="scwrap nodrag" id="scWrap"><canvas id="scCv" width="10" height="10"></canvas><div class="scbox" id="scBox" hidden></div>
+    <div class="sclive" id="scLive" hidden><video id="scVid" playsinline muted autoplay></video><div class="scguide" id="scGuide"><span>Arahkan tanggal ke dalam kotak</span></div></div></div>
+  <div class="btns" id="scLiveBtns" hidden><button class="black" id="scShot">Ambil</button><button class="white" id="scGal">Dari galeri</button></div>
   <div class="scprog" id="scProg" hidden><span id="scProgT">Membaca…</span><i><b id="scProgB"></b></i></div>
   <div class="scmsg" id="scMsg"></div>
+  <div class="form" id="scNameF"><label><span>Nama barang</span><input id="scName" placeholder="(opsional)" autocomplete="off" autocapitalize="words"></label></div>
+  <div class="xq" id="scNameC"></div>
   <div class="form"><label id="scDateRow"><span>Kedaluwarsa</span><input type="date" id="scDate" aria-label="Tanggal kedaluwarsa"></label><label id="scAmtRow"><span>Total</span><input id="scAmt" inputmode="numeric" placeholder="Rp 0" aria-label="Total"></label></div>
   <div class="xq" id="scCands"></div>
-  <div class="btns"><button class="white" id="scRot">↻ Putar foto</button><button class="white" id="scAgain">Foto lagi</button></div>
+  <div class="btns" id="scStillBtns"><button class="white" id="scRot">↻ Putar foto</button><button class="white" id="scAgain">Foto lagi</button></div>
   <details class="sctext"><summary>Teks yang terbaca</summary><pre id="scTxt" class="nt"></pre></details>
   <div class="foot">Dibaca di HP ini saja, fotonya tidak dikirim ke mana pun. Pertama kali perlu internet sebentar untuk mengunduh pembaca teks (±5 MB), setelah itu tersimpan.</div>
 </div>
@@ -3073,6 +3084,13 @@ $('saveEntry').onclick=function(){
 function xpHolderLbl(h){h=h||'both';return h==='both'?'Berdua':h===S.me?'Punyaku':'Punya '+(S.me==='innamul'?S.partnerName:'Suami')}
 function xpHoldBtns(attr,cur){var other=S.me==='innamul'?'putri':'innamul';return '<span class="xql">Punya</span>'+[['both','Berdua'],[S.me,'Aku'],[other,S.me==='innamul'?S.partnerName:'Suami']].map(function(o){return '<button type="button" '+attr(o[0])+' aria-pressed="'+((cur||'both')===o[0])+'">'+esc(o[1])+'</button>'}).join('')}
 var xpFilter='all';
+/* item names (Dec 2026, Pribiwi): Each Word Capitalised, and names typed before come back as suggestions */
+function xpCap(n){return String(n||'').trim().replace(/\s+/g,' ').replace(/(^|\s)(\S)/g,function(_,a,b){return a+b.toUpperCase()})}
+function xpNames(){var seen={},out=[];function add(x){x=xpCap(x);var k=x.toLowerCase();if(x&&!seen[k]){seen[k]=1;out.push(x)}}
+  try{(JSON.parse(localStorage.getItem('ek_xpnames')||'[]')).forEach(add)}catch(e){}
+  (S.items||[]).slice().sort(function(a,b){return String(b.created_at||b.expires).localeCompare(String(a.created_at||a.expires))}).forEach(function(i){add(i.name)});return out}
+function xpRemember(n){n=xpCap(n);if(!n)return;try{var L=JSON.parse(localStorage.getItem('ek_xpnames')||'[]').filter(function(x){return String(x).toLowerCase()!==n.toLowerCase()});L.unshift(n);localStorage.setItem('ek_xpnames',JSON.stringify(L.slice(0,300)))}catch(e){}}
+function xpSugHtml(q,attr){if(!String(q||'').trim())return '';return sugMatch(xpNames(),q,6).map(function(x){return '<button type="button" class="pchip nt" '+attr+'="'+esc(x)+'">'+esc(x)+'</button>'}).join('')}
 var XQ=[['3 hari',3],['1 minggu',7],['2 minggu',14],['1 bulan','1m'],['3 bulan','3m'],['6 bulan','6m'],['1 tahun','12m']],xpShowDone=false,xiCur=null;
 function ymdOf(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
 function xqDate(k){var d=new Date(S.today+'T00:00:00');if(typeof k==='string')d.setMonth(d.getMonth()+parseInt(k,10));else d.setDate(d.getDate()+k);return ymdOf(d)}
@@ -3109,7 +3127,7 @@ function drawXp(){var F=function(i){return xpFilter==='all'||(i.holder||'both')=
   html+='<div class="foot">Barang muncul di Beranda mulai 3 hari sebelum kedaluwarsa. Ketuk barang untuk menandai terpakai atau dibuang.</div>';
   $('xpBody').innerHTML=html}
 function openItem(id){var it=id?(S.items||[]).filter(function(x){return x.id===id})[0]:null;xiCur=it||null;
-  $('xiTitle').textContent=it?'Barang':'Barang baru';$('xiName').value=it?it.name:'';$('xiDate').value=it?it.expires:'';xiHold=it?(it.holder||'both'):(xpFilter!=='all'?xpFilter:'both');drawXiHold();drawXiQuick();
+  $('xiTitle').textContent=it?'Barang':'Barang baru';$('xiSug').hidden=true;$('xiName').value=it?it.name:'';$('xiDate').value=it?it.expires:'';xiHold=it?(it.holder||'both'):(xpFilter!=='all'?xpFilter:'both');drawXiHold();drawXiQuick();
   var info='';if(it){var e=it.entry_id&&findEntry(it.entry_id);if(e)info='Dari catatan '+e.label+' · Rp '+rp(e.amount)+' · '+dshort(e.date);else if(it.owner!==S.me)info='Dicatat '+S.partnerName;
     if(it.status)info=(it.status==='used'?'✓ Terpakai':'🗑 Dibuang')+' '+dshort(it.done_date)+(info?' · '+info:'')}
   $('xiInfo').hidden=!info;$('xiInfo').textContent=info;
@@ -3120,18 +3138,21 @@ var xiHold='both';
 function drawXiHold(){$('xiHold').innerHTML=xpHoldBtns(function(h){return 'data-xih="'+h+'"'},xiHold)}
 function drawXiQuick(){var v=$('xiDate').value;$('xiQuick').innerHTML=XQ.map(function(q){var d=xqDate(q[1]);return '<button type="button" data-xiq="'+d+'" aria-pressed="'+(v===d)+'">'+q[0]+'</button>'}).join('')}
 $('xiDate').addEventListener('change',drawXiQuick);
-$('xiSave').onclick=function(){var n=$('xiName').value.trim(),d=$('xiDate').value;if(!n){toast('Isi nama barangnya',true);return}if(!d){toast('Pilih tanggal kedaluwarsa',true);return}
+$('xiName').addEventListener('input',function(){var h=xpSugHtml(this.value,'data-xisg');$('xiSug').innerHTML=h;$('xiSug').hidden=!h});
+$('xiName').addEventListener('blur',function(){setTimeout(function(){$('xiSug').hidden=true},250)});
+$('xiSug').addEventListener('click',function(e){var b=e.target.closest('[data-xisg]');if(!b)return;$('xiName').value=b.dataset.xisg;$('xiSug').hidden=true});
+$('xiSave').onclick=function(){var n=xpCap($('xiName').value),d=$('xiDate').value;if(n)xpRemember(n);if(!n){toast('Isi nama barangnya',true);return}if(!d){toast('Pilih tanggal kedaluwarsa',true);return}
   if(xiCur){xiCur.name=n;xiCur.expires=d;xiCur.holder=xiHold;enqueue('editItem',{id:xiCur.id,name:n,expires:d,holder:xiHold});closeAll();renderXp();showTick('Diubah',n+' · '+dshort(d))}
   else{xpSave('',[{name:n,expires:d,holder:xiHold}]);closeAll();showTick('Tersimpan',n+' · '+dshort(d))}};
 function xpSetStatus(st){var it=xiCur;if(!it)return;it.status=st;it.done_date=st?S.today:'';if(st==='deleted')S.items=(S.items||[]).filter(function(x){return x!==it});
   enqueue('setItemStatus',{id:it.id,status:st,date:S.today});closeAll();renderXp();
   showTick({used:'Terpakai',thrown:'Dibuang',deleted:'Dihapus','':'Dikembalikan'}[st],it.name)}
-function xpSave(entryId,list){if(!list||!list.length)return;var items=list.map(function(x){return {cid:newId(),name:x.name,expires:x.expires,holder:x.holder||'both',entry_id:entryId||''}});
+function xpSave(entryId,list){if(!list||!list.length)return;list.forEach(function(x){x.name=xpCap(x.name);xpRemember(x.name)});var items=list.map(function(x){return {cid:newId(),name:x.name,expires:x.expires,holder:x.holder||'both',entry_id:entryId||''}});
   S.items=S.items||[];items.forEach(function(x){S.items.push({id:x.cid,owner:S.me,name:x.name,expires:x.expires,holder:x.holder,status:'',done_date:'',entry_id:x.entry_id})});
   enqueue('addItems',{entry_id:entryId||'',items:items});renderXp()}
 /* add form rows (Keluar only): name + date + quick dates; nothing is required — empty rows are skipped */
 function drawXpRows(){var box=$('xpRows');if(!box)return;form.xp=form.xp||[];
-  box.innerHTML=form.xp.map(function(x,i){return '<div class="xprow"><div class="xr1"><input data-xpn="'+i+'" value="'+esc(x.name)+'" placeholder="Nama barang, misal: Susu UHT" autocomplete="off" autocapitalize="sentences" enterkeyhint="done"><button type="button" class="xdel" data-xpdel="'+i+'" aria-label="Hapus barang">×</button></div>'+
+  box.innerHTML=form.xp.map(function(x,i){return '<div class="xprow"><div class="xr1"><input data-xpn="'+i+'" value="'+esc(x.name)+'" placeholder="Nama barang, misal: Susu UHT" autocomplete="off" autocapitalize="words" enterkeyhint="done"><button type="button" class="xdel" data-xpdel="'+i+'" aria-label="Hapus barang">×</button></div><div class="sugg xsug" data-xpsug="'+i+'" hidden></div>'+
     '<div class="xr1" style="margin-top:8px"><span class="xdl">Kedaluwarsa</span><button type="button" class="xcam" data-xpscan="'+i+'" aria-label="Scan tanggal di kemasan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h3l1.8-2.6h6.4L17 8.5h3v10H4z"/><circle cx="12" cy="13.2" r="3.4"/></svg></button><input type="date" data-xpd="'+i+'" value="'+esc(x.expires)+'" aria-label="Tanggal kedaluwarsa"></div>'+
     '<div class="xq">'+XQ.map(function(q){var d=xqDate(q[1]);return '<button type="button" data-xpq="'+i+'|'+d+'" aria-pressed="'+(x.expires===d)+'">'+q[0]+'</button>'}).join('')+'</div>'+
     '<div class="xq">'+xpHoldBtns(function(h){return 'data-xph="'+i+'|'+h+'"'},x.holder)+'</div></div>'}).join('');
@@ -3139,16 +3160,20 @@ function drawXpRows(){var box=$('xpRows');if(!box)return;form.xp=form.xp||[];
   old.innerHTML=L.length?'Sudah dicatat: '+L.map(function(x){return '<span class="nt">'+esc(x.name)+'</span> ('+dshort(x.expires)+')'}).join(', '):''}
 function xpSync(){(form.xp||[]).forEach(function(x,i){var n=document.querySelector('[data-xpn="'+i+'"]'),d=document.querySelector('[data-xpd="'+i+'"]');if(n)x.name=n.value;if(d)x.expires=d.value})}
 function xpCollect(){if(form.type!=='expense')return [];xpSync();var out=[];
-  for(var i=0;i<(form.xp||[]).length;i++){var x=form.xp[i],n=String(x.name||'').trim();if(!n&&!x.expires)continue;
+  for(var i=0;i<(form.xp||[]).length;i++){var x=form.xp[i],n=xpCap(x.name);if(!n&&!x.expires)continue;
     if(!n){toast('Isi nama barangnya',true);return false}if(!x.expires){toast('Pilih tanggal kedaluwarsa untuk '+n,true);return false}out.push({name:n,expires:x.expires,holder:x.holder||'both'})}
   return out}
 $('xpAdd').onclick=function(){xpSync();form.xp.push({name:'',expires:''});drawXpRows();var ins=document.querySelectorAll('[data-xpn]');if(ins.length)ins[ins.length-1].focus()};
 $('xpRows').addEventListener('click',function(e){var g;
   if((g=e.target.closest('[data-xpdel]'))){xpSync();form.xp.splice(+g.dataset.xpdel,1);drawXpRows();return}
-  if((g=e.target.closest('[data-xpscan]'))){xpSync();var si=+g.dataset.xpscan;scanStart('date',function(d){xpSync();if(form.xp[si]){form.xp[si].expires=d;drawXpRows()}});return}
+  if((g=e.target.closest('[data-xsg]'))){var sb=g.closest('[data-xpsug]'),si2=+sb.dataset.xpsug,inp=document.querySelector('[data-xpn="'+si2+'"]');if(inp)inp.value=g.dataset.xsg;sb.hidden=true;xpSync();return}
+  if((g=e.target.closest('[data-xpscan]'))){xpSync();var si=+g.dataset.xpscan;scanStart('date',function(d,n){xpSync();if(form.xp[si]){form.xp[si].expires=d;if(n)form.xp[si].name=n;drawXpRows()}},(form.xp[si]||{}).name);return}
   if((g=e.target.closest('[data-xph]'))){xpSync();var h=g.dataset.xph.split('|');form.xp[+h[0]].holder=h[1];drawXpRows();return}
   if((g=e.target.closest('[data-xpq]'))){xpSync();var k=g.dataset.xpq.split('|');form.xp[+k[0]].expires=k[1];drawXpRows()}});
-$('xpRows').addEventListener('change',function(e){if(e.target.dataset.xpd!=null){xpSync();drawXpRows()}});
+$('xpRows').addEventListener('change',function(e){if(e.target.dataset.xpd!=null){xpSync();var i=e.target.dataset.xpd,v=e.target.value;
+  document.querySelectorAll('[data-xpq^="'+i+'|"]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.xpq===i+'|'+v)})}});
+$('xpRows').addEventListener('input',function(e){var i=e.target.dataset.xpn;if(i==null)return;var box=document.querySelector('[data-xpsug="'+i+'"]');if(!box)return;var h=xpSugHtml(e.target.value,'data-xsg');box.innerHTML=h;box.hidden=!h});
+$('xpRows').addEventListener('focusout',function(e){var i=e.target.dataset.xpn;if(i==null)return;setTimeout(function(){var box=document.querySelector('[data-xpsug="'+i+'"]');if(box)box.hidden=true},250)});
 $('delEntry').onclick=function(){if(!editId)return;var id=editId;closeAll();quickDelete(id)};
 /* ======================= camera scan (Dec 2026): on-device OCR =======================
    Pribiwi (5 Dec): no AI/vision API. The photo is read on the phone by Tesseract.js (WebAssembly).
@@ -3169,8 +3194,8 @@ var OCR_MON=[['JANUARI',1],['JANUARY',1],['JAN',1],['FEBRUARI',2],['FEBRUARY',2]
   ['MEI',5],['MAY',5],['JUNI',6],['JUNE',6],['JUN',6],['JULI',7],['JULY',7],['JUL',7],['AGUSTUS',8],['AUGUST',8],['AGU',8],['AGS',8],['AGT',8],['AUG',8],
   ['SEPTEMBER',9],['SEPT',9],['SEP',9],['OKTOBER',10],['OCTOBER',10],['OKT',10],['OCT',10],['NOVEMBER',11],['NOPEMBER',11],['NOV',11],['NOP',11],
   ['DESEMBER',12],['DECEMBER',12],['DES',12],['DEC',12]];
-var OCR_EXP=/(EXP|EKSP|E\.?\s?D\b|E\/D|\bBB\b|BBE|B\.B\b|BEST\s*BEFORE|BEST\s*BY|BEST\s*IF|USE\s*BY|KADALUARSA|KEDALUWARSA|KADALUWARSA|KEDALUARSA|BAIK\s*DIGUNAKAN|SEBELUM|EXPIRY|EXPIRES|EXPIRE|VALID|BERLAKU)/;
-var OCR_MFG=/(MFG|MFD|MFT|PROD|DIPRODUKSI|MANUF|\bPRD\b|\bPD\b|\bMF\b|\bMD\b|DIBUAT|MADE\s*ON|PACKED|PKD)/;
+var OCR_EXP=/(EXP|EKSP|\bXP\b|\bEXF|E\.?\s?D\b|E\/D|\bBB\b|BBE|B\.B\b|BEST\s*BEFORE|BEST\s*BY|BEST\s*IF|USE\s*BY|KADALUARSA|KEDALUWARSA|KADALUWARSA|KEDALUARSA|BAIK\s*DIGUNAKAN|SEBELUM|EXPIRY|EXPIRES|EXPIRE|VALID|BERLAKU)/;
+var OCR_MFG=/(MFG|MFD|MFT|MEG|\bHEC\b|PROD|DIPRODUKSI|MANUF|\bPRD\b|\bPD\b|\bMF\b|\bMD\b|DIBUAT|MADE\s*ON|PACKED|PKD)/;
 function ocrYmd(y,m,d){return y+'-'+('0'+m).slice(-2)+'-'+('0'+d).slice(-2)}
 function ocrValid(y,m,d){if(m<1||m>12||d<1)return false;return d<=new Date(y,m,0).getDate()}
 function ocrDates(text,today){
@@ -3218,6 +3243,15 @@ function ocrDates(text,today){
     else if(/^20/.test(s6))add(s6.slice(0,4),s6.slice(4,6),s6.slice(6),j,L6);else add(s6.slice(4),s6.slice(2,4),s6.slice(0,2),j,L6);
     // a dotted "/" is often read as 7: 03708727 = 03/08/27
     if(s6.length===8&&s6[2]==='7'&&s6[5]==='7')add(s6.slice(6),s6.slice(3,5),s6.slice(0,2),j,L6)}
+  // dd7mm7yyyy: both "/" read as 7 (EXP.3171272027 = 31/12/2027)
+  re=/(^|[^\d])(\d{2})[71](\d{2})[71](20\d{2})(?!\d)/g;
+  while((m=re.exec(t))){add(m[4],m[3],m[2],m.index+m[1].length,m[0].length-m[1].length);re.lastIndex=m.index+1}
+  // 8 digits on their own: ddmmyyyy (or yyyymmdd)
+  re=/(^|[^\d])(\d{8})(?!\d)/g;
+  while((m=re.exec(t))){var e8=m[2],k8=m.index+m[1].length;if(/^20\d{2}/.test(e8))add(e8.slice(0,4),e8.slice(4,6),e8.slice(6),k8,8);if(/20\d{2}$/.test(e8))add(e8.slice(4),e8.slice(2,4),e8.slice(0,2),k8,8)}
+  // right after a label, digits split by spaces: EXP 04 072027
+  re=new RegExp(OCR_EXP.source+'[\\s.:;,=\\-]*(\\d[\\d ]{7,11}\\d)(?!\\d)','g');
+  while((m=re.exec(t))){var g8=m[2].replace(/ /g,''),k9=m.index+m[1].length;if(g8.length===8&&m[2].indexOf(' ')>=0){if(/^20/.test(g8))add(g8.slice(0,4),g8.slice(4,6),g8.slice(6),k9,m[0].length-m[1].length);else add(g8.slice(4),g8.slice(2,4),g8.slice(0,2),k9,m[0].length-m[1].length)}}
   var L2=Object.keys(out).map(function(k){return out[k]});
   // two dates and no labels: the later one is the expiry (the other is usually the production date)
   if(L2.length>1){var mx=L2.reduce(function(a,b){return a.date>b.date?a:b});mx.score+=1}
@@ -3258,6 +3292,16 @@ function ocrTotals(text){
     var sum=c.reduce(function(a,x){return a+x.amount},0),mx=L.reduce(function(a,x){return Math.max(a,x.amount)},0);
     if(L.length>1&&sum-mx!==mx&&sum<=200000000)L.push({amount:sum,score:1,label:'JUMLAH SEMUA BARIS'})}else L=L.filter(function(x){return !x.plain||x.n>1});
   return L.sort(function(a,b){return b.score-a.score||b.amount-a.amount}).slice(0,6)}
+// product name guess: the biggest clear line of words that isn't a label (EXP, netto, komposisi…)
+function ocrNames(lines,W){var BAD=/(EXP|MFG|MFD|BEST|BEFORE|NETTO|NET\b|BERAT|KOMPOSISI|INGREDIENTS|BPOM|\bMD\b|\bML\s?\d|SNI|HALAL|PRODUKSI|DIPRODUKSI|PRODUCED|IMPORTIR|DISTRIBUT|KEDALUWARSA|KADALUARSA|SIMPAN|GIZI|NUTRITION|BARCODE|LOT\b|BATCH|WWW\.|HTTP|\.COM|KCAL|PT\.?\s)/;
+  var hs=(lines||[]).map(function(l){return l.bbox?l.bbox.y1-l.bbox.y0:0}).filter(Boolean).sort(function(a,b){return a-b}),med=hs.length?hs[hs.length>>1]:0,xm=W||0;
+  var c=[];(lines||[]).forEach(function(l){var t=String(l.text||'').replace(/[^A-Za-z0-9&'.\- ]+/g,' ').replace(/\s+/g,' ').trim(),u=t.toUpperCase(),let=(t.match(/[A-Za-z]/g)||[]).length;
+    var h=l.bbox?l.bbox.y1-l.bbox.y0:0;
+    // only clearly bigger, clean text (small print like ingredients gave junk names on real packs)
+    if(let<3||let/Math.max(1,t.replace(/ /g,'').length)<.7||(l.confidence||0)<70||BAD.test(u)||t.split(' ').length>6||(hs.length>3&&h<med*1.3)||(l.bbox&&xm&&l.bbox.x1>xm*.985))return; // cut off at the photo's edge
+    var n=t.split(' ').map(function(w){return w.length<=3&&/^[A-Z0-9]+$/.test(w)?w:w.charAt(0).toUpperCase()+w.slice(1).toLowerCase()}).join(' ').slice(0,40);
+    c.push({name:n,score:h*(0.5+(l.confidence||0)/200)})});
+  var seen={};return c.sort(function(a,b){return b.score-a.score}).filter(function(x){var k=x.name.toLowerCase();if(seen[k])return false;seen[k]=1;return true}).slice(0,3).map(function(x){return x.name})}
 /* OCR-PARSE-END */
 
 var SC={mode:null,apply:null,im:null,src:null,crop:null,run:0,rot:0};
@@ -3266,17 +3310,40 @@ function tessWorker(){if(tessW)return tessW;
   tessW=new Promise(function(res,rej){if(window.Tesseract)return res();var s=document.createElement('script');s.src=TESS_URL;s.async=true;s.onload=res;s.onerror=function(){rej(new Error('load'))};document.head.appendChild(s)})
     .then(function(){return Tesseract.createWorker('eng',1,{logger:function(m){if(scProgCb)scProgCb(m)}})});
   tessW.catch(function(){tessW=null});return tessW}
-function scanStart(mode,apply){SC.mode=mode;SC.apply=apply;var f=$('scFile');f.value='';f.click();tessWorker().catch(function(){})} // engine loads while the camera is open
+function scanStart(mode,apply,name){SC.mode=mode;SC.apply=apply;SC.name0=name||'';tessWorker().catch(function(){}); // engine loads while the camera is open
+  if(mode==='date'&&!SC.noCam&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){scOpen();scLive();return}
+  var f=$('scFile');f.value='';f.click()}
+/* live camera (dates, 5 Dec): the date is small, so the person puts it in the guide box and only that part is read, at full size.
+   Real photos showed whole-photo reading fails on packs (ingredients text, reflections) while a tight cut reads fine. */
+var scStream=null;
+function scStop(){if(scStream){scStream.getTracks().forEach(function(t){t.stop()});scStream=null}$('scVid').srcObject=null}
+function scMode(live){$('scLive').hidden=!live;$('scLiveBtns').hidden=!live;$('scCv').hidden=live;$('scStillBtns').hidden=live;$('scBox').hidden=true;
+  ['scNameF','scNameC','scMsg'].forEach(function(id){if(live)$(id).hidden=true});if(!live){$('scNameF').hidden=SC.mode!=='date';$('scNameC').hidden=false;$('scMsg').hidden=false}}
+function scLive(){SC.run++;scProg(false);scMode(true);scStop();
+  navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}}}).then(function(st){
+    if(!$('scan').classList.contains('on')){st.getTracks().forEach(function(t){t.stop()});return}
+    scStream=st;var v=$('scVid');v.srcObject=st;var pl=v.play();if(pl&&pl.catch)pl.catch(function(){})
+  }).catch(function(){SC.noCam=true;scMode(false);$('scCv').hidden=true;$('scMsg').textContent='Kamera tidak bisa dibuka di sini. Ketuk "Foto lagi" untuk memotret atau memilih foto.'})}
+$('scShot').onclick=function(){var v=$('scVid'),vw=v.videoWidth,vh=v.videoHeight;if(!vw){toast('Kamera belum siap',true);return}
+  var c=document.createElement('canvas');c.width=vw;c.height=vh;c.getContext('2d').drawImage(v,0,0,vw,vh);
+  // guide box (screen) → video pixels; the video is shown with object-fit:cover
+  var L=$('scLive').getBoundingClientRect(),G=$('scGuide').getBoundingClientRect(),k=Math.max(L.width/vw,L.height/vh),ox=(L.width-vw*k)/2,oy=(L.height-vh*k)/2;
+  var x0=(G.left-L.left-ox)/k,y0=(G.top-L.top-oy)/k,x1=(G.right-L.left-ox)/k,y1=(G.bottom-L.top-oy)/k,ph=(y1-y0)*.15;
+  x0=Math.max(0,x0);y0=Math.max(0,y0-ph);x1=Math.min(vw,x1);y1=Math.min(vh,y1+ph);
+  scStop();SC.im=c;SC.rot=0;scMode(false);scDraw();SC.crop={x:x0/vw,y:y0/vh,w:(x1-x0)/vw,h:(y1-y0)/vh};scBox();scRead()};
+$('scGal').onclick=function(){scStop();var f=$('scFile');f.value='';f.click()};
+new MutationObserver(function(){if(!$('scan').classList.contains('on'))scStop()}).observe($('scan'),{attributes:true,attributeFilter:['class']});
+document.addEventListener('visibilitychange',function(){if(document.hidden)scStop()});
 $('scanTotal').onclick=function(){scanStart('total',function(v){$('amt').value=rpIn(v);$('amt').dispatchEvent(new Event('input',{bubbles:true}));toast('Total diisi · cek lagi sebelum Simpan')})};
-$('xiScan').onclick=function(){scanStart('date',function(d){$('xiDate').value=d;drawXiQuick()})};
+$('xiScan').onclick=function(){scanStart('date',function(d,n){$('xiDate').value=d;if(n)$('xiName').value=n;drawXiQuick()},$('xiName').value.trim())};
 $('scFile').addEventListener('change',function(){var f=this.files&&this.files[0];if(!f)return;var u=URL.createObjectURL(f),im=new Image();
-  im.onload=function(){SC.im=im;SC.rot=0;scDraw();scOpen();scRead()};
+  im.onload=function(){if(!$('scan').classList.contains('on'))scOpen();SC.im=im;SC.rot=0;scMode(false);$('scCv').hidden=false;scDraw();scRead()};
   im.onerror=function(){URL.revokeObjectURL(u);toast('Foto tidak bisa dibuka',true)};im.src=u});
 function scOpen(){var d=SC.mode==='date';$('scTitle').textContent=d?'Scan tanggal':'Scan struk';$('scDateRow').hidden=!d;$('scAmtRow').hidden=d;
-  $('scDate').value='';$('scAmt').value='';$('scCands').innerHTML='';$('scTxt').textContent='';$('scMsg').textContent='';openSheet('scan');$('scan').scrollTop=0}
+  SC.im=null;$('scDate').value='';$('scAmt').value='';$('scName').value=SC.name0||'';$('scNameF').hidden=!d;$('scNameC').innerHTML='';SC.names=[];$('scCands').innerHTML='';$('scTxt').textContent='';$('scMsg').textContent='';openSheet('scan');$('scan').scrollTop=0}
 // photo → working canvas (max 2000 px, turned by SC.rot × 90°) + the preview
-function scDraw(){var im=SC.im,r=SC.rot%2,w=im.naturalWidth,h=im.naturalHeight,k=Math.min(1,2000/Math.max(w,h)),W=Math.round((r?h:w)*k),H=Math.round((r?w:h)*k);
-  var c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');x.translate(W/2,H/2);x.rotate(SC.rot*Math.PI/2);x.drawImage(im,-w*k/2,-h*k/2,w*k,h*k);SC.src=c;
+function scDraw(){var im=SC.im,r=SC.rot%2,w=im.naturalWidth||im.width,h=im.naturalHeight||im.height,k=Math.min(1,2000/Math.max(w,h)),W=Math.round((r?h:w)*k),H=Math.round((r?w:h)*k);
+  var c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');x.translate(W/2,H/2);x.rotate(SC.rot*Math.PI/2);x.drawImage(im,-w*k/2,-h*k/2,w*k,h*k);SC.src=c;SC.full=null;
   var v=$('scCv'),pk=Math.min(1,900/Math.max(W,H));v.width=Math.round(W*pk);v.height=Math.round(H*pk);v.getContext('2d').drawImage(c,0,0,v.width,v.height);SC.crop=null;scBox()}
 function scBox(){var b=$('scBox'),v=$('scCv'),c=SC.crop;b.hidden=!c;if(!c)return;
   b.style.left=(v.offsetLeft+c.x*v.offsetWidth)+'px';b.style.top=(v.offsetTop+c.y*v.offsetHeight)+'px';b.style.width=(c.w*v.offsetWidth)+'px';b.style.height=(c.h*v.offsetHeight)+'px'}
@@ -3287,7 +3354,10 @@ function scBox(){var b=$('scBox'),v=$('scCv'),c=SC.crop;b.hidden=!c;if(!c)return
   function up(){if(!st)return;st=null;var c=SC.crop;if(c&&(c.w<.05||c.h<.025)){SC.crop=null;scBox();return}if(c)scRead()}
   v.addEventListener('pointerup',up);v.addEventListener('pointercancel',up)})();
 // cut + enlarge + grey + stretch contrast (light text on dark is flipped); dil>0 thickens dark marks so dotted print joins up
-function scPrep(rc,dil,max){var s=SC.src,sx=Math.round(rc.x*s.width),sy=Math.round(rc.y*s.height),sw=Math.max(8,Math.round(rc.w*s.width)),sh=Math.max(8,Math.round(rc.h*s.height));
+// a box is cut from the photo at full size (up to 4096 px): small expiry print was too small in the 2000 px copy
+function scFull(){if(SC.full)return SC.full;var im=SC.im,r=SC.rot%2,w=im.naturalWidth||im.width,h=im.naturalHeight||im.height,k=Math.min(1,4096/Math.max(w,h));if(k>=1&&SC.src&&Math.max(w,h)<=2000)return SC.full=SC.src;
+  var W=Math.round((r?h:w)*k),H=Math.round((r?w:h)*k),c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');x.translate(W/2,H/2);x.rotate(SC.rot*Math.PI/2);x.drawImage(im,-w*k/2,-h*k/2,w*k,h*k);return SC.full=c}
+function scPrep(rc,dil,max,hi){var s=hi?scFull():SC.src,sx=Math.round(rc.x*s.width),sy=Math.round(rc.y*s.height),sw=Math.max(8,Math.round(rc.w*s.width)),sh=Math.max(8,Math.round(rc.h*s.height));
   var k=Math.min(3,max/Math.max(sw,sh)),W=Math.round(sw*k),H=Math.round(sh*k),c=document.createElement('canvas');c.width=W;c.height=H;
   var x=c.getContext('2d');x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(s,sx,sy,sw,sh,0,0,W,H);
   var d=x.getImageData(0,0,W,H),p=d.data,n=W*H,g=new Uint8ClampedArray(n),hs=new Uint32Array(256),i,lo=0,hi=255,a=0,mean=0;
@@ -3299,23 +3369,41 @@ function scPrep(rc,dil,max){var s=SC.src,sx=Math.round(rc.x*s.width),sy=Math.rou
 function scMin(g,W,H,r){var o=new Uint8ClampedArray(g.length),o2=new Uint8ClampedArray(g.length),x,y,k,m,q;
   for(y=0;y<H;y++)for(x=0;x<W;x++){m=255;for(k=-r;k<=r;k++){q=x+k;if(q>=0&&q<W&&g[y*W+q]<m)m=g[y*W+q]}o[y*W+x]=m}
   for(x=0;x<W;x++)for(y=0;y<H;y++){m=255;for(k=-r;k<=r;k++){q=y+k;if(q>=0&&q<H&&o[q*W+x]<m)m=o[q*W+x]}o2[y*W+x]=m}return o2}
-// tries, in order, until something is found: [area, thicken, page mode, size]
-function scPasses(){var r=SC.crop||{x:0,y:0,w:1,h:1},cut=!!SC.crop;
-  if(SC.mode==='total')return cut?[[r,0,'6',1600],[r,0,'4',1600]]:[[r,0,'4',2000],[r,0,'6',2000]];
-  return cut?[[r,0,'6',1400],[r,0,'7',1400],[r,2,'6',1400],[r,3,'7',1400]]:[[r,0,'3',2000],[r,0,'11',2000],[r,2,'3',1600]]}
+// tries, in order: {r: area 0..1, d: thicken, m: page mode, x: size, hi: cut from the full-size photo, find: look for date lines to re-read}
+function scPasses(){var r=SC.crop||{x:0,y:0,w:1,h:1},cut=!!SC.crop,P=function(d,m,x,o){o=o||{};o.r=r;o.d=d;o.m=m;o.x=x;o.hi=cut;return o};
+  if(SC.mode==='total')return cut?[P(0,'6',1600),P(0,'4',1600)]:[P(0,'4',2000),P(0,'6',2000)];
+  return cut?[P(0,'11',1400,{find:true}),P(0,'7',1400),P(0,'6',1400),P(2,'7',1400),{r:{x:0,y:0,w:1,h:1},d:0,m:'11',x:2000,find:true},{r:{x:0,y:0,w:1,h:1},d:0,m:'3',x:2000,find:true}]:[P(0,'11',2000,{find:true}),P(0,'3',2000,{find:true}),P(2,'3',1600)]}
+// a line that may hold a date (4+ digits, or an EXP/MFG-like label) → re-read just that line from the full-size photo
+function scLines(o,P,p,cv,at){var n=0,R=p.r,cw=cv.width,ch=cv.height,ar=(SC.src.width*R.w)/(SC.src.height*R.h)/(cw/ch); // ar≈1
+  (o.data.blocks||[]).forEach(function(b){(b.paragraphs||[]).forEach(function(pg){(pg.lines||[]).forEach(function(l){var t=String(l.text||''),dg=(t.match(/\d/g)||[]).length;
+    if(n>=4||!l.bbox||!(dg>=4||/E[XK]P|XP\b|\bED\b|\bBB\b|MFG|BEST|EXP/i.test(t)))return;
+    var h=Math.min(l.bbox.y1-l.bbox.y0,cw*.08),x0=Math.max(0,l.bbox.x0-1.6*h),x1=Math.min(cw,l.bbox.x1+.8*h),y0=Math.max(0,l.bbox.y0-.35*h),y1=Math.min(ch,l.bbox.y1+.35*h);
+    var rc={x:R.x+x0/cw*R.w,y:R.y+y0/ch*R.h,w:(x1-x0)/cw*R.w,h:(y1-y0)/ch*R.h};
+    if(P.some(function(q){return q.line&&q.from===p&&Math.abs(q.r.y-rc.y)<.01&&Math.abs(q.r.x-rc.x)<.02}))return;n++;
+    P.splice(at+1,0,{r:rc,d:0,m:'7',x:1400,hi:true,line:true,from:p},{r:rc,d:0,m:'6',x:1400,hi:true,line:true,from:p})})})})}
 function scParse(t){return SC.mode==='date'?ocrDates(t,S.today):ocrTotals(t)}
-function scGood(c){return SC.mode==='date'?c.length>0:c.some(function(x){return x.score>=4})}
+function scGood(c){return SC.mode==='date'?c.some(function(x){return x.score>=6}):c.some(function(x){return x.score>=4})}
+// dates seen in several reads count more (each read of a real photo is a bit different)
+function scVote(V,c){c.forEach(function(x){var v=V[x.date];if(!v)V[x.date]={date:x.date,score:x.score,raw:x.raw,monthOnly:x.monthOnly,n:1};else{v.n++;if(x.score>v.score)v.score=x.score}});
+  return Object.keys(V).map(function(k){var v=V[k];return {date:v.date,raw:v.raw,monthOnly:v.monthOnly,score:v.score+(v.n-1)*1.5}}).sort(function(a,b){return b.score-a.score||(a.date<b.date?1:-1)})}
 function scProg(on,txt,p){$('scProg').hidden=!on;if(txt)$('scProgT').textContent=txt;$('scProgB').style.width=Math.round((p||0)*100)+'%'}
-function scRead(){var run=++SC.run,P=scPasses(),i=0,raw=[],best=[];
+function scRead(){var run=++SC.run,P=scPasses(),i=0,raw=[],best=[],V={};
   $('scMsg').textContent='';$('scCands').innerHTML='';scProg(true,'Menyiapkan pembaca…',0);
   scProgCb=function(m){if(run!==SC.run)return;if(m.status==='recognizing text')scProg(true,i?'Membaca lagi dengan cara lain…':'Membaca foto…',m.progress);
     else if(/load|download/.test(m.status))scProg(true,'Mengunduh pembaca teks (sekali saja)…',m.progress)};
-  tessWorker().then(function step(w){if(run!==SC.run)return;var p=P[i];
-    return w.setParameters({tessedit_pageseg_mode:p[2]}).then(function(){return w.recognize(scPrep(p[0],p[1],p[3]),{rotateAuto:true})}).then(function(o){if(run!==SC.run)return;
-      var t=(o&&o.data&&o.data.text)||'';raw.push(t.trim());var c=scParse(SC.mode==='date'?raw.join('\n'):t);if(c.length>best.length||scGood(c))best=c;
-      if(scGood(c)||++i>=P.length){scShow(best,raw);return}return step(w)})})
+  tessWorker().then(function step(w){if(run!==SC.run)return;var p=P[i],wantL=SC.mode==='date'&&(p.find||(!SC.crop&&i===0));
+    var cv;return w.setParameters({tessedit_pageseg_mode:p.m}).then(function(){cv=scPrep(p.r,p.d,p.x,p.hi);return w.recognize(cv,{rotateAuto:true},wantL?{text:true,blocks:true}:undefined)}).then(function(o){if(run!==SC.run)return;
+      if(o&&o.data&&o.data.blocks){var ls=[];o.data.blocks.forEach(function(b){(b.paragraphs||[]).forEach(function(pg){(pg.lines||[]).forEach(function(l){ls.push(l)})})});
+        if(!SC.names||!SC.names.length)scNames(ocrNames(ls,cv.width));if(p.find)scLines(o,P,p,cv,i)}
+      var t=(o&&o.data&&o.data.text)||'';raw.push(t.trim());var c;
+      if(SC.mode==='date')c=best=scVote(V,ocrDates(t,S.today));else{c=scParse(t);if(c.length>best.length||scGood(c))best=c}
+      i++;if(SC.mode==='date'?(scGood(best)&&!(P[i]&&P[i].line)&&best[0].score>=7.5)||i>=P.length:(scGood(c)||i>=P.length)){scShow(best,raw);return}return step(w)})})
   .catch(function(){if(run!==SC.run)return;scProg(false);
     $('scMsg').textContent=navigator.onLine===false?'Belum bisa membaca: pertama kali perlu internet untuk mengunduh pembaca teks.':'Gagal membaca foto. Coba lagi, atau isi manual.'})}
+function scNames(n){SC.names=n;if(n.length&&!$('scName').value.trim())$('scName').value=n[0];
+  $('scNameC').innerHTML=n.map(function(x,i){return '<button type="button" class="nt" data-scn="'+i+'" aria-pressed="'+($('scName').value===x)+'">'+esc(x)+'</button>'}).join('')}
+$('scNameC').addEventListener('click',function(e){var b=e.target.closest('[data-scn]');if(!b)return;$('scName').value=SC.names[+b.dataset.scn];
+  $('scNameC').querySelectorAll('button').forEach(function(o){o.setAttribute('aria-pressed',o===b)})});
 function scLong(d){var p=d.split('-');return +p[2]+' '+MONTHS[+p[1]-1]+' '+p[0]}
 function scShow(c,raw){scProg(false);var d=SC.mode==='date';SC.cands=c;
   $('scTxt').textContent=raw.filter(String).join('\n– – –\n')||'(tidak ada teks)';
@@ -3329,10 +3417,10 @@ $('scCands').addEventListener('click',function(e){var b=e.target.closest('[data-
   $('scCands').querySelectorAll('button').forEach(function(o){o.setAttribute('aria-pressed',o===b)})});
 $('scAmt').addEventListener('input',function(){this.value=fmtIn(this.value)});
 $('scRot').onclick=function(){if(!SC.im)return;SC.rot=(SC.rot+1)%4;scDraw();scRead()};
-$('scAgain').onclick=function(){SC.run++;scProg(false);var f=$('scFile');f.value='';f.click()};
+$('scAgain').onclick=function(){SC.run++;scProg(false);if(SC.mode==='date'&&!SC.noCam&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){scLive();return}var f=$('scFile');f.value='';f.click()};
 $('scUse').onclick=function(){var d=SC.mode==='date',v=d?$('scDate').value:num($('scAmt').value);
   if(!v){toast(d?'Pilih tanggalnya dulu':'Isi totalnya dulu',true);return}
-  SC.run++;scProg(false);$('scan').classList.remove('on');if(SC.apply)SC.apply(v)};
+  SC.run++;scProg(false);$('scan').classList.remove('on');if(SC.apply)SC.apply(v,d?xpCap($('scName').value):'')};
 
 function drawCats(q){q=(q||'').toLowerCase();var kind=form.type==='income'?'income':'expense';var list=catsFor(kind);var groups={};
   list.forEach(function(c){var g=S.me==='innamul'?(c.ml_parent||'Lainnya'):groupName(c);(groups[g]=groups[g]||[]).push(c)});
@@ -3920,7 +4008,8 @@ var EN={
 'Barang muncul di Beranda mulai 3 hari sebelum kedaluwarsa. Ketuk barang untuk menandai terpakai atau dibuang.':'Items show on Home from 3 days before they expire. Tap an item to mark it used or thrown away.',
 'Untuk barang yang sudah ada di rumah. Belanja baru? Tambahkan saat mencatat pengeluaran.':'For things already at home. New shopping? Add items when you record the expense.',
 'Scan total struk':'Scan receipt total','Scan tanggal di kemasan':'Scan the date on the pack','Scan tanggal':'Scan date','Scan struk':'Scan receipt','↻ Putar foto':'↻ Rotate photo','Foto lagi':'New photo',
-'Teks yang terbaca':'Text it read','Total':'Total','akhir bulan':'end of month','Menyiapkan pembaca…':'Getting the reader ready…','Membaca foto…':'Reading the photo…','Membaca lagi dengan cara lain…':'Trying another way…',
+'Teks yang terbaca':'Text it read','Ambil':'Capture','Dari galeri':'From photos','Arahkan tanggal ke dalam kotak':'Put the date inside the box','Kamera belum siap':'Camera not ready yet',
+'Kamera tidak bisa dibuka di sini. Ketuk "Foto lagi" untuk memotret atau memilih foto.':'Can’t open the camera here. Tap "New photo" to take or pick a photo.','Nama barang':'Item name','(opsional)':'(optional)','Total':'Total','akhir bulan':'end of month','Menyiapkan pembaca…':'Getting the reader ready…','Membaca foto…':'Reading the photo…','Membaca lagi dengan cara lain…':'Trying another way…',
 'Mengunduh pembaca teks (sekali saja)…':'Downloading the text reader (one time only)…','Cek dulu, ubah kalau salah.':'Check it, change it if it’s wrong.','Ketemu beberapa. Pilih yang benar, atau ubah di bawah.':'Found a few. Pick the right one, or change it below.',
 'Gagal membaca foto. Coba lagi, atau isi manual.':'Couldn’t read the photo. Try again, or type it in.','Belum bisa membaca: pertama kali perlu internet untuk mengunduh pembaca teks.':'Can’t read yet: the first time needs internet to download the text reader.',
 'Tidak ketemu tanggal.':'No date found.','Tidak ketemu total.':'No total found.','Kurang pas? Tarik kotak di foto pada bagian tanggalnya.':'Not right? Draw a box on the photo over the date.','Kurang pas? Tarik kotak di foto pada bagian totalnya.':'Not right? Draw a box on the photo over the total.',
@@ -4285,7 +4374,7 @@ document.addEventListener('change',function(e){var s=e.target.closest&&e.target.
 /* ======================= pull down to refresh + automatic update check =======================
    Pull down at the top of a main screen: fetches the newest numbers, and if a new version of the
    app was uploaded to GitHub it reloads into it. Opening the app also checks for a new version. */
-var BUILD='demo-202612051353';
+var BUILD='demo-202612051502';
 function checkUpdate(){
   if(IN_GOOGLE||LOCAL_DEV||!/^https:/.test(location.protocol))return Promise.resolve(false);
   return fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
