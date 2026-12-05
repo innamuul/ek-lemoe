@@ -1032,6 +1032,38 @@ input,textarea{caret-color:var(--accent)}
 :root .sec+p,:root .hint{font-size:13px;color:var(--muted)}
 :root .st{font-size:12px;padding:4px 9px}
 :root .pl .r span{font-size:14px;letter-spacing:-.3px}
+/* ===== expiry tracker (Dec 2026) ===== */
+:root .shortrow{grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
+:root .shortrow button{font-size:11.5px;white-space:nowrap;letter-spacing:-.1px}
+:root .shortrow span{width:52px;height:52px}
+:root .today.xp .th small{color:var(--ink)}
+:root .today.xp .th b{font-size:17px;color:var(--orange)}:root .today.xp .th b.over{color:var(--red)}
+:root .today.xp .xl{font-size:14px;color:var(--muted);margin-top:4px;line-height:1.4}:root .today.xp .xl b{color:var(--ink);font-weight:600}
+.xpbox{margin:14px 20px 0}
+:root .xpbox .lbl{padding:0 4px 8px;display:flex;justify-content:space-between;align-items:baseline}
+:root .xpbox .lbl small{font-weight:500;color:var(--muted)}
+.xprow{background:var(--card);border-radius:18px;padding:10px 12px;margin-bottom:8px}
+.xprow .xr1{display:flex;gap:8px;align-items:center}
+.xprow .xdl{flex:1;font-size:15px;color:var(--muted)}
+.xprow input{flex:1;min-width:0;border:0;background:var(--fill);border-radius:10px;padding:9px 10px;font-size:16px;color:var(--ink);font-family:inherit}
+.xprow input[type=date]{flex:0 0 150px;-webkit-appearance:none;appearance:none;min-height:38px;font-weight:600;text-align:right}
+.xprow input[type=date]::-webkit-date-and-time-value{text-align:right}
+.xprow .xdel{flex:none;width:30px;height:30px;border-radius:15px;background:var(--fill);color:var(--muted);font-size:18px;border:0;line-height:1}
+.xq{display:flex;gap:6px;overflow-x:auto;margin-top:8px;scrollbar-width:none}.xq::-webkit-scrollbar{display:none}
+.xq button{flex:none;height:30px;padding:0 11px;border-radius:15px;background:var(--fill);border:0;font-size:13px;font-weight:500;color:var(--ink)}
+.xq button[aria-pressed=true]{background:var(--accent);color:#fff}
+#xItem .xq{padding:0 20px;margin-top:10px}
+.xq .xql{flex:none;align-self:center;font-size:13px;color:var(--muted);padding-right:2px}
+.xhold{font-size:12px;font-weight:600;padding:1px 7px;border-radius:9px;background:var(--fill);color:var(--ink);margin-left:2px}
+#xpSeg{margin:14px 16px 0}
+.xpold{font-size:14px;color:var(--muted);padding:0 4px 8px}
+.xbadge{font-family:var(--f-round);font-weight:700;font-size:14px;white-space:nowrap;flex:none}
+.xbadge.red{color:var(--red)}.xbadge.org{color:var(--orange)}.xbadge.grn{color:var(--green)}.xbadge.mut{color:var(--muted);font-weight:500}
+.xpstat{display:flex;gap:8px;margin:14px 16px 0}.xpstat>div{flex:1;background:var(--card);border-radius:18px;padding:11px 12px}
+.xpstat small{display:block;font-size:12px;color:var(--muted);line-height:1.25}.xpstat b{font-family:var(--f-round);font-size:22px;font-weight:800}
+.xpstat b.green{color:var(--green)}.xpstat b.red{color:var(--red)}
+.xptog{width:100%;background:none;border:0;color:var(--ink);text-align:left}
+#xiFoot .link{color:var(--red);background:none;border:0;font-size:15px;padding:6px 0}
 </style>
 </head>
 <body><button id="demoTag" onclick="if(confirm('Start the demo over? Everything you changed in it is cleared.'))DEMO.reset()">DEMO · sample data · reset</button>
@@ -1073,8 +1105,9 @@ input,textarea{caret-color:var(--accent)}
   </div>
   <div class="today tapcard v2only" id="todayCard" data-detail="today" role="button" aria-label="Hari ini"></div>
   <div class="today real tapcard" id="realCard" data-detail="real" role="button" aria-label="Uang bebas" hidden></div>
+  <div class="today xp tapcard" id="xpCard" data-xp role="button" aria-label="Segera kedaluwarsa" hidden></div>
   <div class="shortrow v3only" id="homeShort">
-    <button data-review><span>📊</span>Ringkasan</button><button data-cal><span>📅</span>Kalender</button><button data-all><span>🧾</span>Transaksi</button><button data-shared><span>👫</span>Antara kita<i class="badge" id="sharedBadge" hidden></i></button>
+    <button data-review><span>📊</span>Ringkasan</button><button data-cal><span>📅</span>Kalender</button><button data-all><span>🧾</span>Transaksi</button><button data-shared><span>👫</span>Antara kita<i class="badge" id="sharedBadge" hidden></i></button><button data-xp><span>🧺</span>Kedaluwarsa<i class="badge" id="xpBadge" hidden></i></button>
   </div>
   <div id="assignWallet"></div>
   <div class="sec"><h2>Minggu ini</h2><button class="link" data-review>Ringkasan ›</button></div>
@@ -1107,6 +1140,14 @@ input,textarea{caret-color:var(--accent)}
   <div class="title"><button class="round" data-go="home" aria-label="Kembali">‹</button><div><h1 style="font-size:26px">Kalender</h1><p>Uang keluar per hari, satu siklus gaji</p></div></div>
   <div class="cyc"><button class="round" id="calPrev" aria-label="Siklus sebelumnya">‹</button><b id="calLbl"></b><button class="round" id="calNext" aria-label="Siklus berikutnya">›</button></div>
   <div id="calBody"></div>
+</section>
+
+<!-- KEDALUWARSA (Dec 2026) -->
+<section class="screen" id="expiry">
+  <div class="title"><button class="round" data-go="home" aria-label="Kembali">‹</button><div><h1 style="font-size:26px">Kedaluwarsa</h1><p>Makanan, skincare &amp; lainnya · dilihat berdua</p></div></div>
+  <div class="btns" style="padding-top:4px"><button class="black" data-xpnew>+ Tambah barang</button></div>
+  <div class="seg" id="xpSeg" role="group" aria-label="Punya siapa"></div>
+  <div id="xpBody"></div>
 </section>
 
 <section class="screen" id="review">
@@ -1218,6 +1259,7 @@ input,textarea{caret-color:var(--accent)}
     <label data-show="expense" class="posrow"><span>Masuk pos</span><b id="bucketPill" class="pospill" aria-hidden="true"></b><select id="bucket" aria-label="Pos"></select></label>
     <label data-show="transfer"><span>Biaya admin</span><input id="fee" inputmode="numeric" placeholder="0"></label>
   </div>
+  <div class="xpbox" data-show="expense" id="xpBox"><div class="lbl"><span>Barang kedaluwarsa</span><small>opsional</small></div><div class="xpold" id="xpOld" hidden></div><div id="xpRows"></div><button class="pchip add" id="xpAdd" type="button">+ Tambah barang</button></div>
   <div class="form" data-show="expense">
     <div class="fr"><span id="withLbl">Bareng pasangan</span><button class="sw" role="switch" aria-checked="false" id="withSw" aria-label="Bareng pasangan"></button></div>
     <div class="fr"><span id="askLbl">Minta ganti</span><button class="sw" role="switch" aria-checked="false" id="askSw" aria-label="Minta ganti"></button></div>
@@ -1250,6 +1292,18 @@ input,textarea{caret-color:var(--accent)}
   <div class="form" id="txRows"></div>
   <div class="btns"><button class="black" id="txRecv" hidden>Terima bayaran</button><button class="black" id="txMove" hidden>Pindah dompet</button><button class="black" id="txEdit">Ubah</button><button class="white danger" id="txDel">Hapus</button></div>
   <div class="foot">Salah kategori atau ternyata tidak perlu? Ubah kategori, pindahkan ke pos lain, atau hapus.</div>
+</div>
+
+<!-- SHEET: barang kedaluwarsa (Dec 2026) -->
+<div class="sheet short" id="xItem" role="dialog" aria-modal="true" aria-label="Barang">
+  <div class="grab"></div>
+  <div class="sbar"><button class="round" data-close>Batal</button><b id="xiTitle">Barang</b><button class="black" id="xiSave">Simpan</button></div>
+  <div class="form"><label><span>Nama</span><input id="xiName" placeholder="Misal: Susu UHT" autocomplete="off" autocapitalize="sentences"></label><label><span>Kedaluwarsa</span><input type="date" id="xiDate" aria-label="Tanggal kedaluwarsa"></label></div>
+  <div class="xq" id="xiHold"></div>
+  <div class="xq" id="xiQuick"></div>
+  <div class="explain m" id="xiInfo" hidden></div>
+  <div class="btns" id="xiBtns"></div>
+  <div class="foot" id="xiFoot"></div>
 </div>
 
 <!-- SHEET: card details (17 Oct) - one sheet, filled by openDetail() -->
@@ -1410,7 +1464,11 @@ var TABS = {
   Entries:    ['id', 'date', 'owner', 'type', 'amount', 'wallet_id', 'to_wallet_id', 'category_id', 'plan_id', 'note', 'with_partner', 'ask_payback', 'settled', 'link_id', 'person', 'ml_id', 'ml_synced', 'created_at', 'deleted', 'count_date', 'with_people', 'friend_share'],
   Pots:       ['id', 'name', 'icon', 'color', 'target', 'kept_at', 'order', 'wallet_id'],
   PotMoves:   ['id', 'pot_id', 'date', 'amount', 'note', 'by', 'cycle'],
-  Loans:      ['id', 'person', 'principal', 'date', 'wallet_id', 'months', 'monthly', 'start_pay', 'note', 'ref', 'schedule', 'plan_id']
+  Loans:      ['id', 'person', 'principal', 'date', 'wallet_id', 'months', 'monthly', 'start_pay', 'note', 'ref', 'schedule', 'plan_id'],
+  // expiry tracker (Dec 2026): things bought (food, skincare…) with their expiry date. Shared list — both see every item.
+  // status: '' = still there, 'used' = terpakai, 'thrown' = dibuang, 'deleted' = removed by mistake
+  // holder = whose it is: 'innamul', 'putri' or 'both' (owner = who added it)
+  Items:      ['id', 'owner', 'name', 'expires', 'entry_id', 'status', 'done_date', 'created_at', 'holder']
 };
 var USERS = ['innamul', 'putri'];
 var SIDE = { innamul: 'suami', putri: 'istri' };
@@ -1464,11 +1522,13 @@ function api(token, action, payload) {
 /* ------------------------------------------------------------------ */
 /* Auth: PIN per person, token kept per device                          */
 /* ------------------------------------------------------------------ */
-var SCHEMA_V = '9';
+var SCHEMA_V = '10';
 function ensureSchema_() {
   if (props_().getProperty('SCHEMA') === SCHEMA_V) return;
   Object.keys(TABS).forEach(function (t) {
-    var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(t); if (!sh || sh.getLastColumn() === 0) return;
+    var ss = SpreadsheetApp.getActiveSpreadsheet(), sh = ss.getSheetByName(t);
+    if (!sh) { sh = ss.insertSheet(t); sh.getRange(1, 1, 1, TABS[t].length).setValues([TABS[t]]); sh.setFrozenRows(1); return; } // new tab (Items, Dec 2026)
+    if (sh.getLastColumn() === 0) return;
     var h = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0];
     TABS[t].forEach(function (k, i) { if (h.indexOf(k) < 0) sh.getRange(1, i + 1).setValue(k); });
   });
@@ -1778,6 +1838,7 @@ function buildState_(me) {
       return Object.keys(c).sort(function (a, b) { return c[b].n - c[a].n || last[b].localeCompare(last[a]); }).slice(0, 300).map(function (k) { return c[k].t; }); })()
   };
 
+  state.items = itemsState_(me, today);
   if (me === 'innamul') {
     state.card = cardState_(cfg, wallets, bal, entries, today);
     state.lent = lentState_(entries, loanPeople);
@@ -1787,6 +1848,17 @@ function buildState_(me) {
   }
   return state;
 }
+/* Expiry tracker (Dec 2026): every open item of both people + what was finished in the last 60 days.
+   The purchase itself stays private: entry_id only goes to the person who owns the item. */
+function itemsState_(me, today) {
+  var since = addDays_(today, -60);
+  return DB.all('Items').filter(function (it) { var st = String(it.status || ''); return st !== 'deleted' && (!st || String(it.done_date || '') >= since); })
+    .map(function (it) { return { id: String(it.id), owner: it.owner, name: String(it.name || ''), expires: String(it.expires || ''), status: String(it.status || ''),
+      done_date: String(it.done_date || ''), holder: holder_(it.holder), entry_id: it.owner === me ? String(it.entry_id || '') : '', created_at: String(it.created_at || '') }; })
+    .sort(function (a, b) { return a.expires.localeCompare(b.expires); });
+}
+function holder_(h) { h = String(h || ''); return h === 'innamul' || h === 'putri' ? h : 'both'; }
+function cleanDate_(d) { d = String(d || '').slice(0, 10); if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) throw new Error('Tanggal kedaluwarsa tidak valid'); return d; }
 function inCycleOrOpen_(e, cyc) { return (e.date >= cyc.from && e.date <= cyc.to) || (bool_(e.ask_payback) && !bool_(e.settled)); }
 function values_(o) { return Object.keys(o).map(function (k) { return o[k]; }); }
 function typeLabel_(t) { return { transfer: 'Transfer', adjust: 'Penyesuaian saldo', debt: 'Pinjam dari Flexi', lend: 'Dipinjamkan', collect: 'Terima cicilan saudara', repay: 'Bayar cicilan' }[t] || t; }
@@ -1997,6 +2069,18 @@ var ACTIONS = {
   collect: function (me, p) { onlyPribiwi_(me); DB.insert('Entries', { id: uid_(), date: p.date || today_(), owner: me, type: 'collect', amount: num_(p.amount), wallet_id: p.wallet_id, person: p.person, plan_id: p.plan_id || '', note: p.note || 'Cicilan Flexi', created_at: new Date().toISOString(), ml_synced: false }); },
   repay: function (me, p) { onlyPribiwi_(me); DB.insert('Entries', { id: uid_(), date: p.date || today_(), owner: me, type: 'repay', amount: num_(p.amount), wallet_id: p.wallet_id, person: 'Flexi Cash', plan_id: p.plan_id || '', note: 'Bayar cicilan Flexi', created_at: new Date().toISOString(), ml_synced: false }); },
 
+  /* expiry tracker (Dec 2026) — {items:[{cid, name, expires}], entry_id}; cid makes a re-send safe */
+  addItems: function (me, p) {
+    var have = {}; DB.all('Items').forEach(function (it) { have[String(it.id)] = 1; });
+    (p.items || []).forEach(function (x) { var name = String(x.name || '').trim().slice(0, 80); if (!name) return;
+      var id = x.cid ? String(x.cid) : uid_(); if (have[id]) return; have[id] = 1;
+      DB.insert('Items', { id: id, owner: me, name: name, expires: cleanDate_(x.expires), entry_id: String(x.entry_id || p.entry_id || ''), status: '', done_date: '', created_at: new Date().toISOString(), holder: holder_(x.holder) }); });
+  },
+  /** {id, name, expires, holder} — either of them can fix an item (shared list) */
+  editItem: function (me, p) { DB.update('Items', p.id, { name: String(p.name || '').trim().slice(0, 80) || undefined, expires: p.expires ? cleanDate_(p.expires) : undefined, holder: p.holder ? holder_(p.holder) : undefined }); },
+  /** {id, status: ''|'used'|'thrown'|'deleted', date} */
+  setItemStatus: function (me, p) { var st = String(p.status || ''); if (['', 'used', 'thrown', 'deleted'].indexOf(st) < 0) throw new Error('Status tidak dikenal');
+    DB.update('Items', p.id, { status: st, done_date: st ? (p.date || today_()) : '' }); },
   logout: function (me, p) { props_().deleteProperty('TOK_' + p.token); return { ok: true }; }
 };
 
@@ -2228,7 +2312,7 @@ function makeClaudeKey() {
   var CATS=[{"id":"cafe","label":"Kopi","icon":"☕","kind":"expense","ml_parent":"Food & Beverage","ml_name":"Café","visible_to":"both","bucket_innamul":"jajan","bucket_putri":"dapur","quick_innamul":true,"quick_putri":false,"order":0},{"id":"restaurants","label":"Makan","icon":"🍜","kind":"expense","ml_parent":"Food & Beverage","ml_name":"Restaurants","visible_to":"both","bucket_innamul":"jajan","bucket_putri":"dapur","quick_innamul":true,"quick_putri":false,"order":1},{"id":"snacks","label":"Snack & minum","icon":"🍪","kind":"expense","ml_parent":"Food & Beverage","ml_name":"Snacks And Beverages","visible_to":"both","bucket_innamul":"jajan","bucket_putri":"dapur","quick_innamul":true,"quick_putri":false,"order":2},{"id":"belanja_dapur","label":"Belanja dapur","icon":"🍳","kind":"expense","ml_parent":"Household","ml_name":"Monthly Needs","visible_to":"putri","bucket_innamul":"","bucket_putri":"dapur","quick_innamul":false,"quick_putri":true,"order":3},{"id":"monthly_needs","label":"Belanja rumah","icon":"🛒","kind":"expense","ml_parent":"Household","ml_name":"Monthly Needs","visible_to":"both","bucket_innamul":"jajan","bucket_putri":"dapur","quick_innamul":true,"quick_putri":true,"order":4},{"id":"galon","label":"Galon","icon":"💧","kind":"expense","ml_parent":"Household","ml_name":"Monthly Needs","visible_to":"both","bucket_innamul":"jajan","bucket_putri":"dapur","quick_innamul":false,"quick_putri":true,"order":5},{"id":"petrol","label":"Bensin","icon":"⛽","kind":"expense","ml_parent":"Transportation","ml_name":"Petrol","visible_to":"both","bucket_innamul":"jajan","bucket_putri":"dapur","quick_innamul":true,"quick_putri":false,"order":6},{"id":"parking","label":"Parkir","icon":"🅿️","kind":"expense","ml_parent":"Transportation","ml_name":"Parking Fees","visible_to":"both","bucket_innamul":"jajan","bucket_putri":"dapur","quick_innamul":true,"quick_putri":false,"order":7},{"id":"vehicle","label":"Servis motor","icon":"🔧","kind":"expense","ml_parent":"Transportation","ml_name":"Vehicle Maintenance","visible_to":"both","bucket_innamul":"jajan","bucket_putri":"dapur","quick_innamul":false,"quick_putri":false,"order":8},{"id":"travel","label":"Perjalanan","icon":"🧳","kind":"expense","ml_parent":"Transportation","ml_name":"Travel","visible_to":"both","bucket_innamul":"jajan","bucket_putri":"dapur","quick_innamul":false,"quick_putri":false,"order":9},{"id":"phone","label":"Pulsa & paket","icon":"📱","kind":"expense","ml_parent":"Bills & Utilities","ml_name":"Phone Bill","visible_to":"both","bucket_innamul":"jajan","bucket_putri":"dapur","quick_innamul":true,"quick_putri":false,"order":10},{"id":"electricity","label":"Listrik","icon":"⚡","kind":"expense","ml_parent":"Bills & Utilities","ml_name":"Electricity Bill","visible_to":"both","bucket_innamul":"jajan","bucket_putri":"listrik","quick_innamul":false,"quick_putri":true,"order":11},{"id":"water","label":"Air PDAM","icon":"🚰","kind":"expense","ml_parent":"Bills & Utilities","ml_name":"Water Bill","visible_to":"both","bucket_innamul":"jajan","bucket_putri":"dapur","quick_innamul":false,"quick_putri":false,"order":12},{"id":"internet","label":"Internet / WiFi","icon":"🌐","kind":"expense","ml_parent":"Bills & Utilities","ml_name":"Internet Bill","visible_to":"both","bucket_innamul":"jajan","bucket_putri":"wifi","quick_innamul":false,"quick_putri":false,"order":13},{"id":"gas","label":"Gas","icon":"🔥","kind":"expense","ml_parent":"Bills & Utilities","ml_name":"Gas Bill","visible_to":"both","bucket_innamul":"jajan","bucket_putri":"dapur","quick_innamul":false,"quick_putri":false,"order":14},{"id":"insurance","label":"BPJS / asuransi","icon":"🛡️","kind":"expense","ml_parent":"Bills & Utilities","ml_name":"Insurances","visible_to":"both","bucket_innamul":"jajan","bucket_putri":"dapur","quick_innamul":false,"quick_putri":false,"order":15},{"id":"rent","label":"Sewa rumah","icon":"🏠","kind":"expense","ml_parent":"Bills & Utilities","ml_name":"Rentals","visible_to":"both","bucket_innamul":"jajan","bucket_putri":"dapur","quick_innamul":false,"quick_putri":false,"order":16},{"id":"laundry","label":"Laundry","icon":"👕","kind":"expense","ml_parent":"Household","ml_name":"Laundry","visible_to":"both","bucket_innamul":"jajan","bucket_putri":"dapur","quick_innamul":false,"quick_putri":true,"order":17},{"id":"pets","label":"Kucing","icon":"🐈","kind":"expense","ml_parent":"Household","ml_name":"Pets","visible_to":"both","bucket_innamul":"jajan","bucket_putri":"kucing","quick_innamul":false,"quick_putri":true,"order":18},{"id":"home_services","label":"Jasa rumah","icon":"🧹","kind":"expense","ml_parent":"Household","ml_name":"Home Services","visible_to":"both","bucket_innamul":"jajan","bucket_putri":"dapur","quick_innamul":false,"quick_putri":false,"order":19},{"id":"houseware","label":"Perabot","icon":"🪑","kind":"expense","ml_parent":"Shopping","ml_name":"Houseware","visible_to":"both","bucket_innamul":"jajan","bucket_putri":"dapur","quick_innamul":false,"quick_putri":false,"order":20},{"id":"personal_care","label":"Perawatan diri","icon":"💈","kind":"expense","ml_parent":"Shopping","ml_name":"Personal Care","visible_to":"both","bucket_innamul":"jajan","bucket_putri":"dapur","quick_innamul":false,"quick_putri":false,"order":21},{"id":"clothing","label":"Pakaian","icon":"👔","kind":"expense","ml_parent":"Shopping","ml_name":"Clothing","visible_to":"both","bucket_innamul":"jajan","bucket_putri":"dapur","quick_innamul":false,"quick_putri":false,"order":22},{"id":"electronics","label":"Elektronik","icon":"🔌","kind":"expense","ml_parent":"Shopping","ml_name":"Electronics","visible_to":"both","bucket_innamul":"jajan","bucket_putri":"dapur","quick_innamul":false,"quick_putri":false,"order":23},{"id":"makeup","label":"Makeup","icon":"💄","kind":"expense","ml_parent":"Shopping","ml_name":"Makeup","visible_to":"both","bucket_innamul":"jajan","bucket_putri":"dapur","quick_innamul":false,"quick_putri":false,"order":24},{"id":"doctor","label":"Dokter","icon":"🩺","kind":"expense","ml_parent":"Health & Fitness","ml_name":"Doctor","visible_to":"both","bucket_innamul":"jajan","bucket_putri":"gigi","quick_innamul":false,"quick_putri":false,"order":25},{"id":"pharmacy","label":"Apotek","icon":"💊","kind":"expense","ml_parent":"Health & Fitness","ml_name":"Pharmacy","visible_to":"both","bucket_innamul":"jajan","bucket_putri":"dapur","quick_innamul":false,"quick_putri":false,"order":26},{"id":"fitness","label":"Gym & olahraga","icon":"🏋️","kind":"expense","ml_parent":"Health & Fitness","ml_name":"Fitness","visible_to":"both","bucket_innamul":"jajan","bucket_putri":"gym","quick_innamul":false,"quick_putri":false,"order":27},{"id":"swim","label":"Renang","icon":"🏊","kind":"expense","ml_parent":"Health & Fitness","ml_name":"Fitness","visible_to":"putri","bucket_innamul":"","bucket_putri":"renang","quick_innamul":false,"quick_putri":true,"order":28},{"id":"software","label":"Software / AI","icon":"🤖","kind":"expense","ml_parent":"Entertainment","ml_name":"Software Purchase","visible_to":"innamul","bucket_innamul":"aset","bucket_putri":"","quick_innamul":true,"quick_putri":false,"order":29},{"id":"games","label":"Game","icon":"🎮","kind":"expense","ml_parent":"Entertainment","ml_name":"Games","visible_to":"innamul","bucket_innamul":"aset","bucket_putri":"","quick_innamul":false,"quick_putri":false,"order":30},{"id":"streaming","label":"Streaming","icon":"📺","kind":"expense","ml_parent":"Entertainment","ml_name":"Streaming Service","visible_to":"both","bucket_innamul":"aset","bucket_putri":"dapur","quick_innamul":false,"quick_putri":false,"order":31},{"id":"inapp","label":"In-app","icon":"📲","kind":"expense","ml_parent":"Entertainment","ml_name":"In App Purchase","visible_to":"innamul","bucket_innamul":"aset","bucket_putri":"","quick_innamul":false,"quick_putri":false,"order":32},{"id":"charity","label":"Sedekah","icon":"🤲","kind":"expense","ml_parent":"Gifts & Donations","ml_name":"Charity","visible_to":"both","bucket_innamul":"jajan","bucket_putri":"dapur","quick_innamul":false,"quick_putri":false,"order":33},{"id":"marriage","label":"Kondangan","icon":"💍","kind":"expense","ml_parent":"Gifts & Donations","ml_name":"Marriage","visible_to":"both","bucket_innamul":"jajan","bucket_putri":"dapur","quick_innamul":false,"quick_putri":false,"order":34},{"id":"funeral","label":"Takziah","icon":"🕊️","kind":"expense","ml_parent":"Gifts & Donations","ml_name":"Funeral","visible_to":"both","bucket_innamul":"jajan","bucket_putri":"dapur","quick_innamul":false,"quick_putri":false,"order":35},{"id":"ecig","label":"Vape","icon":"💨","kind":"expense","ml_parent":"Bad Stuff","ml_name":"E-Cigarette","visible_to":"innamul","bucket_innamul":"jajan","bucket_putri":"","quick_innamul":true,"quick_putri":false,"order":36},{"id":"cigarettes","label":"Rokok","icon":"🚬","kind":"expense","ml_parent":"Bad Stuff","ml_name":"Cigarettes","visible_to":"innamul","bucket_innamul":"jajan","bucket_putri":"","quick_innamul":false,"quick_putri":false,"order":37},{"id":"fees","label":"Biaya admin","icon":"🏧","kind":"expense","ml_parent":"","ml_name":"Fees & Charges","visible_to":"both","bucket_innamul":"jajan","bucket_putri":"dapur","quick_innamul":false,"quick_putri":false,"order":38},{"id":"interest","label":"Bunga kartu","icon":"📉","kind":"expense","ml_parent":"","ml_name":"Pay Interest","visible_to":"innamul","bucket_innamul":"jajan","bucket_putri":"","quick_innamul":false,"quick_putri":false,"order":39},{"id":"other_expense","label":"Lainnya","icon":"•","kind":"expense","ml_parent":"","ml_name":"Other Expense","visible_to":"both","bucket_innamul":"jajan","bucket_putri":"dapur","quick_innamul":false,"quick_putri":false,"order":40},{"id":"uang_belanja_istri","label":"Uang belanja ke Nyonya","icon":"💸","kind":"expense","ml_parent":"Household","ml_name":"Uang Belanja Istri","visible_to":"innamul","bucket_innamul":"","bucket_putri":"","quick_innamul":false,"quick_putri":false,"order":41},{"id":"ganti_ke_suami","label":"Ganti uang ke suami","icon":"💸","kind":"expense","ml_parent":"","ml_name":"","visible_to":"putri","bucket_innamul":"","bucket_putri":"","quick_innamul":false,"quick_putri":false,"order":42},{"id":"adjustments","label":"Penyesuaian","icon":"±","kind":"expense","ml_parent":"","ml_name":"Adjustments","visible_to":"both","bucket_innamul":"","bucket_putri":"","quick_innamul":false,"quick_putri":false,"order":43},{"id":"salary","label":"Gaji","icon":"💼","kind":"income","ml_parent":"","ml_name":"Salary","visible_to":"both","bucket_innamul":"","bucket_putri":"","quick_innamul":false,"quick_putri":false,"order":44},{"id":"other_income","label":"Pemasukan lain","icon":"💰","kind":"income","ml_parent":"","ml_name":"Other Income","visible_to":"both","bucket_innamul":"","bucket_putri":"","quick_innamul":false,"quick_putri":false,"order":45},{"id":"reimbursement","label":"Diganti Nyonya","icon":"🔁","kind":"income","ml_parent":"","ml_name":"Reimbursement","visible_to":"innamul","bucket_innamul":"jajan","bucket_putri":"","quick_innamul":false,"quick_putri":false,"order":46},{"id":"uang_belanja_dari_suami","label":"Uang belanja dari suami","icon":"💸","kind":"income","ml_parent":"","ml_name":"","visible_to":"putri","bucket_innamul":"","bucket_putri":"","quick_innamul":false,"quick_putri":false,"order":47},{"id":"cashback","label":"Cashback","icon":"🎁","kind":"income","ml_parent":"","ml_name":"Other Income","visible_to":"putri","bucket_innamul":"","bucket_putri":"","quick_innamul":false,"quick_putri":false,"order":48}];
   var TOKEN='dededededededededededededededededededede';
   if(localStorage.getItem('ek_lang')===null)localStorage.setItem('ek_lang','en'); // demo opens in English
-  props['TOK_'+TOKEN]='innamul';props.SCHEMA=String("9");props.LINKS_ONLY='1';
+  props['TOK_'+TOKEN]='innamul';props.SCHEMA=String("10");props.LINKS_ONLY='1';
 
   /* ---------- the made-up household (dates follow today, so the demo always looks current) ---------- */
   function build(){
@@ -2554,7 +2638,7 @@ var rg=function(r,pct,cls){var c=2*Math.PI*r,p=Math.max(0,pct);return '<circle c
     $('todayCard').innerHTML='<i class="chev" aria-hidden="true">›</i><div class="th"><small>Hari ini · aman dipakai</small><b class="'+(left<0?'over':'')+'">'+(left<0?'Lewat Rp '+rp(-left):'Rp '+rp(left))+'</b></div>'+
       '<div class="bar"><i class="'+(pc>100?'over':(pc>85?'warn':''))+'" style="width:'+Math.min(100,pc)+'%"></i></div>'+
       '<div class="tr"><span>Keluar <b>'+rp(tOut)+'</b></span><span>Masuk <b>'+rp(tIn)+'</b></span><span>Jatah hari ini <b>'+short(allow)+'</b></span></div>'})();
-  renderReal(rem);
+  renderReal(rem);renderXp();
   $('heroLeg').innerHTML='<span><i class="rd"></i>Hari ke-'+day+' dari '+total+'</span><span><i class="'+(fast?'ro':'rg')+'"></i>Terpakai '+Math.round(usedPct*100)+'% pos harian</span>';
   var DL=new Date(S.today+'T00:00:00');try{$('dateLn').textContent=DL.toLocaleDateString(LANG==='en'?'en-GB':'id-ID',{weekday:'long',day:'numeric',month:'long'})}catch(e){$('dateLn').textContent=dshort(S.today)}
   // partner income waiting for a wallet
@@ -2814,7 +2898,7 @@ function renderFlexi(){
 }
 
 /* ======================= navigation & sheets ======================= */
-function go(id){if(id==='home'&&!$('home').classList.contains('on'))setTimeout(playIntro,0);document.querySelectorAll('.screen').forEach(function(s){s.classList.toggle('on',s.id===id)});var tab=(id==='card'||id==='flexi')?'wallet':(id==='all'||id==='review'||id==='calendar'?'home':id);
+function go(id){if(id==='home'&&!$('home').classList.contains('on'))setTimeout(playIntro,0);document.querySelectorAll('.screen').forEach(function(s){s.classList.toggle('on',s.id===id)});var tab=(id==='card'||id==='flexi')?'wallet':(id==='all'||id==='review'||id==='calendar'||id==='expiry'?'home':id);
   document.querySelectorAll('.nav [data-go]').forEach(function(b){b.dataset.go===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});$('appView').scrollTop=0}
 function openSheet(id){if(id==='add')document.body.classList.add('add-open');document.querySelectorAll('.sheet.on').forEach(function(s){if(!$(id).classList.contains('stack'))s.classList.remove('on')});$(id).classList.add('on');document.body.classList.add('sheet-open')}
 function closeAll(){if(document.body.classList.contains('add-open'))setTimeout(function(){if(!$('add').classList.contains('on'))document.body.classList.remove('add-open')},140);document.querySelectorAll('.sheet').forEach(function(s){s.classList.remove('on')});document.body.classList.remove('sheet-open')}
@@ -2916,7 +3000,7 @@ function openAdd(opts){
   var c=catById(form.cat);fillBuckets(e?e.plan_id:(c?c.bucket:''));
   $('editOnly').hidden=!e;$('typeSeg').style.display=e?'none':'';
   setType(form.type); if(e)$('addTitle').textContent='Ubah catatan'; else {var c1=catById(form.cat);fillBuckets(opts.plan||(c1?c1.bucket:''));updMap();}
-  drawPeople();fsHint();
+  drawPeople();fsHint();form.xp=[];drawXpRows();
   openSheet('add'); if(!e)setTimeout(function(){$('amt').focus()},350);
 }
 $('amt').addEventListener('input',function(){var f=fmtIn(this.value);this.value=f?'Rp '+f:''});
@@ -2932,6 +3016,7 @@ $('saveEntry').onclick=function(){
   if(form.type!=='transfer')p.with_people=(form.people||[]).join(', ');
   if(form.type==='expense'){p.friend_share=Math.min(p.amount,num($('fshare').value));}
   if(form.type==='income'){p.titip=$('titipSw').getAttribute('aria-checked')==='true';if(p.titip&&!(form.people||[]).length){toast('Tag teman yang titip uangnya dulu',true);return}}
+  var xpL=xpCollect();if(xpL===false)return;
   if(form.type==='expense'){var wsel=walletOf(form.wallet);p.count_next=!!(wsel&&wsel.type==='credit'&&$('nextSw').getAttribute('aria-checked')==='true')}
   /* someone else paid (20 Oct): same as the Money Lover habit — a "titipan" income from them + the expense paid with it,
      both in one wallet, so the wallet, pos, week and Ringkasan all net to 0 but the entry and who paid stay visible */
@@ -2939,11 +3024,94 @@ $('saveEntry').onclick=function(){
     if(!(form.people||[]).length){toast('Tag siapa yang bayarin dulu',true);return}
     var inc=catById('other_income')?'other_income':((catsFor('income')[0]||{}).id||'');
     quickAdd({type:'income',amount:p.amount,date:p.date,wallet_id:p.wallet_id,category_id:inc,note:'Dibayarin '+p.with_people+(p.note?' · '+p.note:''),with_people:p.with_people,titip:true});
-    p.friend_share=p.amount;p.note=p.note||('Dibayarin '+p.with_people);quickAdd(p);
+    p.friend_share=p.amount;p.note=p.note||('Dibayarin '+p.with_people);quickAdd(p);xpSave(p.cid,xpL);
     closeAll();showTick('Tersimpan','Rp '+rp(p.amount)+' · dibayarin '+p.with_people);return}
   if(editId){p.id=editId;quickEdit(p)}else quickAdd(p);
-  closeAll();showTick(editId?'Diubah':'Tersimpan',entrySub(p));
+  xpSave(editId||p.cid,xpL);
+  closeAll();showTick(editId?'Diubah':'Tersimpan',entrySub(p)+(xpL.length?' · '+xpL.length+' barang':''));
 };
+/* ======================= expiry tracker (Dec 2026) =======================
+   S.items (server itemsState_): shared list of things with an expiry date — {id, owner, name, expires, status '', 'used', 'thrown', done_date, entry_id (own only)}.
+   Added from Keluar (optional rows, linked to the entry) or on the Kedaluwarsa page. Instant like entries: S.items changes at once, enqueue() sends it.
+   Reminder = Beranda card + badge (≤3 days or past) + app-icon badge where iOS allows it (needs notification permission there). */
+function xpHolderLbl(h){h=h||'both';return h==='both'?'Berdua':h===S.me?'Punyaku':'Punya '+(S.me==='innamul'?S.partnerName:'Suami')}
+function xpHoldBtns(attr,cur){var other=S.me==='innamul'?'putri':'innamul';return '<span class="xql">Punya</span>'+[['both','Berdua'],[S.me,'Aku'],[other,S.me==='innamul'?S.partnerName:'Suami']].map(function(o){return '<button type="button" '+attr(o[0])+' aria-pressed="'+((cur||'both')===o[0])+'">'+esc(o[1])+'</button>'}).join('')}
+var xpFilter='all';
+var XQ=[['3 hari',3],['1 minggu',7],['2 minggu',14],['1 bulan','1m'],['3 bulan','3m'],['6 bulan','6m'],['1 tahun','12m']],xpShowDone=false,xiCur=null;
+function ymdOf(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function xqDate(k){var d=new Date(S.today+'T00:00:00');if(typeof k==='string')d.setMonth(d.getMonth()+parseInt(k,10));else d.setDate(d.getDate()+k);return ymdOf(d)}
+function xpDays(d){return Math.round((new Date(d+'T00:00:00')-new Date(S.today+'T00:00:00'))/864e5)}
+function xpOpenList(){return (S.items||[]).filter(function(i){return !i.status}).sort(function(a,b){return String(a.expires).localeCompare(String(b.expires))})}
+function xpSoon(){return xpOpenList().filter(function(i){return xpDays(i.expires)<=3})}
+function xpWhen(d){var n=xpDays(d);if(n<0)return ['Lewat '+(-n)+' hr','red'];if(n===0)return ['Hari ini','red'];if(n===1)return ['Besok','org'];if(n<=3)return [n+' hari','org'];if(n<=60)return [n+' hari','grn'];return [dshort(d),'mut']}
+function xpIcon(n){n=String(n).toLowerCase();var R=[[/kucing|whiskas|me-o|cat food/,'🐱'],[/serum|toner|krim|cream|sunscreen|sunblock|skincare|lotion|masker|moistur|sabun|facial|cleanser|lip|parfum|sampo|shampo/,'🧴'],
+  [/obat|vitamin|suplemen|tablet|kapsul/,'💊'],[/susu|milk|yogurt|yoghurt|jus|juice|minuman|sirup/,'🥤'],[/roti|bread|kue|cake|tepung/,'🍞'],[/telur|egg|keju|cheese|mentega|butter/,'🍳'],
+  [/daging|ayam|ikan|udang|sosis|nugget|beef|chicken/,'🐟'],[/kopi|coffee|teh\b/,'☕'],[/sayur|bayam|tomat|wortel|selada|cabai|cabe|buah|apel|pisang|jeruk|mangga|anggur|semangka/,'🧺']];
+  /* only emoji with a Fluent picture (var FLUENT), so they match the rest of the app */
+  for(var i=0;i<R.length;i++)if(R[i][0].test(n))return R[i][1];return '🛒'}
+function renderXp(){if(!S)return;var soon=xpSoon(),n=soon.length;
+  var b=$('xpBadge');if(b){b.hidden=!n;b.textContent=n}
+  var c=$('xpCard');if(c){c.hidden=!n;if(n){var over=soon.some(function(i){return xpDays(i.expires)<0});
+    c.innerHTML='<i class="chev" aria-hidden="true">›</i><div class="th"><small>⏰ Segera kedaluwarsa</small><b class="'+(over?'over':'')+'">'+n+' barang</b></div><div class="xl">'+
+      soon.slice(0,3).map(function(i){var dn=xpDays(i.expires);return '<span><b class="nt">'+esc(i.name)+'</b> <span>'+(dn>1?dn+' hari lagi':xpWhen(i.expires)[0].toLowerCase())+'</span></span>'}).join(' · ')+(n>3?'<span> · +'+(n-3)+' lagi</span>':'')+'</div>'}}
+  try{if(navigator.setAppBadge){if(n)navigator.setAppBadge(n).catch(function(){});else navigator.clearAppBadge().catch(function(){})}}catch(e){}
+  if($('expiry').classList.contains('on'))drawXp()}
+function openXp(){closeAll();go('expiry');drawXp()}
+function drawXp(){var F=function(i){return xpFilter==='all'||(i.holder||'both')===xpFilter},L=xpOpenList().filter(F),G=[['Sudah lewat',function(n){return n<0}],['Hari ini – 3 hari lagi',function(n){return n>=0&&n<=3}],['Minggu ini',function(n){return n>3&&n<=7}],['Nanti',function(n){return n>7}]];
+  var row=function(i){var w=xpWhen(i.expires),who=' · <span class="xhold">'+xpHolderLbl(i.holder)+'</span>';
+    return '<button class="item" data-xpi="'+esc(i.id)+'"><div class="ico">'+emo(xpIcon(i.name))+'</div><div class="mid"><div class="t nt">'+esc(i.name)+'</div><div class="s">'+
+      (i.status?(i.status==='used'?'✓ Terpakai ':'🗑 Dibuang ')+dshort(i.done_date):'Kedaluwarsa '+dshort(i.expires))+who+'</div></div>'+(i.status?'':'<div class="xbadge '+w[1]+'">'+w[0]+'</div>')+'</button>'};
+  var mo=S.today.slice(0,7),done=(S.items||[]).filter(function(i){return i.status&&i.status!=='deleted'&&F(i)}).sort(function(a,b){return String(b.done_date).localeCompare(String(a.done_date))});
+  var cnt=function(st){return done.filter(function(i){return i.status===st&&String(i.done_date).slice(0,7)===mo}).length},used=cnt('used'),thr=cnt('thrown');
+  var other=S.me==='innamul'?'putri':'innamul';
+  var sg=$('xpSeg');if(!sg.querySelector('button'))sg.innerHTML=[['all','Semua'],[S.me,'Punyaku'],[other,xpHolderLbl(other)],['both','Berdua']].map(function(o){return '<button aria-pressed="false" data-xpf="'+o[0]+'">'+esc(o[1])+'</button>'}).join('');
+  sg.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.xpf===xpFilter)});
+  var html='<div class="xpstat"><div><small>Masih ada</small><b>'+L.length+'</b></div><div><small>Terpakai bulan ini</small><b class="green">'+used+'</b></div><div><small>Dibuang bulan ini</small><b class="'+(thr?'red':'')+'">'+thr+'</b></div></div>';
+  G.forEach(function(g){var a=L.filter(function(i){return g[1](xpDays(i.expires))});if(a.length)html+='<div class="dayh">'+g[0]+'<span>'+a.length+'</span></div><div class="list">'+a.map(row).join('')+'</div>'});
+  if(!L.length)html+='<div class="empty" style="margin-top:16px">Belum ada barang. Tambahkan saat mencatat belanja (Keluar › Barang kedaluwarsa), atau pakai tombol di atas.</div>';
+  if(done.length)html+='<button class="dayh xptog" data-xpdone>Selesai (60 hari terakhir)<span>'+done.length+(xpShowDone?' ▴':' ▾')+'</span></button>'+(xpShowDone?'<div class="list">'+done.map(row).join('')+'</div>':'');
+  html+='<div class="foot">Barang muncul di Beranda mulai 3 hari sebelum kedaluwarsa. Ketuk barang untuk menandai terpakai atau dibuang.</div>';
+  $('xpBody').innerHTML=html}
+function openItem(id){var it=id?(S.items||[]).filter(function(x){return x.id===id})[0]:null;xiCur=it||null;
+  $('xiTitle').textContent=it?'Barang':'Barang baru';$('xiName').value=it?it.name:'';$('xiDate').value=it?it.expires:'';xiHold=it?(it.holder||'both'):(xpFilter!=='all'?xpFilter:'both');drawXiHold();drawXiQuick();
+  var info='';if(it){var e=it.entry_id&&findEntry(it.entry_id);if(e)info='Dari catatan '+e.label+' · Rp '+rp(e.amount)+' · '+dshort(e.date);else if(it.owner!==S.me)info='Dicatat '+S.partnerName;
+    if(it.status)info=(it.status==='used'?'✓ Terpakai':'🗑 Dibuang')+' '+dshort(it.done_date)+(info?' · '+info:'')}
+  $('xiInfo').hidden=!info;$('xiInfo').textContent=info;
+  $('xiBtns').innerHTML=!it?'':it.status?'<button class="white" data-xist="">Kembalikan ke daftar</button>':'<button class="black" data-xist="used">✓ Terpakai</button><button class="white danger" data-xist="thrown">🗑 Dibuang</button>';
+  $('xiFoot').innerHTML=it?'<button class="link" data-xist="deleted">Hapus (salah catat)</button>':'Untuk barang yang sudah ada di rumah. Belanja baru? Tambahkan saat mencatat pengeluaran.';
+  openSheet('xItem');if(!it)setTimeout(function(){$('xiName').focus()},350)}
+var xiHold='both';
+function drawXiHold(){$('xiHold').innerHTML=xpHoldBtns(function(h){return 'data-xih="'+h+'"'},xiHold)}
+function drawXiQuick(){var v=$('xiDate').value;$('xiQuick').innerHTML=XQ.map(function(q){var d=xqDate(q[1]);return '<button type="button" data-xiq="'+d+'" aria-pressed="'+(v===d)+'">'+q[0]+'</button>'}).join('')}
+$('xiDate').addEventListener('change',drawXiQuick);
+$('xiSave').onclick=function(){var n=$('xiName').value.trim(),d=$('xiDate').value;if(!n){toast('Isi nama barangnya',true);return}if(!d){toast('Pilih tanggal kedaluwarsa',true);return}
+  if(xiCur){xiCur.name=n;xiCur.expires=d;xiCur.holder=xiHold;enqueue('editItem',{id:xiCur.id,name:n,expires:d,holder:xiHold});closeAll();renderXp();showTick('Diubah',n+' · '+dshort(d))}
+  else{xpSave('',[{name:n,expires:d,holder:xiHold}]);closeAll();showTick('Tersimpan',n+' · '+dshort(d))}};
+function xpSetStatus(st){var it=xiCur;if(!it)return;it.status=st;it.done_date=st?S.today:'';if(st==='deleted')S.items=(S.items||[]).filter(function(x){return x!==it});
+  enqueue('setItemStatus',{id:it.id,status:st,date:S.today});closeAll();renderXp();
+  showTick({used:'Terpakai',thrown:'Dibuang',deleted:'Dihapus','':'Dikembalikan'}[st],it.name)}
+function xpSave(entryId,list){if(!list||!list.length)return;var items=list.map(function(x){return {cid:newId(),name:x.name,expires:x.expires,holder:x.holder||'both',entry_id:entryId||''}});
+  S.items=S.items||[];items.forEach(function(x){S.items.push({id:x.cid,owner:S.me,name:x.name,expires:x.expires,holder:x.holder,status:'',done_date:'',entry_id:x.entry_id})});
+  enqueue('addItems',{entry_id:entryId||'',items:items});renderXp()}
+/* add form rows (Keluar only): name + date + quick dates; nothing is required — empty rows are skipped */
+function drawXpRows(){var box=$('xpRows');if(!box)return;form.xp=form.xp||[];
+  box.innerHTML=form.xp.map(function(x,i){return '<div class="xprow"><div class="xr1"><input data-xpn="'+i+'" value="'+esc(x.name)+'" placeholder="Nama barang, misal: Susu UHT" autocomplete="off" autocapitalize="sentences" enterkeyhint="done"><button type="button" class="xdel" data-xpdel="'+i+'" aria-label="Hapus barang">×</button></div>'+
+    '<div class="xr1" style="margin-top:8px"><span class="xdl">Kedaluwarsa</span><input type="date" data-xpd="'+i+'" value="'+esc(x.expires)+'" aria-label="Tanggal kedaluwarsa"></div>'+
+    '<div class="xq">'+XQ.map(function(q){var d=xqDate(q[1]);return '<button type="button" data-xpq="'+i+'|'+d+'" aria-pressed="'+(x.expires===d)+'">'+q[0]+'</button>'}).join('')+'</div>'+
+    '<div class="xq">'+xpHoldBtns(function(h){return 'data-xph="'+i+'|'+h+'"'},x.holder)+'</div></div>'}).join('');
+  var old=$('xpOld'),L=editId?(S.items||[]).filter(function(x){return x.entry_id===editId}):[];old.hidden=!L.length;
+  old.innerHTML=L.length?'Sudah dicatat: '+L.map(function(x){return '<span class="nt">'+esc(x.name)+'</span> ('+dshort(x.expires)+')'}).join(', '):''}
+function xpSync(){(form.xp||[]).forEach(function(x,i){var n=document.querySelector('[data-xpn="'+i+'"]'),d=document.querySelector('[data-xpd="'+i+'"]');if(n)x.name=n.value;if(d)x.expires=d.value})}
+function xpCollect(){if(form.type!=='expense')return [];xpSync();var out=[];
+  for(var i=0;i<(form.xp||[]).length;i++){var x=form.xp[i],n=String(x.name||'').trim();if(!n&&!x.expires)continue;
+    if(!n){toast('Isi nama barangnya',true);return false}if(!x.expires){toast('Pilih tanggal kedaluwarsa untuk '+n,true);return false}out.push({name:n,expires:x.expires,holder:x.holder||'both'})}
+  return out}
+$('xpAdd').onclick=function(){xpSync();form.xp.push({name:'',expires:''});drawXpRows();var ins=document.querySelectorAll('[data-xpn]');if(ins.length)ins[ins.length-1].focus()};
+$('xpRows').addEventListener('click',function(e){var g;
+  if((g=e.target.closest('[data-xpdel]'))){xpSync();form.xp.splice(+g.dataset.xpdel,1);drawXpRows();return}
+  if((g=e.target.closest('[data-xph]'))){xpSync();var h=g.dataset.xph.split('|');form.xp[+h[0]].holder=h[1];drawXpRows();return}
+  if((g=e.target.closest('[data-xpq]'))){xpSync();var k=g.dataset.xpq.split('|');form.xp[+k[0]].expires=k[1];drawXpRows()}});
+$('xpRows').addEventListener('change',function(e){if(e.target.dataset.xpd!=null){xpSync();drawXpRows()}});
 $('delEntry').onclick=function(){if(!editId)return;var id=editId;closeAll();quickDelete(id)};
 function drawCats(q){q=(q||'').toLowerCase();var kind=form.type==='income'?'income':'expense';var list=catsFor(kind);var groups={};
   list.forEach(function(c){var g=S.me==='innamul'?(c.ml_parent||'Lainnya'):groupName(c);(groups[g]=groups[g]||[]).push(c)});
@@ -3153,6 +3321,14 @@ document.addEventListener('click',function(e){
   if(t.closest('[data-inact]')){showInact=!showInact;renderWallet();return}
   if(t.closest('[data-shared]')){dtOpen('Antara kita',($('sharedBox').innerHTML.replace(/<div class="sec">[\s\S]*?<\/div>/,'')||'<div class="empty">Belum ada catatan bersama.</div>')+'<div class="foot">Uang belanja, minta ganti, dan ganti uang di antara kalian berdua.</div>');return}
   if(t.closest('[data-cal]')){openCal();return}
+  if(t.closest('[data-xp]')){openXp();return}
+  if((g=t.closest('[data-xpi]'))){openItem(g.dataset.xpi);return}
+  if(t.closest('[data-xpnew]')){openItem(null);return}
+  if(t.closest('[data-xpdone]')){xpShowDone=!xpShowDone;drawXp();return}
+  if((g=t.closest('[data-xist]'))){xpSetStatus(g.dataset.xist);return}
+  if((g=t.closest('[data-xih]'))){xiHold=g.dataset.xih;drawXiHold();return}
+  if((g=t.closest('[data-xpf]'))){xpFilter=g.dataset.xpf;drawXp();return}
+  if((g=t.closest('[data-xiq]'))){$('xiDate').value=g.dataset.xiq;drawXiQuick();return}
   if((g=t.closest('[data-calday]'))){CAL.day=CAL.day===g.dataset.calday?null:g.dataset.calday;drawCal();return}
   if(t.closest('[data-xfer]')){openAdd({type:'transfer'});return}
   if(t.closest('[data-fxjump]')){var fj=document.querySelector('#wlist .dayh, #wlist .fxh');if(fj)fj.scrollIntoView({behavior:'smooth',block:'start'});return}
@@ -3277,6 +3453,7 @@ function openTx(id){var e=(S.recent||[]).concat(S.cycleEntries||[],HIST?HIST.ent
   $('txName').textContent=e.label;$('txAmt').textContent='Rp '+rp(Math.abs(e.amount));$('txMeta').textContent=(e.type==='transfer'?e.wallet+' → '+e.to_wallet:(e.wallet||e.person||''))+' · '+dshort(e.date);
   var b=mySide().filter(function(p){return p.id===e.plan_id})[0];
   var rows=[['Catatan',e.note||'–'],['Pos',b?b.name:'–']];if(e.with_people)rows.push(['Dengan',e.with_people]);if(e.friend_share)rows.push(e.type==='income'?['Titipan teman','Ya · tidak dihitung pemasukan']:['Bagian teman','Rp '+rp(e.friend_share)+' · bagianmu Rp '+rp(e.amount-e.friend_share)]);
+  var xpE=(S.items||[]).filter(function(x){return x.entry_id&&x.entry_id===e.id});if(xpE.length)rows.push(['Kedaluwarsa',xpE.map(function(x){return x.name+' ('+dshort(x.expires)+(x.status==='used'?' ✓':x.status==='thrown'?' 🗑':'')+')'}).join(', ')]);
   if(e.with_partner)rows.push(['Bareng pasangan','Ya']); if(e.ask_payback)rows.push(['Minta ganti',e.settled?'Impas':'Belum']);
   if(false)rows.push(['Money Lover',(e.ml||typeLabel(e.type))+' · '+(e.ml_synced?'tersinkron':'menunggu sinkron')]);
   $('txRows').innerHTML=rows.map(function(r){return '<div class="fr"><span>'+r[0]+'</span><span class="ml-auto muted" style="text-align:right">'+esc(r[1])+'</span></div>'}).join('');
@@ -3511,10 +3688,25 @@ var EN={
 'Cicilan mesin cuci':'Washing machine installment','Dapur':'Kitchen','Makan kucing':'Cat food','Istri renang':'Wife’s swimming','Gigi':'Dentist',
 'Suami ngegym':'Husband’s gym','Liburan':'Holiday','Qurban':'Qurban','Dana darurat':'Emergency fund',
 /* weekdays */
+'Punya':'Whose','Berdua':'Both','Aku':'Me','Punyaku':'Mine','Suami':'Husband','Punya siapa':'Whose','Semua':'All',
+'Kedaluwarsa':'Expiry','Barang kedaluwarsa':'Items that expire','opsional':'optional','+ Tambah barang':'+ Add item','Barang':'Item','Barang baru':'New item',
+'✓ Terpakai':'✓ Used','🗑 Dibuang':'🗑 Thrown away','Terpakai':'Used','Dibuang':'Thrown away','Dihapus':'Deleted','Kembalikan ke daftar':'Back to the list','Hapus (salah catat)':'Delete (added by mistake)',
+'Masih ada':'Still there','Terpakai bulan ini':'Used this month','Dibuang bulan ini':'Thrown away this month','Sudah lewat':'Expired','Hari ini – 3 hari lagi':'Today – 3 days','Nanti':'Later',
+'⏰ Segera kedaluwarsa':'⏰ Expiring soon','Segera kedaluwarsa':'Expiring soon','besok':'tomorrow','hari ini':'today','Besok':'Tomorrow','1 minggu':'1 week','2 minggu':'2 weeks','1 bulan':'1 month','3 bulan':'3 months','6 bulan':'6 months','1 tahun':'1 year',
+'Makanan, skincare & lainnya · dilihat berdua':'Food, skincare & more · shared by both of you','Nama barang, misal: Susu UHT':'Item name, e.g. UHT milk','Misal: Susu UHT':'E.g. UHT milk','Tanggal kedaluwarsa':'Expiry date','Hapus barang':'Remove item',
+'Isi nama barangnya':'Type the item’s name','Pilih tanggal kedaluwarsa':'Pick the expiry date',
+'Belum ada barang. Tambahkan saat mencatat belanja (Keluar › Barang kedaluwarsa), atau pakai tombol di atas.':'No items yet. Add them when you record a purchase (Out › Items that expire), or use the button above.',
+'Barang muncul di Beranda mulai 3 hari sebelum kedaluwarsa. Ketuk barang untuk menandai terpakai atau dibuang.':'Items show on Home from 3 days before they expire. Tap an item to mark it used or thrown away.',
+'Untuk barang yang sudah ada di rumah. Belanja baru? Tambahkan saat mencatat pengeluaran.':'For things already at home. New shopping? Add items when you record the expense.',
 'Selesai':'Done','Hapus angka':'Delete digit','Sen':'Mon','Sel':'Tue','Rab':'Wed','Kam':'Thu','Jum':'Fri','Sab':'Sat','Min':'Sun'
 };
 /* [pattern, replacement] for text built from pieces (amounts, dates, names) */
 var EN_RULES=[
+  /* Dec 2026: Kedaluwarsa */
+  [/^Punya (.+)$/,'$1’s'],
+  [/^Lewat (\d+) hr$/,'$1 d over'],[/^lewat (\d+) hr$/,'$1 d over'],[/^(\d+) hari$/,'$1 days'],[/^(\d+) hari lagi$/,'in $1 days'],[/^(\d+) barang$/,'$1 items'],[/^ · \+(\d+) lagi$/,' · +$1 more'],
+  [/^Kedaluwarsa (\d.*)$/,'Expires $1'],[/ · dicatat (.+)$/,' · added by $1'],[/^Dicatat /,'Added by '],[/^Dari catatan /,'From entry '],[/^✓ Terpakai /,'✓ Used '],[/^🗑 Dibuang /,'🗑 Thrown away '],
+  [/^Pilih tanggal kedaluwarsa untuk /,'Pick the expiry date for '],[/^Sudah dicatat: /,'Already added: '],[/^Selesai \(60 hari terakhir\)/,'Done (last 60 days)'],[/ · (\d+) barang$/,' · $1 items'],
   /* 30 Oct: Ke mana uangnya? */
   [/^💸 Ke mana uangnya\? ›$/,'💸 Where did the money go? ›'],[/^Ke mana uangnya\? ›$/,'Where did the money go? ›'],[/^Ke mana uangnya\?$/,'Where did the money go?'],
   [/^Siklus gaji (.+) · semua uang di dompetmu \(Total uangku\), dijumlah sampai cocok\.$/,'Pay cycle $1 · all the money in your wallets (My total), adding up exactly.'],
@@ -3668,7 +3860,7 @@ document.querySelectorAll('[data-lang-set]').forEach(function(b){b.setAttribute(
    • drag a bottom panel (sheet) down → close it
    Both follow the finger and snap back if not dragged far enough. */
 (function(){
-  var BACK={card:'wallet',flexi:'wallet',all:'home',review:'home',calendar:'home'};
+  var BACK={card:'wallet',flexi:'wallet',all:'home',review:'home',calendar:'home',expiry:'home'};
   var EASE='transform .3s cubic-bezier(.32,.72,0,1)';
   function curScreen(){var s=document.querySelector('.screen.on');return s&&s.id}
   function topSheet(){var on=[].slice.call(document.querySelectorAll('.sheet.on'));return on[on.length-1]||null}
@@ -3864,7 +4056,7 @@ document.addEventListener('change',function(e){var s=e.target.closest&&e.target.
 /* ======================= pull down to refresh + automatic update check =======================
    Pull down at the top of a main screen: fetches the newest numbers, and if a new version of the
    app was uploaded to GitHub it reloads into it. Opening the app also checks for a new version. */
-var BUILD='demo-202611130232';
+var BUILD='demo-202612050756';
 function checkUpdate(){
   if(IN_GOOGLE||LOCAL_DEV||!/^https:/.test(location.protocol))return Promise.resolve(false);
   return fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
