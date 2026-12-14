@@ -1059,6 +1059,42 @@ input,textarea{caret-color:var(--accent)}
 .xpold{font-size:14px;color:var(--muted);padding:0 4px 8px}
 .xprow .xsug{padding:8px 0 0}#xiSug{padding:10px 20px 0}
 .xbadge{font-family:var(--f-round);font-weight:700;font-size:14px;white-space:nowrap;flex:none}
+/* ===== Rencana beli / planned purchases (Dec 2026) ===== */
+a.scanbtn{text-decoration:none}
+/* tap feedback on planned-buy rows (Pribiwi 14 Dec: "just a bit of colour change when tapped"): the row turns grey, then the sheet slides up */
+#wish .item{transition:background-color .3s}
+#wish .item:active,#wish .item.tap{background:var(--fill);transition-duration:.05s}
+#wiDate,#wiPos{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:16px;font-weight:600;color:var(--ink);text-align:right;text-align-last:right;-webkit-appearance:none;appearance:none;min-height:40px}
+#wiDate::-webkit-date-and-time-value{text-align:right}
+#wiPosInfo{margin-top:8px}.wmsg .up{color:var(--orange)}.wmsg .okc{color:var(--green)}
+.wprog{height:4px;border-radius:2px;background:var(--fill);margin-top:6px;overflow:hidden}.wprog i{display:block;height:100%;background:var(--accent);border-radius:2px}
+.wwhen.late{color:var(--orange);font-weight:600}
+:root .today.wish .th small{font-size:19px;font-weight:700;color:var(--ink);letter-spacing:-.2px}:root .today.wish .th b{font-size:19px}
+:root .today.wish .xl{font-size:14px;color:var(--muted);margin-top:4px;line-height:1.4}:root .today.wish .xl b{color:var(--ink);font-weight:600}
+.wimg{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
+.item .ico.wico{overflow:hidden;background:#fff}
+.wshop{font-size:12px;font-weight:600;padding:1px 7px;border-radius:9px;color:#fff;margin-right:2px;white-space:nowrap}
+.wshop.tokopedia{background:#03AC0E}.wshop.shopee{background:#EE4D2D}.wshop.tiktok{background:#111}.wshop.other{background:var(--fill);color:var(--ink)}
+.item .mid .t.wname{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.25}
+.wamt{text-align:right;flex:none;font-family:var(--f-round);font-weight:700;font-size:15px;white-space:nowrap}.wamt small{display:block;font-family:inherit;font-weight:500;font-size:12px;color:var(--muted)}
+.wlink{margin:14px 20px 0;background:var(--card);border-radius:20px;padding:12px 14px}
+.wlink textarea{width:100%;border:0;background:var(--fill);border-radius:12px;padding:10px 12px;font-size:16px;color:var(--ink);font-family:inherit;resize:none;min-height:64px;box-sizing:border-box}
+.wlink .wlb{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.wmsg{margin:10px 24px 0;font-size:14px;line-height:1.4;color:var(--muted)}.wmsg.ok{color:var(--green)}.wmsg.bad{color:var(--orange)}
+.wprev{margin:12px 20px 0;display:flex;gap:12px;align-items:center}.wprev img{width:64px;height:64px;border-radius:14px;object-fit:cover;background:#fff;flex:none}.wprev span{font-size:13px;color:var(--muted);line-height:1.35}
+#wItem .xq{padding:0 20px;margin-top:10px}
+.wopt{margin:8px 20px 0;background:var(--card);border-radius:18px;padding:10px 12px;display:flex;gap:10px;align-items:flex-start}
+.wopt .wr{flex:none;width:24px;height:24px;border-radius:12px;border:2px solid var(--muted-3,#c7c7cc);background:none;margin-top:7px;padding:0}
+.wopt.on .wr{border-color:var(--accent);background:radial-gradient(circle,var(--accent) 0 5px,transparent 6px)}
+.wopt.on{box-shadow:0 0 0 2px var(--accent) inset}
+.wopt .wob{flex:1;min-width:0}
+.wopt .wo1{display:flex;gap:6px;align-items:center}
+.wopt input{min-width:0;border:0;background:var(--fill);border-radius:10px;padding:8px 9px;font-size:16px;color:var(--ink);font-family:inherit}
+.wopt .wm{width:52px;flex:none;text-align:center;font-weight:600}.wopt .wp{flex:1;font-weight:600}.wopt .wl{width:100%;margin-top:6px;box-sizing:border-box;font-size:14px}
+.wopt .wo1 span{font-size:14px;color:var(--muted);white-space:nowrap}
+.wopt .woi{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.35}.wopt .woi b{color:var(--ink);font-weight:600}.wopt .woi .up{color:var(--orange)}
+.wopt.cash{align-items:center;width:calc(100% - 40px);border:0;font:inherit;color:var(--ink);text-align:left;box-sizing:border-box}.wopt.cash .wr{margin-top:0}.wopt.cash .wob{font-size:15px}.wopt.cash small{display:block;color:var(--muted);font-size:13px}
+.wopt .xdel{flex:none;width:30px;height:30px;border-radius:15px;background:var(--fill);color:var(--muted);font-size:18px;border:0;line-height:1;margin-top:3px}
 /* ===== camera scan / OCR (Dec 2026) ===== */
 .scanrow{display:flex;justify-content:center;margin:-4px 0 6px}
 .scanbtn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 14px;border-radius:16px;background:var(--fill);border:0;font-size:14px;font-weight:600;color:var(--accent);font-family:inherit}
@@ -1175,6 +1211,13 @@ input,textarea{caret-color:var(--accent)}
   <div id="xpBody"></div>
 </section>
 
+<!-- RENCANA BELI (Dec 2026) -->
+<section class="screen" id="wish">
+  <div class="title"><button class="round" data-go="save" aria-label="Kembali">‹</button><div><h1 style="font-size:26px">Rencana beli</h1><p>Barang yang mau dibeli · dilihat berdua</p></div></div>
+  <div class="btns" style="padding-top:4px"><button class="black" data-wnew>+ Tambah barang</button></div>
+  <div id="wishBody"></div>
+</section>
+
 <section class="screen" id="review">
   <div class="title"><button class="round" data-go="home" aria-label="Kembali">‹</button><div><h1 style="font-size:26px">Ringkasan</h1><p>Hanya catatanmu sendiri</p></div></div>
   <div class="cyc"><button class="round" id="rvPrev" aria-label="Siklus sebelumnya">‹</button><b id="rvLbl"></b><button class="round" id="rvNext" aria-label="Siklus berikutnya">›</button></div>
@@ -1195,6 +1238,7 @@ input,textarea{caret-color:var(--accent)}
 <section class="screen" id="save">
   <div class="title"><div><h1>Tabungan</h1><p>Uang yang dikumpulkan untuk nanti</p></div><button class="pillbtn ml-auto" data-open="newPot" id="newPotBtn">+ Baru</button></div>
   <div class="total tapcard" data-detail="pots" role="button" aria-label="Rincian tabungan"><i class="chev" aria-hidden="true">›</i><div><small>Total semua tabungan</small><b id="potTotal"></b></div><span style="font-size:13px;opacity:.8;text-align:right" id="potMonthly"></span></div>
+  <div class="today wish tapcard" id="wishCard" data-wish role="button" aria-label="Rencana beli"></div>
   <div id="saveNow"></div>
   <div class="sec"><h2>Tabungan kita</h2></div>
   <div class="hint" id="potHint"></div>
@@ -1332,6 +1376,28 @@ input,textarea{caret-color:var(--accent)}
   <div class="explain m" id="xiInfo" hidden></div>
   <div class="btns" id="xiBtns"></div>
   <div class="foot" id="xiFoot"></div>
+</div>
+
+<!-- SHEET: rencana beli (Dec 2026) -->
+<div class="sheet" id="wItem" role="dialog" aria-modal="true" aria-label="Rencana beli">
+  <div class="grab"></div>
+  <div class="sbar"><button class="round" data-close>Batal</button><b id="wiTitle">Rencana beli</b><button class="black" id="wiSave">Simpan</button></div>
+  <div class="wlink"><textarea id="wiLink" rows="2" placeholder="Tempel link (atau teks share) dari Tokopedia, Shopee, atau TikTok Shop" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Link toko"></textarea>
+    <div class="wlb"><button type="button" class="scanbtn" id="wiPaste">📋 Tempel</button><button type="button" class="scanbtn" id="wiFetch">↻ Ambil harga</button><a class="scanbtn" id="wiOpen" target="_blank" rel="noopener noreferrer" hidden>Buka di toko ↗</a></div></div>
+  <div class="wmsg" id="wiMsg" hidden></div>
+  <div class="wprev" id="wiPrev" hidden></div>
+  <div class="form"><label><span>Nama</span><input id="wiName" placeholder="Misal: Stroller" autocomplete="off" autocapitalize="words"></label><label><span>Harga</span><input id="wiPrice" inputmode="numeric" placeholder="Rp 0" aria-label="Harga"></label><label><span>Catatan</span><input id="wiNote" placeholder="Misal: warna abu, tunggu promo 12.12" autocomplete="off"></label></div>
+  <div class="form"><label><span>Kapan beli</span><input type="date" id="wiDate" aria-label="Kapan beli"></label><label><span>Uang dari</span><select id="wiPos" aria-label="Uang dari"></select></label></div>
+  <div class="xq" id="wiWhen"></div>
+  <div class="wmsg" id="wiPosInfo" hidden></div>
+  <div class="xq" id="wiHold"></div>
+  <div class="form"><div class="fr"><span>Rahasia<br><small class="muted">hanya kamu yang bisa lihat (misal: kado)</small></span><button class="sw" role="switch" aria-checked="false" id="wiPriv" aria-label="Rahasia"></button></div></div>
+  <div class="sec"><h2>Cara bayar</h2></div>
+  <div class="hint" style="padding:0 20px">Salin pilihan cicilan dari halaman toko (berapa bulan × berapa per bulan), lalu pilih satu.</div>
+  <div id="wiOpts"></div>
+  <div class="xq" id="wiQuick"></div>
+  <div class="btns" id="wiBtns"></div>
+  <div class="foot" id="wiFoot"></div>
 </div>
 
 <!-- SHEET: card details (17 Oct) - one sheet, filled by openDetail() -->
@@ -1515,7 +1581,12 @@ var TABS = {
   // expiry tracker (Dec 2026): things bought (food, skincare…) with their expiry date. Shared list — both see every item.
   // status: '' = still there, 'used' = terpakai, 'thrown' = dibuang, 'deleted' = removed by mistake
   // holder = whose it is: 'innamul', 'putri' or 'both' (owner = who added it)
-  Items:      ['id', 'owner', 'name', 'expires', 'entry_id', 'status', 'done_date', 'created_at', 'holder']
+  Items:      ['id', 'owner', 'name', 'expires', 'entry_id', 'status', 'done_date', 'created_at', 'holder'],
+  // planned purchases / "Rencana beli" (Dec 2026): things we want to buy, with the shop link, price and instalment options.
+  // options = JSON [{m: months, pay: per month, lbl: 'GoPayLater'}], pick = index of the chosen option ('' = pay at once)
+  // status: '' = still planned, 'bought', 'dropped' (tidak jadi), 'deleted'; private = only the owner sees it
+  // buy_date = when we plan to buy it; plan_id = where the money comes from: a Plan pos id, or 'pot:<Pots id>' for a savings pot
+  Wishes:     ['id', 'owner', 'name', 'url', 'shop', 'price', 'price_date', 'image', 'note', 'holder', 'options', 'pick', 'status', 'done_date', 'created_at', 'private', 'buy_date', 'plan_id']
 };
 var USERS = ['innamul', 'putri'];
 var SIDE = { innamul: 'suami', putri: 'istri' };
@@ -1553,6 +1624,8 @@ function api(token, action, payload) {
     if (action === 'login') return { ok: true, data: login_(payload.user, payload.pin) };
     var user = userFromToken_(token);
     if (!user) return { ok: false, error: 'LOGIN' };
+    // reads a shop page (Rencana beli, Dec 2026): can take a few seconds, touches no data, so it runs outside the lock
+    if (action === 'fetchProduct') return { ok: true, data: fetchProduct_(payload && payload.url) };
     ensureSchema_();
     var fn = ACTIONS[action];
     if (!fn) return { ok: false, error: 'Aksi tidak dikenal: ' + action };
@@ -1569,7 +1642,7 @@ function api(token, action, payload) {
 /* ------------------------------------------------------------------ */
 /* Auth: PIN per person, token kept per device                          */
 /* ------------------------------------------------------------------ */
-var SCHEMA_V = '10';
+var SCHEMA_V = '12';
 function ensureSchema_() {
   if (props_().getProperty('SCHEMA') === SCHEMA_V) return;
   Object.keys(TABS).forEach(function (t) {
@@ -1886,6 +1959,7 @@ function buildState_(me) {
   };
 
   state.items = itemsState_(me, today);
+  state.wishes = wishesState_(me, today);
   if (me === 'innamul') {
     state.card = cardState_(cfg, wallets, bal, entries, today);
     state.lent = lentState_(entries, loanPeople);
@@ -1904,6 +1978,40 @@ function itemsState_(me, today) {
       done_date: String(it.done_date || ''), holder: holder_(it.holder), entry_id: it.owner === me ? String(it.entry_id || '') : '', created_at: String(it.created_at || '') }; })
     .sort(function (a, b) { return a.expires.localeCompare(b.expires); });
 }
+/* Rencana beli (Dec 2026): shared list like Items; a private wish only goes to the person who added it. Done ones kept 90 days. */
+function wishesState_(me, today) {
+  var since = addDays_(today, -90);
+  return DB.all('Wishes').filter(function (w) { var st = String(w.status || '');
+      return st !== 'deleted' && (!bool_(w['private']) || w.owner === me) && (!st || String(dstr_(w.done_date)) >= since || wishPaying_(w, today)); })
+    .map(function (w) { var o = []; try { o = JSON.parse(w.options || '[]') || []; } catch (e) { o = []; }
+      return { id: String(w.id), owner: w.owner, name: String(w.name || ''), url: String(w.url || ''), shop: String(w.shop || ''), price: num_(w.price),
+        price_date: dstr_(w.price_date), image: String(w.image || ''), note: String(w.note || ''), holder: holder_(w.holder), options: wishOpts_(o),
+        pick: w.pick === '' || w.pick === null || w.pick === undefined ? -1 : num_(w.pick), status: String(w.status || ''), done_date: dstr_(w.done_date),
+        created_at: String(w.created_at || ''), 'private': bool_(w['private']), buy_date: dstr_(w.buy_date), plan_id: String(w.plan_id || '') }; })
+    .sort(function (a, b) { return b.created_at.localeCompare(a.created_at); });
+}
+/* bought on instalments and still being paid: kept in the list (Sedang dicicil) until the last month */
+function wishPaying_(w, today) { if (String(w.status) !== 'bought' || w.pick === '' || w.pick === null || w.pick === undefined) return false;
+  var o = []; try { o = JSON.parse(w.options || '[]') || []; } catch (e) { return false; } var x = o[num_(w.pick)]; if (!x) return false;
+  var st = dstr_(w.buy_date) || dstr_(w.done_date); if (!st) return false; var d = new Date(st + 'T00:00:00'); d.setMonth(d.getMonth() + num_(x.m) + 1);
+  return fmt_(d) >= today; }
+function dstr_(d) { if (!d) return ''; if (Object.prototype.toString.call(d) === '[object Date]') return fmt_(d); return String(d).slice(0, 10); }
+function wishOpts_(o) { return (o || []).slice(0, 12).map(function (x) { return { m: Math.max(1, Math.min(60, Math.round(num_(x.m)) || 1)), pay: Math.max(0, num_(x.pay)), lbl: String(x.lbl || '').slice(0, 40) }; }); }
+function wishRow_(p) { var r = {};
+  if (p.name !== undefined) { r.name = String(p.name || '').trim().slice(0, 200); if (!r.name) throw new Error('Nama barang wajib diisi'); }
+  if (p.url !== undefined) r.url = String(p.url || '').trim().slice(0, 500);
+  if (p.shop !== undefined) r.shop = String(p.shop || '').slice(0, 20);
+  if (p.price !== undefined) r.price = Math.max(0, num_(p.price));
+  if (p.price_date !== undefined) r.price_date = String(p.price_date || '').slice(0, 10);
+  if (p.image !== undefined) r.image = /^https:\/\//.test(String(p.image || '')) ? String(p.image).slice(0, 500) : '';
+  if (p.note !== undefined) r.note = String(p.note || '').slice(0, 300);
+  if (p.holder !== undefined) r.holder = holder_(p.holder);
+  if (p.options !== undefined) r.options = JSON.stringify(wishOpts_(p.options));
+  if (p.pick !== undefined) r.pick = num_(p.pick) >= 0 && p.pick !== '' && p.pick !== null ? Math.round(num_(p.pick)) : '';
+  if (p['private'] !== undefined) r['private'] = !!p['private'];
+  if (p.buy_date !== undefined) { var bd = String(p.buy_date || '').slice(0, 10); r.buy_date = /^\d{4}-\d{2}-\d{2}$/.test(bd) ? bd : ''; }
+  if (p.plan_id !== undefined) r.plan_id = String(p.plan_id || '').slice(0, 60);
+  return r; }
 function holder_(h) { h = String(h || ''); return h === 'innamul' || h === 'putri' ? h : 'both'; }
 function cleanDate_(d) { d = String(d || '').slice(0, 10); if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) throw new Error('Tanggal kedaluwarsa tidak valid'); return d; }
 function inCycleOrOpen_(e, cyc) { return (e.date >= cyc.from && e.date <= cyc.to) || (bool_(e.ask_payback) && !bool_(e.settled)); }
@@ -1920,7 +2028,7 @@ function cardState_(cfg, wallets, bal, entries, today) {
   var inst = (card.installments || []).map(function (i) {
     var n = monthsDiff_(i.start, nextYM) + 1; // installment number on next statement
     var paidN = Math.max(0, Math.min(i.total, n - 1));
-    return { name: i.name, monthly: i.monthly, total: i.total, paid: paidN, next: n <= i.total ? n : null, remaining: (i.total - paidN) * i.monthly, start: i.start || '' };
+    return { name: i.name, monthly: i.monthly, total: i.total, paid: paidN, next: n <= i.total ? n : null, remaining: (i.total - paidN) * i.monthly, start: i.start || '', wish: i.wish || '' };
   });
   var lines = inst.filter(function (i) { return i.next; }).map(function (i) { return { name: i.name + ' ' + i.next + '/' + i.total, amount: i.monthly }; });
   (card.recurring || []).forEach(function (r) { lines.push({ name: r.name, amount: r.amount }); });
@@ -2128,9 +2236,121 @@ var ACTIONS = {
   /** {id, status: ''|'used'|'thrown'|'deleted', date} */
   setItemStatus: function (me, p) { var st = String(p.status || ''); if (['', 'used', 'thrown', 'deleted'].indexOf(st) < 0) throw new Error('Status tidak dikenal');
     DB.update('Items', p.id, { status: st, done_date: st ? (p.date || today_()) : '' }); },
+  /* Rencana beli (Dec 2026) — {cid, name, url, shop, price, price_date, image, note, holder, options, pick, private}; cid makes a re-send safe */
+  addWish: function (me, p) {
+    var id = String(p.cid || uid_()); if (DB.all('Wishes').some(function (w) { return String(w.id) === id; })) return;
+    var r = wishRow_(p); r.id = id; r.owner = me; r.status = ''; r.done_date = ''; r.created_at = new Date().toISOString();
+    DB.insert('Wishes', r); },
+  /** {id, …any field of addWish} — both can edit a shared wish; a private one only its owner */
+  editWish: function (me, p) { var w = wishById_(me, p.id), r = wishRow_(p); if (r['private'] !== undefined && w.owner !== me) delete r['private']; DB.update('Wishes', w.id, r); },
+  /** Rencana beli bought on the credit card (14 Dec): {wish_id, name, monthly, total, start 'YYYY-MM'} → one more row in Config card.installments (once per wish) */
+  addCardInstallment: function (me, p) { onlyPribiwi_(me);
+    var row = DB.all('Config').filter(function (r) { return r.key === 'card'; })[0]; if (!row) throw new Error('Kartu kredit belum diatur');
+    var card = JSON.parse(row.value || '{}'); card.installments = card.installments || [];
+    if (p.wish_id && card.installments.some(function (i) { return i.wish === String(p.wish_id); })) return;
+    var start = /^\d{4}-\d{2}$/.test(String(p.start || '')) ? String(p.start) : today_().slice(0, 7);
+    card.installments.push({ name: String(p.name || 'Cicilan').slice(0, 60), monthly: num_(p.monthly), total: Math.max(1, Math.round(num_(p.total))), start: start, wish: String(p.wish_id || '') });
+    DB.update('Config', 'card', { value: JSON.stringify(card) }); },
+  /** {id, status: ''|'bought'|'dropped'|'deleted', date} */
+  setWishStatus: function (me, p) { var st = String(p.status || ''); if (['', 'bought', 'dropped', 'deleted'].indexOf(st) < 0) throw new Error('Status tidak dikenal');
+    var w = wishById_(me, p.id); DB.update('Wishes', w.id, { status: st, done_date: st ? (p.date || today_()) : '' }); },
   logout: function (me, p) { props_().deleteProperty('TOK_' + p.token); return { ok: true }; }
 };
 
+function wishById_(me, id) { var w = DB.all('Wishes').filter(function (x) { return String(x.id) === String(id); })[0];
+  if (!w || (bool_(w['private']) && w.owner !== me)) throw new Error('Barang tidak ditemukan'); return w; }
+
+/* ------------------------------------------------------------------ */
+/* Rencana beli: read name + price from a shop link (Dec 2026)          */
+/* ------------------------------------------------------------------ */
+/* Best effort only. Tested 14 Dec 2026 from outside a browser:
+   - Tokopedia product pages come with the price in <meta property="product:price:amount"> and the name in og:title → works.
+   - TikTok Shop (shop-id.tokopedia.com/pdp/…) has the name in og:title and the price only in the page text → usually works.
+   - Shopee sends an empty page that needs JavaScript (and blocks bots) → no price; the name comes from the link itself.
+   Only these shops' hosts are fetched (the app can't be used to open any other address). */
+var SHOP_HOSTS_ = [[/(^|\.)tokopedia\.(com|link)$/, 'tokopedia'], [/(^|\.)(shopee\.co\.id|shope\.ee|shp\.ee)$/, 'shopee'], [/(^|\.)tiktok\.com$/, 'tiktok']];
+function shopOf_(url) { var m = String(url || '').match(/^https?:\/\/([^\/?#:]+)/i); if (!m) return ''; var h = m[1].toLowerCase();
+  for (var i = 0; i < SHOP_HOSTS_.length; i++) if (SHOP_HOSTS_[i][0].test(h)) { if (SHOP_HOSTS_[i][1] === 'tokopedia' && /^(shop-id|vt)\./.test(h)) return 'tiktok'; return SHOP_HOSTS_[i][1]; }
+  return ''; }
+function fetchProduct_(raw) {
+  var url = (String(raw || '').match(/https?:\/\/[^\s"'<>]+/i) || [''])[0].replace(/[.,!?)\]]+$/, '');
+  if (!url) return { ok: false, why: 'nolink' };
+  if (!shopOf_(url)) return { ok: false, why: 'shop', url: url };
+  var out = { ok: false, url: url, shop: shopOf_(url) };
+  if (typeof UrlFetchApp === 'undefined') { out.why = 'offline'; return wishFromUrl_(out); }
+  try {
+    var res = null;
+    for (var hop = 0; hop < 6; hop++) { // follow short links (tk.tokopedia.link, vt.tokopedia.com, s.shopee.co.id…) ourselves, so every hop stays on a shop host
+      res = UrlFetchApp.fetch(out.url, { followRedirects: false, muteHttpExceptions: true, headers: { 'Accept-Language': 'id-ID,id;q=0.9,en;q=0.5', 'Accept': 'text/html,application/xhtml+xml' } });
+      var code = res.getResponseCode(); if (code < 300 || code >= 400) break;
+      var h = res.getAllHeaders(), loc = h.Location || h.location || ''; if (Array.isArray(loc)) loc = loc[0];
+      if (!loc) break; if (/^\//.test(loc)) loc = out.url.match(/^https?:\/\/[^\/]+/i)[0] + loc;
+      if (!shopOf_(loc)) { out.why = 'shop'; return out; }
+      out.url = loc; out.shop = shopOf_(loc); res = null;
+    }
+    if (!res) { out.why = 'fetch'; return wishFromUrl_(out); }
+    out.status = res.getResponseCode();
+    var p = parseProduct_(res.getContentText(), out.url);
+    ['name', 'price', 'image', 'cicil'].forEach(function (k) { if (p[k]) out[k] = p[k]; });
+    out.ok = !!(out.name || out.price); if (!out.price) out.why = out.shop === 'shopee' ? 'shopee' : 'noprice';
+  } catch (err) { out.why = 'fetch'; out.err = String(err && err.message || err).slice(0, 200); }
+  out.url = out.url.replace(/[?#].*$/, '');
+  return wishFromUrl_(out);
+}
+/* no name from the page: Shopee/Tokopedia links carry it in the path (…/Graco-Stroller-3-in-1-i.255407825.4932358818) */
+function wishFromUrl_(out) {
+  if (!out.name) { var path = String(out.url || '').replace(/^https?:\/\/[^\/]+/i, '').replace(/[?#].*$/, '').split('/').filter(String);
+    var seg = out.shop === 'shopee' ? (path.filter(function (x) { return /-i\.\d+\.\d+$/.test(x); })[0] || '').replace(/-i\.\d+\.\d+$/, '')
+      : out.shop === 'tokopedia' && path.length >= 2 ? path[1] : out.shop === 'tiktok' && path[0] === 'pdp' && path[1] ? path[1] : '';
+    try { seg = decodeURIComponent(seg); } catch (e) {}
+    seg = seg.replace(/-\d{12,}(-\d{12,})?$/, '').replace(/[-_]+/g, ' ').trim();
+    if (seg.length > 3) { out.name = seg.replace(/(^|\s)(\S)/g, function (_, a, b) { return a + b.toUpperCase(); }); out.name_from_link = true; }
+  }
+  return out;
+}
+/* pure: HTML of a product page → {name, price, image, cicil:[{m, lbl}]} (tested in Node with page samples) */
+function parseProduct_(html, url) {
+  html = String(html || '');
+  var ent = function (t) { return String(t || '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#0*39;|&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;|&#160;/g, ' ')
+    .replace(/&#(\d+);/g, function (_, n) { return String.fromCharCode(+n); }).replace(/&#x([0-9a-f]+);/gi, function (_, n) { return String.fromCharCode(parseInt(n, 16)); }); };
+  var meta = {};
+  (html.match(/<meta\b[^>]*>/gi) || []).forEach(function (tag) {
+    var k = (tag.match(/\b(?:property|name|itemprop)\s*=\s*["']([^"']+)["']/i) || [])[1], v = (tag.match(/\bcontent\s*=\s*"([^"]*)"/i) || tag.match(/\bcontent\s*=\s*'([^']*)'/i) || [])[1];
+    if (k && v !== undefined && meta[k.toLowerCase()] === undefined) meta[k.toLowerCase()] = ent(v).trim(); });
+  var rpNum = function (t) { var m = String(t || '').match(/Rp\s?\.?\s?(\d{1,3}(?:\.\d{3})+|\d+)(?:,(\d{1,2}))?/i); return m ? +(m[1].replace(/\./g, '') + (m[2] ? '.' + m[2] : '')) : 0; };
+  var plain = function (v) { v = String(v === undefined || v === null ? '' : v).trim(); if (/rp/i.test(v)) return rpNum(v); if (/^\d+(\.\d+)?$/.test(v)) return +v; if (/^\d{1,3}(\.\d{3})+$/.test(v)) return +v.replace(/\./g, ''); return 0; };
+  var out = { name: '', price: 0, image: '', cicil: [] };
+  // JSON-LD Product
+  var ld = null; (html.match(/<script[^>]*application\/ld\+json[^>]*>[\s\S]*?<\/script>/gi) || []).some(function (s) {
+    try { var j = JSON.parse(s.replace(/^<script[^>]*>/i, '').replace(/<\/script>$/i, '')); var L = [].concat(j && j['@graph'] ? j['@graph'] : j);
+      for (var i = 0; i < L.length; i++) if (L[i] && /Product/i.test(String(L[i]['@type']))) { ld = L[i]; return true; } } catch (e) {} return false; });
+  var ldPrice = 0; if (ld && ld.offers) { var of = [].concat(ld.offers)[0] || {}; ldPrice = plain(of.price !== undefined ? of.price : of.lowPrice); }
+  out.price = plain(meta['product:price:amount']) || plain(meta['og:price:amount']) || plain(meta['price']) || ldPrice ||
+    (/^rp/i.test(meta['twitter:data1'] || '') ? rpNum(meta['twitter:data1']) : 0);
+  if (!out.price) { // TikTok Shop: price only in the page text — take the first "Rp…" after the product name, skipping shipping/subtotal lines
+    var text = ent(html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<noscript[\s\S]*?<\/noscript>/gi, ' ').replace(/<[^>]+>/g, '\n')).replace(/[ \t]+/g, ' ');
+    var lines = text.split(/\n+/).map(function (x) { return x.trim(); }).filter(String);
+    for (var i = 0; i < lines.length && !out.price; i++) { var ln = lines[i];
+      if (!/Rp\s?\.?\s?\d/i.test(ln) || /ongkir|ongkos|shipping|pengiriman|subtotal|cashback|hemat|voucher|diskon|potongan|min\.? belanja|off\b|sebelum/i.test((lines[i - 1] || '') + ' ' + ln) || /^(harga )?(sebelum|asli|normal)/i.test(lines[i + 1] || '')) continue;
+      out.price = rpNum(ln); }
+  }
+  var nm = meta['og:title'] || meta['twitter:title'] || (ld && ld.name) || ent((html.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || '');
+  out.name = cleanName_(ent(nm));
+  var img = meta['og:image'] || meta['twitter:image'] || (ld && [].concat(ld.image || [])[0]) || ''; if (/^https:\/\//.test(img)) out.image = img;
+  // "GoPayLater Cicil 0% 3x" in the title/description → an instalment option to start from (descriptions first: they name the PayLater)
+  var blob = [meta['description'], meta['og:description'], meta['twitter:description'], nm].join(' · '), seen = {}, m,
+    re = /(?:(GoPay ?Later|SPay ?Later|Shopee ?PayLater|Kredivo|Akulaku|Atome|Indodana|Home ?Credit|Kartu Kredit|PayLater)\s+)?Cicil(?:an)?\s*0\s*%\s*(?:s\.?d\.?|sampai|hingga|up to)?\s*(\d{1,2})\s*(?:x|kali|bulan|bln)/gi;
+  while ((m = re.exec(blob))) { var mo = +m[2]; if (mo >= 2 && mo <= 36 && !seen[mo]) { seen[mo] = 1; out.cicil.push({ m: mo, lbl: (m[1] ? m[1] + ' ' : '') + '0%' }); } }
+  return out;
+}
+function cleanName_(t) {
+  t = String(t || '').replace(/\s+/g, ' ').trim()
+    .replace(/\s*[|\-–]\s*(Tokopedia|Shopee( Indonesia)?|TikTok( Shop)?)\s*$/i, '')
+    .replace(/\s+-\s+-\s+.*$/, '')                 // Tokopedia: "… -  - Shop name"
+    .replace(/\s*\b(Cicil(an)?\s*0\s*%\s*\d+\s*x)\b/gi, '')
+    .replace(/^(Jual|Promo|Harga)\s+/i, '').replace(/\s*-\s*$/, '').trim();
+  return t.slice(0, 200);
+}
 function potById_(id) { var x = DB.all('Pots').filter(function (q) { return q.id === id; })[0]; if (!x) throw new Error('Tabungan tidak ditemukan'); return x; }
 /* a real transfer between two of my wallets for a pot move; skipped when either side is missing or both are the same wallet */
 function potTransfer_(me, pot, amount, from, to, note, cid) {
@@ -2359,7 +2579,7 @@ function makeClaudeKey() {
   var CATS=[{"id":"cafe","label":"Kopi","icon":"☕","kind":"expense","ml_parent":"Food & Beverage","ml_name":"Café","visible_to":"both","bucket_innamul":"jajan","bucket_putri":"dapur","quick_innamul":true,"quick_putri":false,"order":0},{"id":"restaurants","label":"Makan","icon":"🍜","kind":"expense","ml_parent":"Food & Beverage","ml_name":"Restaurants","visible_to":"both","bucket_innamul":"jajan","bucket_putri":"dapur","quick_innamul":true,"quick_putri":false,"order":1},{"id":"snacks","label":"Snack & minum","icon":"🍪","kind":"expense","ml_parent":"Food & Beverage","ml_name":"Snacks And Beverages","visible_to":"both","bucket_innamul":"jajan","bucket_putri":"dapur","quick_innamul":true,"quick_putri":false,"order":2},{"id":"belanja_dapur","label":"Belanja dapur","icon":"🍳","kind":"expense","ml_parent":"Household","ml_name":"Monthly Needs","visible_to":"putri","bucket_innamul":"","bucket_putri":"dapur","quick_innamul":false,"quick_putri":true,"order":3},{"id":"monthly_needs","label":"Belanja rumah","icon":"🛒","kind":"expense","ml_parent":"Household","ml_name":"Monthly Needs","visible_to":"both","bucket_innamul":"jajan","bucket_putri":"dapur","quick_innamul":true,"quick_putri":true,"order":4},{"id":"galon","label":"Galon","icon":"💧","kind":"expense","ml_parent":"Household","ml_name":"Monthly Needs","visible_to":"both","bucket_innamul":"jajan","bucket_putri":"dapur","quick_innamul":false,"quick_putri":true,"order":5},{"id":"petrol","label":"Bensin","icon":"⛽","kind":"expense","ml_parent":"Transportation","ml_name":"Petrol","visible_to":"both","bucket_innamul":"jajan","bucket_putri":"dapur","quick_innamul":true,"quick_putri":false,"order":6},{"id":"parking","label":"Parkir","icon":"🅿️","kind":"expense","ml_parent":"Transportation","ml_name":"Parking Fees","visible_to":"both","bucket_innamul":"jajan","bucket_putri":"dapur","quick_innamul":true,"quick_putri":false,"order":7},{"id":"vehicle","label":"Servis motor","icon":"🔧","kind":"expense","ml_parent":"Transportation","ml_name":"Vehicle Maintenance","visible_to":"both","bucket_innamul":"jajan","bucket_putri":"dapur","quick_innamul":false,"quick_putri":false,"order":8},{"id":"travel","label":"Perjalanan","icon":"🧳","kind":"expense","ml_parent":"Transportation","ml_name":"Travel","visible_to":"both","bucket_innamul":"jajan","bucket_putri":"dapur","quick_innamul":false,"quick_putri":false,"order":9},{"id":"phone","label":"Pulsa & paket","icon":"📱","kind":"expense","ml_parent":"Bills & Utilities","ml_name":"Phone Bill","visible_to":"both","bucket_innamul":"jajan","bucket_putri":"dapur","quick_innamul":true,"quick_putri":false,"order":10},{"id":"electricity","label":"Listrik","icon":"⚡","kind":"expense","ml_parent":"Bills & Utilities","ml_name":"Electricity Bill","visible_to":"both","bucket_innamul":"jajan","bucket_putri":"listrik","quick_innamul":false,"quick_putri":true,"order":11},{"id":"water","label":"Air PDAM","icon":"🚰","kind":"expense","ml_parent":"Bills & Utilities","ml_name":"Water Bill","visible_to":"both","bucket_innamul":"jajan","bucket_putri":"dapur","quick_innamul":false,"quick_putri":false,"order":12},{"id":"internet","label":"Internet / WiFi","icon":"🌐","kind":"expense","ml_parent":"Bills & Utilities","ml_name":"Internet Bill","visible_to":"both","bucket_innamul":"jajan","bucket_putri":"wifi","quick_innamul":false,"quick_putri":false,"order":13},{"id":"gas","label":"Gas","icon":"🔥","kind":"expense","ml_parent":"Bills & Utilities","ml_name":"Gas Bill","visible_to":"both","bucket_innamul":"jajan","bucket_putri":"dapur","quick_innamul":false,"quick_putri":false,"order":14},{"id":"insurance","label":"BPJS / asuransi","icon":"🛡️","kind":"expense","ml_parent":"Bills & Utilities","ml_name":"Insurances","visible_to":"both","bucket_innamul":"jajan","bucket_putri":"dapur","quick_innamul":false,"quick_putri":false,"order":15},{"id":"rent","label":"Sewa rumah","icon":"🏠","kind":"expense","ml_parent":"Bills & Utilities","ml_name":"Rentals","visible_to":"both","bucket_innamul":"jajan","bucket_putri":"dapur","quick_innamul":false,"quick_putri":false,"order":16},{"id":"laundry","label":"Laundry","icon":"👕","kind":"expense","ml_parent":"Household","ml_name":"Laundry","visible_to":"both","bucket_innamul":"jajan","bucket_putri":"dapur","quick_innamul":false,"quick_putri":true,"order":17},{"id":"pets","label":"Kucing","icon":"🐈","kind":"expense","ml_parent":"Household","ml_name":"Pets","visible_to":"both","bucket_innamul":"jajan","bucket_putri":"kucing","quick_innamul":false,"quick_putri":true,"order":18},{"id":"home_services","label":"Jasa rumah","icon":"🧹","kind":"expense","ml_parent":"Household","ml_name":"Home Services","visible_to":"both","bucket_innamul":"jajan","bucket_putri":"dapur","quick_innamul":false,"quick_putri":false,"order":19},{"id":"houseware","label":"Perabot","icon":"🪑","kind":"expense","ml_parent":"Shopping","ml_name":"Houseware","visible_to":"both","bucket_innamul":"jajan","bucket_putri":"dapur","quick_innamul":false,"quick_putri":false,"order":20},{"id":"personal_care","label":"Perawatan diri","icon":"💈","kind":"expense","ml_parent":"Shopping","ml_name":"Personal Care","visible_to":"both","bucket_innamul":"jajan","bucket_putri":"dapur","quick_innamul":false,"quick_putri":false,"order":21},{"id":"clothing","label":"Pakaian","icon":"👔","kind":"expense","ml_parent":"Shopping","ml_name":"Clothing","visible_to":"both","bucket_innamul":"jajan","bucket_putri":"dapur","quick_innamul":false,"quick_putri":false,"order":22},{"id":"electronics","label":"Elektronik","icon":"🔌","kind":"expense","ml_parent":"Shopping","ml_name":"Electronics","visible_to":"both","bucket_innamul":"jajan","bucket_putri":"dapur","quick_innamul":false,"quick_putri":false,"order":23},{"id":"makeup","label":"Makeup","icon":"💄","kind":"expense","ml_parent":"Shopping","ml_name":"Makeup","visible_to":"both","bucket_innamul":"jajan","bucket_putri":"dapur","quick_innamul":false,"quick_putri":false,"order":24},{"id":"doctor","label":"Dokter","icon":"🩺","kind":"expense","ml_parent":"Health & Fitness","ml_name":"Doctor","visible_to":"both","bucket_innamul":"jajan","bucket_putri":"gigi","quick_innamul":false,"quick_putri":false,"order":25},{"id":"pharmacy","label":"Apotek","icon":"💊","kind":"expense","ml_parent":"Health & Fitness","ml_name":"Pharmacy","visible_to":"both","bucket_innamul":"jajan","bucket_putri":"dapur","quick_innamul":false,"quick_putri":false,"order":26},{"id":"fitness","label":"Gym & olahraga","icon":"🏋️","kind":"expense","ml_parent":"Health & Fitness","ml_name":"Fitness","visible_to":"both","bucket_innamul":"jajan","bucket_putri":"gym","quick_innamul":false,"quick_putri":false,"order":27},{"id":"swim","label":"Renang","icon":"🏊","kind":"expense","ml_parent":"Health & Fitness","ml_name":"Fitness","visible_to":"putri","bucket_innamul":"","bucket_putri":"renang","quick_innamul":false,"quick_putri":true,"order":28},{"id":"software","label":"Software / AI","icon":"🤖","kind":"expense","ml_parent":"Entertainment","ml_name":"Software Purchase","visible_to":"innamul","bucket_innamul":"aset","bucket_putri":"","quick_innamul":true,"quick_putri":false,"order":29},{"id":"games","label":"Game","icon":"🎮","kind":"expense","ml_parent":"Entertainment","ml_name":"Games","visible_to":"innamul","bucket_innamul":"aset","bucket_putri":"","quick_innamul":false,"quick_putri":false,"order":30},{"id":"streaming","label":"Streaming","icon":"📺","kind":"expense","ml_parent":"Entertainment","ml_name":"Streaming Service","visible_to":"both","bucket_innamul":"aset","bucket_putri":"dapur","quick_innamul":false,"quick_putri":false,"order":31},{"id":"inapp","label":"In-app","icon":"📲","kind":"expense","ml_parent":"Entertainment","ml_name":"In App Purchase","visible_to":"innamul","bucket_innamul":"aset","bucket_putri":"","quick_innamul":false,"quick_putri":false,"order":32},{"id":"charity","label":"Sedekah","icon":"🤲","kind":"expense","ml_parent":"Gifts & Donations","ml_name":"Charity","visible_to":"both","bucket_innamul":"jajan","bucket_putri":"dapur","quick_innamul":false,"quick_putri":false,"order":33},{"id":"marriage","label":"Kondangan","icon":"💍","kind":"expense","ml_parent":"Gifts & Donations","ml_name":"Marriage","visible_to":"both","bucket_innamul":"jajan","bucket_putri":"dapur","quick_innamul":false,"quick_putri":false,"order":34},{"id":"funeral","label":"Takziah","icon":"🕊️","kind":"expense","ml_parent":"Gifts & Donations","ml_name":"Funeral","visible_to":"both","bucket_innamul":"jajan","bucket_putri":"dapur","quick_innamul":false,"quick_putri":false,"order":35},{"id":"ecig","label":"Vape","icon":"💨","kind":"expense","ml_parent":"Bad Stuff","ml_name":"E-Cigarette","visible_to":"innamul","bucket_innamul":"jajan","bucket_putri":"","quick_innamul":true,"quick_putri":false,"order":36},{"id":"cigarettes","label":"Rokok","icon":"🚬","kind":"expense","ml_parent":"Bad Stuff","ml_name":"Cigarettes","visible_to":"innamul","bucket_innamul":"jajan","bucket_putri":"","quick_innamul":false,"quick_putri":false,"order":37},{"id":"fees","label":"Biaya admin","icon":"🏧","kind":"expense","ml_parent":"","ml_name":"Fees & Charges","visible_to":"both","bucket_innamul":"jajan","bucket_putri":"dapur","quick_innamul":false,"quick_putri":false,"order":38},{"id":"interest","label":"Bunga kartu","icon":"📉","kind":"expense","ml_parent":"","ml_name":"Pay Interest","visible_to":"innamul","bucket_innamul":"jajan","bucket_putri":"","quick_innamul":false,"quick_putri":false,"order":39},{"id":"other_expense","label":"Lainnya","icon":"•","kind":"expense","ml_parent":"","ml_name":"Other Expense","visible_to":"both","bucket_innamul":"jajan","bucket_putri":"dapur","quick_innamul":false,"quick_putri":false,"order":40},{"id":"uang_belanja_istri","label":"Uang belanja ke Nyonya","icon":"💸","kind":"expense","ml_parent":"Household","ml_name":"Uang Belanja Istri","visible_to":"innamul","bucket_innamul":"","bucket_putri":"","quick_innamul":false,"quick_putri":false,"order":41},{"id":"ganti_ke_suami","label":"Ganti uang ke suami","icon":"💸","kind":"expense","ml_parent":"","ml_name":"","visible_to":"putri","bucket_innamul":"","bucket_putri":"","quick_innamul":false,"quick_putri":false,"order":42},{"id":"adjustments","label":"Penyesuaian","icon":"±","kind":"expense","ml_parent":"","ml_name":"Adjustments","visible_to":"both","bucket_innamul":"","bucket_putri":"","quick_innamul":false,"quick_putri":false,"order":43},{"id":"salary","label":"Gaji","icon":"💼","kind":"income","ml_parent":"","ml_name":"Salary","visible_to":"both","bucket_innamul":"","bucket_putri":"","quick_innamul":false,"quick_putri":false,"order":44},{"id":"other_income","label":"Pemasukan lain","icon":"💰","kind":"income","ml_parent":"","ml_name":"Other Income","visible_to":"both","bucket_innamul":"","bucket_putri":"","quick_innamul":false,"quick_putri":false,"order":45},{"id":"reimbursement","label":"Diganti Nyonya","icon":"🔁","kind":"income","ml_parent":"","ml_name":"Reimbursement","visible_to":"innamul","bucket_innamul":"jajan","bucket_putri":"","quick_innamul":false,"quick_putri":false,"order":46},{"id":"uang_belanja_dari_suami","label":"Uang belanja dari suami","icon":"💸","kind":"income","ml_parent":"","ml_name":"","visible_to":"putri","bucket_innamul":"","bucket_putri":"","quick_innamul":false,"quick_putri":false,"order":47},{"id":"cashback","label":"Cashback","icon":"🎁","kind":"income","ml_parent":"","ml_name":"Other Income","visible_to":"putri","bucket_innamul":"","bucket_putri":"","quick_innamul":false,"quick_putri":false,"order":48}];
   var TOKEN='dededededededededededededededededededede';
   if(localStorage.getItem('ek_lang')===null)localStorage.setItem('ek_lang','en'); // demo opens in English
-  props['TOK_'+TOKEN]='innamul';props.SCHEMA=String("10");props.LINKS_ONLY='1';
+  props['TOK_'+TOKEN]='innamul';props.SCHEMA=String("12");props.LINKS_ONLY='1';
 
   /* ---------- the made-up household (dates follow today, so the demo always looks current) ---------- */
   function build(){
@@ -2430,7 +2650,10 @@ function makeClaudeKey() {
     E({date:t2,type:'lend',amount:2500000,wallet_id:'w_bca',person:'Andi',note:'Pays back next week'});
     E({date:t1,amount:2450000,wallet_id:'w_bca',category_id:'restaurants',plan_id:'jajan',note:'Dinner',with_partner:true,ask_payback:true});
     E({date:t8,amount:47500000,wallet_id:'w_cc',category_id:'clothing',note:'Watch'});
-    return {Config:config,Users:users,Wallets:wallets,Categories:CATS,Plan:plan,PlanPaid:[{cycle:C,plan_id:'mobil',paid:true},{cycle:P,plan_id:'mobil',paid:true}],Entries:entries,Pots:pots,PotMoves:moves,Loans:[]};
+    return {Config:config,Users:users,Wallets:wallets,Categories:CATS,Plan:plan,PlanPaid:[{cycle:C,plan_id:'mobil',paid:true},{cycle:P,plan_id:'mobil',paid:true}],Entries:entries,Pots:pots,PotMoves:moves,Loans:[],
+      // Rencana beli (Dec 2026): two planned buys, no shop links (made-up items)
+      Wishes:[{id:'wish1',owner:'innamul',name:'Baby stroller',url:'',shop:'',price:12500000,price_date:ymd(add(T,-3)),image:'',note:'Wait for the 12.12 sale',holder:'both',buy_date:ymd(add(T,40)),plan_id:'jajan',options:JSON.stringify([{m:6,pay:2083334,lbl:'Credit card 0%'},{m:12,pay:1150000,lbl:'PayLater'}]),pick:0,status:'',done_date:'',created_at:ymd(add(T,-3))+'T10:00:00Z','private':false},
+        {id:'wish2',owner:'putri',name:'Espresso machine',url:'',shop:'',price:18900000,price_date:ymd(add(T,-1)),image:'',note:'',holder:'both',options:'[]',pick:'',status:'',done_date:'',created_at:ymd(add(T,-1))+'T10:00:00Z','private':false}]};
   }
 
   var KEY='ek_demo_db',mem;
@@ -2685,7 +2908,7 @@ var rg=function(r,pct,cls){var c=2*Math.PI*r,p=Math.max(0,pct);return '<circle c
     $('todayCard').innerHTML='<i class="chev" aria-hidden="true">›</i><div class="th"><small>Hari ini · aman dipakai</small><b class="'+(left<0?'over':'')+'">'+(left<0?'Lewat Rp '+rp(-left):'Rp '+rp(left))+'</b></div>'+
       '<div class="bar"><i class="'+(pc>100?'over':(pc>85?'warn':''))+'" style="width:'+Math.min(100,pc)+'%"></i></div>'+
       '<div class="tr"><span>Keluar <b>'+rp(tOut)+'</b></span><span>Masuk <b>'+rp(tIn)+'</b></span><span>Jatah hari ini <b>'+short(allow)+'</b></span></div>'})();
-  renderReal(rem);renderXp();
+  renderReal(rem);renderXp();renderWish();
   $('heroLeg').innerHTML='<span><i class="rd"></i>Hari ke-'+day+' dari '+total+'</span><span><i class="'+(fast?'ro':'rg')+'"></i>Terpakai '+Math.round(usedPct*100)+'% pos harian</span>';
   var DL=new Date(S.today+'T00:00:00');try{$('dateLn').textContent=DL.toLocaleDateString(LANG==='en'?'en-GB':'id-ID',{weekday:'long',day:'numeric',month:'long'})}catch(e){$('dateLn').textContent=dshort(S.today)}
   // partner income waiting for a wallet
@@ -2945,7 +3168,7 @@ function renderFlexi(){
 }
 
 /* ======================= navigation & sheets ======================= */
-function go(id){if(id==='home'&&!$('home').classList.contains('on'))setTimeout(playIntro,0);document.querySelectorAll('.screen').forEach(function(s){s.classList.toggle('on',s.id===id)});var tab=(id==='card'||id==='flexi')?'wallet':(id==='all'||id==='review'||id==='calendar'||id==='expiry'?'home':id);
+function go(id){if(id==='home'&&!$('home').classList.contains('on'))setTimeout(playIntro,0);document.querySelectorAll('.screen').forEach(function(s){s.classList.toggle('on',s.id===id)});var tab=(id==='card'||id==='flexi')?'wallet':(id==='all'||id==='review'||id==='calendar'||id==='expiry'?'home':(id==='wish'?'save':id));
   document.querySelectorAll('.nav [data-go]').forEach(function(b){b.dataset.go===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});$('appView').scrollTop=0}
 function openSheet(id){if(id==='add')document.body.classList.add('add-open');document.querySelectorAll('.sheet.on').forEach(function(s){if(!$(id).classList.contains('stack'))s.classList.remove('on')});$(id).classList.add('on');document.body.classList.add('sheet-open')}
 function closeAll(){if(document.body.classList.contains('add-open'))setTimeout(function(){if(!$('add').classList.contains('on'))document.body.classList.remove('add-open')},140);document.querySelectorAll('.sheet').forEach(function(s){s.classList.remove('on')});document.body.classList.remove('sheet-open')}
@@ -3037,7 +3260,7 @@ function openAdd(opts){
   form={people:e&&e.with_people?String(e.with_people).split(',').map(function(x){return x.trim()}).filter(String):[],addingPerson:false,type:e?(e.type==='transfer'?'transfer':(e.type==='income'?'income':'expense')):(opts.type||'expense'),cat:e?e.category_id:(opts.cat||null),wallet:e?e.wallet_id:(opts.from||S.default_wallet||(S.wallets[0]||{}).id),
         from:e?e.wallet_id:(opts.from||S.default_wallet||(S.wallets[0]||{}).id),to:e?e.to_wallet_id:(opts.to||null),toPartner:!!opts.toPartner};
   if(!form.to){var o=S.wallets.filter(function(w){return w.id!==form.from&&w.type!=='credit'})[0];form.to=o&&o.id}
-  $('amt').value=e?rpIn(e.amount):(opts.amount?rpIn(opts.amount):'');$('note').value=e?(e.note||''):'';$('fee').value='';
+  $('amt').value=e?rpIn(e.amount):(opts.amount?rpIn(opts.amount):'');$('note').value=e?(e.note||''):(opts.note||'');$('fee').value='';
   $('date').value=e?e.date:S.today;
   $('treatSw').setAttribute('aria-checked','false');$('treatRow').hidden=!!e; // only for new entries
   $('fshare').value=e&&e.type==='expense'&&e.friend_share?rpIn(e.friend_share):'';$('titipSw').setAttribute('aria-checked',!!(e&&e.type==='income'&&e.friend_share));
@@ -3175,6 +3398,175 @@ $('xpRows').addEventListener('change',function(e){if(e.target.dataset.xpd!=null)
 $('xpRows').addEventListener('input',function(e){var i=e.target.dataset.xpn;if(i==null)return;var box=document.querySelector('[data-xpsug="'+i+'"]');if(!box)return;var h=xpSugHtml(e.target.value,'data-xsg');box.innerHTML=h;box.hidden=!h});
 $('xpRows').addEventListener('focusout',function(e){var i=e.target.dataset.xpn;if(i==null)return;setTimeout(function(){var box=document.querySelector('[data-xpsug="'+i+'"]');if(box)box.hidden=true},250)});
 $('delEntry').onclick=function(){if(!editId)return;var id=editId;closeAll();quickDelete(id)};
+/* ======================= Rencana beli / planned purchases (Dec 2026) =======================
+   Pribiwi (14 Dec): a list of things we plan to buy (e.g. a stroller) with the shop link, its price and the instalment options.
+   S.wishes (server wishesState_): shared list like Kedaluwarsa; "Rahasia" ones only reach the person who added them.
+   Price from the link: the server reads the shop page (fetchProduct). Works for Tokopedia, usually for TikTok Shop;
+   Shopee blocks it, so there the name comes from the link and the price is typed (or read from Shopee's share text).
+   Instant like Kedaluwarsa: S.wishes changes at once, enqueue() sends it. */
+var WSH={showDone:false,cur:null,f:null,seq:0,t:null};
+var SHOPN={tokopedia:'Tokopedia',shopee:'Shopee',tiktok:'TikTok Shop'};
+function wShopOf(u){var m=String(u||'').match(/^https?:\/\/([^\/?#:]+)/i);if(!m)return '';var h=m[1].toLowerCase();
+  if(/(^|\.)tokopedia\.(com|link)$/.test(h))return /^(shop-id|vt)\./.test(h)?'tiktok':'tokopedia';if(/(^|\.)(shopee\.co\.id|shope\.ee|shp\.ee)$/.test(h))return 'shopee';if(/(^|\.)tiktok\.com$/.test(h))return 'tiktok';return 'other'}
+function wShopTag(s){return s?'<span class="wshop '+esc(s)+' nt">'+esc(SHOPN[s]||'Toko')+'</span>':''}
+/* pure: share text from a shop app → {url, name, price}. e.g. "Cek Stroller X seharga Rp1.250.000. Dapatkan sekarang juga di Shopee! https://id.shp.ee/abc" */
+function wParseShare(t){t=String(t||'').trim();var o={url:'',name:'',price:0};
+  var u=t.match(/https?:\/\/[^\s"'<>]+/i);if(u)o.url=u[0].replace(/[.,!?)\]]+$/,'');
+  var rest=t.replace(/https?:\/\/[^\s"'<>]+/ig,' ');
+  var p=rest.match(/Rp\s?\.?\s?(\d{1,3}(?:\.\d{3})+|\d{4,})(?:,(\d{1,2}))?/i);if(p)o.price=+(p[1].replace(/\./g,'')+(p[2]?'.'+p[2]:''));
+  var n=rest.split(/\s+(?:seharga|dengan harga|harga(?:nya)?|cuma|hanya)\s+|\s*Rp\s?\.?\s?\d/i)[0]
+    .replace(/^\s*(cek|lihat|yuk|ayo|beli|dapatkan|temukan|check out|check|i found|aku menemukan)\b[\s:,-]*/i,'')
+    .replace(/\s*(di|on|at|from)\s+(shopee|tokopedia|tiktok(\s*shop)?)\b.*$/i,'').replace(/\s*(dapatkan|yuk|buruan|ayo)\b.*$/i,'')
+    .replace(/^[\s"“'‘]+|[\s"”'’.!,:-]+$/g,'').replace(/\s+/g,' ');
+  if(n.length>=3&&n.length<=200&&!/^(cek|lihat|produk ini|this product)$/i.test(n))o.name=n;
+  return o}
+function wOpenList(){return (S.wishes||[]).filter(function(w){return !w.status}).sort(function(a,b){var x=a.buy_date||'9999',y=b.buy_date||'9999';return x<y?-1:x>y?1:String(b.created_at).localeCompare(String(a.created_at))})}
+function wWhen(w){return w.buy_date?'<span class="wwhen'+(w.buy_date<S.today?' late':'')+'">'+(w.buy_date<S.today?'⚠︎ ':'🗓 ')+dshort(w.buy_date)+'</span>':''}
+function wPick(w){return w.pick>=0&&w.options&&w.options[w.pick]||null}
+function wOptInfo(o,price){var tot=Math.round(o.m*o.pay);if(!o.pay)return 'Isi cicilan per bulan';
+  var s='Total <b>Rp '+rp(tot)+'</b>';if(price){var d=tot-price;if(Math.abs(d)<=Math.max(o.m,price*0.002))s+=' · sama dengan harga tunai (0%)';else if(d>0)s+=' · <span class="up">lebih mahal Rp '+rp(d)+' ('+(Math.round(d/price*1000)/10).toString().replace('.',',')+'%)</span>';else s+=' · lebih murah Rp '+rp(-d)}return s}
+/* instalments of a bought item: first payment the month after buying (buy date, else the day it was marked bought) */
+function wPaid(w){var o=wPick(w);if(w.status!=='bought'||!o||!o.m)return null;var st=w.buy_date||w.done_date;if(!st)return null;
+  var a=st.split('-'),b=S.today.split('-'),n=(+b[0]-+a[0])*12+(+b[1]-+a[1]);n=Math.max(0,Math.min(o.m,n));return {n:n,m:o.m,pay:o.pay,left:(o.m-n)*o.pay}}
+function wOnCard(w){return !!(S.card&&(S.card.installments||[]).some(function(i){return i.wish===w.id}))}
+function wRunning(){return (S.wishes||[]).filter(function(w){var p=wPaid(w);return p&&p.n<p.m&&!wOnCard(w)})}
+/* bought with an instalment on the credit card → it goes into the card's instalment list (Pribiwi only; the card counts the months from then on) */
+function wCardMatch(o){if(!S.card||!o||!o.pay||!o.m)return false;var l=String(o.lbl||'').toLowerCase(),n=String(S.card.name||'').toLowerCase();return !!l&&(/kartu|card|\bcc\b|kredit/.test(l)||(n&&(l.indexOf(n)>=0||n.indexOf(l)>=0)))}
+/* instalments already on the credit card (Config card.installments, counted per statement by the server): shown here too, read-only */
+function wCardRunning(){var c=S.card;if(!c||!c.installments)return [];return c.installments.filter(function(i){return i.paid<i.total}).map(function(i){return {name:i.name,n:i.paid,m:i.total,pay:i.monthly,left:i.remaining,card:c.name}})}
+function wPayLine(w){var o=wPick(w);return o&&o.pay?o.m+'× Rp '+short(o.pay):''}
+function renderWish(){if(!S)return;var L=wOpenList(),c=$('wishCard');
+  if(c){var tot=L.reduce(function(s,w){return s+(+w.price||0)},0),mo=L.reduce(function(s,w){var o=wPick(w);return s+(o?+o.pay||0:0)},0);
+    c.innerHTML='<i class="chev" aria-hidden="true">›</i><div class="th"><small>🛍️ Rencana beli</small><b>'+(L.length?'Rp '+short(tot):'')+'</b></div><div class="xl">'+
+      (L.length?'<span>'+L.length+' barang</span>'+(mo?'<span> · cicilan dipilih <b>Rp '+short(mo)+'</b>/bulan</span>':'')+(function(){var R=wRunning().map(function(w){var p=wPaid(w);return esc(w.name)+' '+p.n+'/'+p.m}).concat(wCardRunning().map(function(c){return esc(c.name)+' '+c.n+'/'+c.m}));return R.length?'<br><span>Sedang dicicil: </span><b class="nt">'+R.join(', ')+'</b>':''})()+(function(){var nx=L.filter(function(w){return w.buy_date})[0];return nx?'<br><span>Berikutnya: </span><b class="nt">'+esc(nx.name)+'</b> <span>'+wWhen(nx)+'</span>':'<br><span class="nt">'+L.slice(0,3).map(function(w){return esc(w.name)}).join(' · ')+'</span>'})()
+        :'<span>Catat barang yang mau dibeli: link toko, harga, dan pilihan cicilan.</span>'+(function(){var C=wCardRunning();return C.length?'<br><span>Sedang dicicil: </span><b class="nt">'+C.map(function(c){return esc(c.name)+' '+c.n+'/'+c.m}).join(', ')+'</b>':''})())+'</div>'}
+  if($('wish').classList.contains('on'))drawWish()}
+function openWish(){closeAll();go('wish');drawWish()}
+function drawWish(){var L=wOpenList(),done=(S.wishes||[]).filter(function(w){return w.status&&w.status!=='deleted'}).sort(function(a,b){return String(b.done_date).localeCompare(String(a.done_date))});
+  var tot=L.reduce(function(s,w){return s+(+w.price||0)},0),mo=L.reduce(function(s,w){var o=wPick(w);return s+(o?+o.pay||0:0)},0),R=wRunning();
+  done=done.filter(function(w){return R.indexOf(w)<0});var CR=wCardRunning(),moR=R.reduce(function(s,w){return s+(+wPick(w).pay||0)},0)+CR.reduce(function(s,c){return s+c.pay},0);
+  var crow=function(c){return '<button class="item" data-go="card"><div class="ico">'+emo('💳')+'</div><div class="mid"><div class="t wname nt">'+esc(c.name)+'</div><div class="s">Cicilan '+c.n+' dari '+c.m+' · <span class="nt">'+esc(c.card)+'</span></div>'+
+    '<div class="wprog"><i style="width:'+Math.round(c.n/c.m*100)+'%"></i></div></div><div class="wamt">Rp '+short(c.pay)+'<small>sisa '+short(c.left)+'</small></div></button>'};
+  var rrow=function(w){var p=wPaid(w);return '<button class="item" data-wi="'+esc(w.id)+'"><div class="ico">'+emo('💳')+'</div><div class="mid"><div class="t wname nt">'+esc(w.name)+'</div><div class="s">Cicilan '+p.n+' dari '+p.m+(w.plan_id&&wPosName(w.plan_id)?' · <span class="nt">'+esc(wPosName(w.plan_id))+'</span>':'')+'</div>'+
+    '<div class="wprog"><i style="width:'+Math.round(p.n/p.m*100)+'%"></i></div></div><div class="wamt">Rp '+short(p.pay)+'<small>sisa '+short(p.left)+'</small></div></button>'};
+  var row=function(w){var o=wPick(w),hold=w.holder&&w.holder!=='both'?'<span class="xhold">'+(w.holder===S.me?'Untukku':'Untuk '+(S.me==='innamul'?S.partnerName:'suami'))+'</span>':'';
+    var sub=w.status?(w.status==='bought'?'✓ Dibeli ':'✕ Tidak jadi ')+dshort(w.done_date):[wWhen(w),wShopTag(w.shop),w.plan_id&&wPosName(w.plan_id)?'<span class="nt">'+esc(wPosName(w.plan_id))+'</span>':'',w.owner!==S.me?'dari '+esc(S.partnerName):'',w['private']?'🔒 rahasia':'',hold].filter(String).join(' · ');
+    var ic=w.image?'<div class="ico wico"><img class="wimg" src="'+esc(w.image)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove(\'wico\');this.outerHTML=\'🛍️\'"></div>':'<div class="ico">'+emo('🛍️')+'</div>';
+    return '<button class="item" data-wi="'+esc(w.id)+'">'+ic+'<div class="mid"><div class="t wname nt">'+esc(w.name)+'</div><div class="s">'+sub+'</div></div><div class="wamt">'+(w.price?'Rp '+short(w.price):'—')+(o&&o.pay?'<small>'+o.m+'× '+short(o.pay)+'</small>':'')+'</div></button>'};
+  var html='<div class="xpstat"><div><small>Barang</small><b>'+L.length+'</b></div><div><small>Total harga</small><b>'+short(tot)+'</b></div><div><small>Cicilan dipilih / bulan</small><b>'+(mo?short(mo):'–')+'</b></div></div>';
+  if(L.length)html+='<div class="list" style="margin-top:14px">'+L.map(row).join('')+'</div>';
+  if(R.length||CR.length)html+='<div class="dayh">Sedang dicicil<span>Rp '+short(moR)+'/bulan</span></div><div class="list">'+R.map(rrow).join('')+CR.map(crow).join('')+'</div>';
+  else html+='<div class="empty" style="margin-top:16px">Belum ada barang. Tekan “+ Tambah barang”, lalu tempel link dari Tokopedia, Shopee, atau TikTok Shop.</div>';
+  if(done.length)html+='<button class="dayh xptog" data-wdone>Sudah dibeli / tidak jadi (90 hari)<span>'+done.length+(WSH.showDone?' ▴':' ▾')+'</span></button>'+(WSH.showDone?'<div class="list">'+done.map(row).join('')+'</div>':'');
+  if(CR.length)html+='<div class="foot">Cicilan kartu kredit ikut otomatis dari Kartu kredit (dihitung per tanggal cetak tagihan). Ketuk untuk membuka kartunya.</div>';
+  if(R.length)html+='<div class="foot">Cicilan dihitung dari tanggal beli: bayaran pertama bulan berikutnya (perkiraan).</div>';
+  html+='<div class="foot">Harga dari link diambil otomatis untuk Tokopedia dan TikTok Shop. Shopee tidak mengizinkan, jadi harganya diisi sendiri (atau tempel teks share-nya). Harga bisa berubah, cek lagi sebelum beli.</div>';
+  $('wishBody').innerHTML=html}
+/* buy date + where the money comes from (Pribiwi, 14 Dec): plan_id = a pos of my side, or 'pot:<id>' = a savings pot */
+function wPosName(id){if(!id)return '';if(/^pot:/.test(id)){var t=(S.pots||[]).filter(function(p){return 'pot:'+p.id===id})[0];return t?t.name:'Tabungan'}
+  var all=[];Object.keys(S.plan||{}).forEach(function(k){all=all.concat(S.plan[k]||[])});var p=all.filter(function(x){return x.id===id})[0];return p?p.name:''}
+function wPosFill(cur){var side=mySide(),pots=S.pots||[],h='<option value="">Belum ditentukan</option><optgroup label="Pos bulanan">'+
+    side.map(function(p){return '<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>'}).join('')+'</optgroup>'+
+    (pots.length?'<optgroup label="Tabungan">'+pots.map(function(p){return '<option value="pot:'+esc(p.id)+'">'+esc(p.name)+'</option>'}).join('')+'</optgroup>':'');
+  var have=!cur||side.some(function(p){return p.id===cur})||pots.some(function(p){return 'pot:'+p.id===cur});
+  if(!have)h+='<option value="'+esc(cur)+'">'+esc(wPosName(cur)||'Pos lain')+'</option>';
+  $('wiPos').innerHTML=h;$('wiPos').value=cur||''}
+function wWhenDraw(){var v=$('wiDate').value,ng=nextCycleStart(S.today),L=[['Gajian berikutnya',ng],['1 bulan',xqDate('1m')],['3 bulan',xqDate('3m')],['6 bulan',xqDate('6m')]];
+  $('wiWhen').innerHTML='<span class="xql">Beli</span>'+L.map(function(q){return '<button type="button" data-wwd="'+q[1]+'" aria-pressed="'+(v===q[1])+'">'+q[0]+'</button>'}).join('')+(v?'<button type="button" data-wwd="">Belum tahu</button>':'')}
+function wPosInfoUpd(){var id=$('wiPos').value,el=$('wiPosInfo'),price=wPriceNow(),f=WSH.f,o=f.pick>=0?f.options[f.pick]:null,need=o&&o.pay?o.pay:price,what=o&&o.pay?'cicilan '+o.m+'× Rp '+rp(o.pay)+'/bulan':'harga Rp '+rp(price),d=$('wiDate').value,t='';
+  var ok=function(have){return need?(need<=have?' · <span class="okc">cukup untuk '+what+'</span>':' · <span class="up">kurang Rp '+rp(need-have)+' untuk '+what+'</span>'):''};
+  if(/^pot:/.test(id)){var pt=(S.pots||[]).filter(function(p){return 'pot:'+p.id===id})[0];
+    if(pt){var gap=Math.max(0,price-pt.total);t='Tabungan '+esc(pt.name)+' sekarang Rp '+rp(pt.total)+(price?(gap?' · <span class="up">kurang Rp '+rp(gap)+'</span>'+(pt.monthly?' (±'+Math.ceil(gap/pt.monthly)+' bulan lagi dengan +'+short(pt.monthly)+'/bulan)':''):' · <span class="okc">cukup</span>'):'')}}
+  else if(id){var p=mySide().filter(function(x){return x.id===id})[0];
+    if(!p)t='Pos '+esc(wPosName(id)||'')+' (bukan pos kamu)';
+    else if(d&&d>S.cycle.to)t='Pos '+esc(p.name)+': Rp '+rp(p.amount)+' per bulan'+ok(p.amount);
+    else{var left=Math.max(0,p.amount-p.used);t='Sisa pos '+esc(p.name)+' bulan ini Rp '+rp(left)+ok(left)}}
+  el.hidden=!t;el.className='wmsg';el.innerHTML=t}
+/* ---- the item sheet ---- */
+function openWishItem(id){var w=id?(S.wishes||[]).filter(function(x){return x.id===id})[0]:null;WSH.cur=w||null;WSH.seq++;
+  WSH.f=w?{url:w.url,shop:w.shop,image:w.image,price_date:w.price_date,holder:w.holder||'both',priv:!!w['private'],options:(w.options||[]).map(function(o){return {m:o.m,pay:o.pay,lbl:o.lbl}}),pick:w.pick,auto:{}}
+    :{url:'',shop:'',image:'',price_date:'',holder:'both',priv:false,options:[],pick:-1,auto:{}};
+  $('wiTitle').textContent=w?'Rencana beli':'Barang baru';$('wiLink').value=w?w.url:'';$('wiName').value=w?w.name:'';$('wiPrice').value=w&&w.price?rpIn(w.price):'';$('wiNote').value=w?w.note:'';
+  $('wiDate').value=w?(w.buy_date||''):'';wPosFill(w?w.plan_id:'');
+  $('wiPriv').setAttribute('aria-checked',!!(w&&w['private']));$('wiPriv').closest('.form').hidden=!!(w&&w.owner!==S.me);
+  wMsg(w&&w.price_date&&w.price?'Harga per '+dshort(w.price_date)+(w.shop&&w.shop!=='other'?' · '+(SHOPN[w.shop]||''):''):'','');
+  wDrawAll();
+  var pd=w&&wPaid(w);if(pd)wMsg('💳 Cicilan '+pd.n+' dari '+pd.m+' sudah lewat · sisa '+(pd.m-pd.n)+'× Rp '+rp(pd.pay)+' = Rp '+rp(pd.left)+' (perkiraan, dari tanggal beli)','ok');
+  $('wiBtns').innerHTML=!w?'':w.status?'<button class="white" data-wst="">Kembalikan ke daftar</button>':'<button class="black" data-wst="bought">✓ Sudah dibeli</button><button class="white" data-wst="dropped">Tidak jadi</button>';
+  $('wiFoot').innerHTML=w?(w.owner!==S.me?'Dicatat '+esc(S.partnerName)+' · ':'')+'<button class="link" data-wst="deleted">Hapus</button>':'Nama dan harga terisi sendiri dari link kalau bisa. Semua bisa diubah.';
+  openSheet('wItem');$('wItem').scrollTop=0;if(!w)setTimeout(function(){$('wiLink').focus()},350)}
+function wDrawAll(){var f=WSH.f;
+  var o=$('wiOpen');o.hidden=!/^https?:\/\//.test(f.url);if(!o.hidden)o.href=f.url;
+  $('wiPrev').hidden=!f.image;$('wiPrev').innerHTML=f.image?'<img src="'+esc(f.image)+'" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.hidden=true"><span>'+wShopTag(f.shop)+'<br>Foto dari halaman toko</span>':'';
+  wWhenDraw();
+  $('wiHold').innerHTML=xpHoldBtns(function(h){return 'data-wih="'+h+'"'},f.holder).replace('>Punya<','>Untuk<');
+  wDrawOpts()}
+function wPriceNow(){return num($('wiPrice').value)}
+function wDrawOpts(){var f=WSH.f,price=wPriceNow();
+  var h='<button type="button" class="wopt cash'+(f.pick<0?' on':'')+'" data-wpick="-1"><span class="wr" aria-hidden="true"></span><span class="wob">Bayar langsung<small>'+(price?'Rp '+rp(price)+' sekali bayar':'tanpa cicilan')+'</small></span></button>';
+  h+=f.options.map(function(x,i){return '<div class="wopt'+(f.pick===i?' on':'')+'"><button type="button" class="wr" data-wpick="'+i+'" aria-label="Pilih cicilan ini"></button><div class="wob">'+
+    '<div class="wo1"><input class="wm" data-wom="'+i+'" inputmode="numeric" value="'+(x.m||'')+'" aria-label="Berapa bulan"><span>bulan ×</span><input class="wp" data-wop="'+i+'" inputmode="numeric" value="'+(x.pay?rpIn(x.pay):'')+'" placeholder="Rp per bulan" aria-label="Cicilan per bulan"></div>'+
+    '<input class="wl" data-wol="'+i+'" value="'+esc(x.lbl||'')+'" placeholder="Lewat apa? Misal: GoPayLater, SPayLater, kartu kredit" autocomplete="off">'+
+    '<div class="woi" data-woi="'+i+'">'+wOptInfo(x,price)+'</div></div><button type="button" class="xdel" data-wodel="'+i+'" aria-label="Hapus pilihan">×</button></div>'}).join('');
+  $('wiOpts').innerHTML=h;
+  wPosInfoUpd();
+  $('wiQuick').innerHTML='<span class="xql">Tambah</span>'+[3,6,12].map(function(m){return '<button type="button" data-wq="'+m+'">'+m+'× 0%</button>'}).join('')+'<button type="button" data-wq="0">+ Cicilan lain</button>'}
+function wSyncOpts(){var f=WSH.f;f.options.forEach(function(x,i){var a=document.querySelector('[data-wom="'+i+'"]'),b=document.querySelector('[data-wop="'+i+'"]'),c=document.querySelector('[data-wol="'+i+'"]');
+  if(a)x.m=Math.max(1,Math.min(60,parseInt(String(a.value).replace(/\D/g,''),10)||1));if(b)x.pay=num(b.value);if(c)x.lbl=c.value.trim()})}
+function wInfoUpd(){var price=wPriceNow();WSH.f.options.forEach(function(x,i){var el=document.querySelector('[data-woi="'+i+'"]');if(el)el.innerHTML=wOptInfo(x,price)});
+  var c=document.querySelector('.wopt.cash small');if(c)c.textContent=price?'Rp '+rp(price)+' sekali bayar':'tanpa cicilan';wPosInfoUpd()}
+$('wiDate').addEventListener('change',function(){wWhenDraw();wPosInfoUpd()});$('wiPos').addEventListener('change',wPosInfoUpd);
+function wMsg(t,k){var m=$('wiMsg');m.hidden=!t;m.className='wmsg'+(k?' '+k:'');m.innerHTML=t}
+/* link typed/pasted: read what the text itself says (share text has name + price), then ask the server to read the page */
+function wLinkChanged(go){var f=WSH.f,raw=$('wiLink').value,p=wParseShare(raw);
+  if(!p.url){if(raw.trim())wMsg('Belum ada link di situ. Tempel link produknya (https://…).','bad');return}
+  var changed=p.url!==f.url;f.url=p.url;f.shop=wShopOf(p.url);if(changed){f.image='';}
+  if(p.name&&(!$('wiName').value.trim()||f.auto.name)){$('wiName').value=p.name;f.auto.name='share'}
+  if(p.price&&(!wPriceNow()||f.auto.price)){$('wiPrice').value=rpIn(p.price);f.auto.price='share';f.price_date=S.today}
+  wDrawAll();if(go!==false&&(changed||go===true))wFetch()}
+function wFetch(){var f=WSH.f;if(!f.url){wMsg('Tempel link produknya dulu.','bad');return}
+  if(f.shop==='other'){wMsg('Link ini bukan dari Tokopedia, Shopee, atau TikTok Shop, jadi harganya diisi sendiri. Link tetap disimpan.','bad');return}
+  var seq=++WSH.seq,shop=SHOPN[f.shop]||'toko',old=wPriceNow();wMsg('⏳ Membaca harga dari '+shop+'…','');
+  call('fetchProduct',{url:f.url}).then(function(r){if(seq!==WSH.seq||!$('wItem').classList.contains('on'))return;r=r||{};
+    if(r.url&&r.shop){f.url=r.url;f.shop=r.shop;if($('wiLink').value.trim()===''||/^https?:\/\/\S+$/.test($('wiLink').value.trim()))$('wiLink').value=r.url}
+    var nameOk=r.name&&(!$('wiName').value.trim()||(f.auto.name&&!(r.name_from_link&&f.auto.name==='share')));
+    if(nameOk){$('wiName').value=r.name;f.auto.name=r.name_from_link?'link':'page'}
+    if(r.image)f.image=r.image;
+    if(r.price){if(!old||f.auto.price||WSH.cur){$('wiPrice').value=rpIn(r.price);f.auto.price='page'}f.price_date=S.today;
+      if(!f.options.length&&r.cicil&&r.cicil.length){r.cicil.forEach(function(c){f.options.push({m:c.m,pay:Math.ceil(r.price/c.m),lbl:c.lbl})})}}
+    wDrawAll();
+    if(r.price)wMsg('✓ Harga dari '+shop+' · '+dshort(S.today)+(old&&old!==r.price?' (sebelumnya Rp '+rp(old)+')':'')+(r.cicil&&r.cicil.length?' · ada cicilan 0% '+r.cicil.map(function(c){return c.m+'×'}).join(', '):'')+'. Cek lagi sebelum beli.','ok');
+    else wMsg(({shopee:'Shopee tidak mengizinkan harga diambil otomatis. '+(r.name?'Nama diambil dari link — ':'')+'isi harganya sendiri, atau tempel teks share dari aplikasi Shopee (biasanya ada harganya).',
+      noprice:'Harga tidak ketemu di halaman '+shop+'. Isi sendiri ya.',offline:'Di versi ini harga tidak diambil otomatis. Isi sendiri ya.',shop:'Link ini bukan dari Tokopedia, Shopee, atau TikTok Shop. Isi harga sendiri ya.'}[r.why])||
+      ('Halaman '+shop+' tidak bisa dibaca sekarang. Isi harga sendiri, atau coba ↻ lagi nanti.'),'bad')
+  }).catch(function(){if(seq!==WSH.seq)return;wMsg('Tidak tersambung ke server, jadi harga belum bisa diambil. Isi sendiri atau coba ↻ lagi nanti.','bad')})}
+$('wiLink').addEventListener('input',function(){clearTimeout(WSH.t);WSH.t=setTimeout(function(){wLinkChanged()},700)});
+$('wiLink').addEventListener('paste',function(){clearTimeout(WSH.t);WSH.t=setTimeout(function(){wLinkChanged()},50)});
+$('wiPaste').onclick=function(){var go2=function(t){if(!t)return;$('wiLink').value=t;wLinkChanged()};
+  try{navigator.clipboard.readText().then(go2).catch(function(){$('wiLink').focus();toast('Tekan lama di kotak link, lalu Tempel / Paste')})}catch(e){$('wiLink').focus()}};
+$('wiFetch').onclick=function(){if($('wiLink').value.trim()&&wParseShare($('wiLink').value).url!==WSH.f.url)wLinkChanged(true);else wFetch()};
+$('wiName').addEventListener('input',function(){WSH.f.auto.name=''});
+$('wiPrice').addEventListener('input',function(){var f=fmtIn(this.value);this.value=f;WSH.f.auto.price='';WSH.f.price_date=S.today;wInfoUpd()});
+$('wiOpts').addEventListener('input',function(e){var t=e.target;if(t.dataset.wop!=null){var f=fmtIn(t.value);if(t.value!==f)t.value=f}wSyncOpts();if(t.dataset.wol==null)wInfoUpd()});
+$('wiSave').onclick=function(){var f=WSH.f,n=xpCap($('wiName').value).trim(),price=wPriceNow();if(!n){toast('Isi nama barangnya',true);return}
+  wSyncOpts();var opts=f.options.filter(function(o){return o.pay>0});var pick=f.pick>=0?opts.indexOf(f.options[f.pick]):-1;
+  var link=wParseShare($('wiLink').value).url||'';if(link!==f.url){f.url=link;f.shop=link?wShopOf(link):'';if(!link)f.image=''}
+  var row={name:n,url:f.url,shop:f.url?f.shop:'',price:price,price_date:price?(f.price_date||S.today):'',image:f.image||'',note:$('wiNote').value.trim(),holder:f.holder,options:opts,pick:pick,buy_date:$('wiDate').value||'',plan_id:$('wiPos').value||''};
+  if(!WSH.cur||WSH.cur.owner===S.me)row['private']=$('wiPriv').getAttribute('aria-checked')==='true';
+  if(WSH.cur){var w=WSH.cur;Object.keys(row).forEach(function(k){w[k]=row[k]});enqueue('editWish',Object.assign({id:w.id},row));closeAll();renderWish();showTick('Diubah',n+(price?' · Rp '+rp(price):''))}
+  else{var cid=newId();S.wishes=S.wishes||[];S.wishes.unshift(Object.assign({id:cid,owner:S.me,status:'',done_date:'',created_at:new Date().toISOString()},row,{'private':!!row['private']}));
+    enqueue('addWish',Object.assign({cid:cid},row));closeAll();renderWish();showTick('Tersimpan',n+(price?' · Rp '+rp(price):''))}};
+function wSetStatus(st){var w=WSH.cur;if(!w)return;w.status=st;w.done_date=st?S.today:'';
+  if(st==='bought'&&(!w.buy_date||w.buy_date>S.today)){w.buy_date=S.today;enqueue('editWish',{id:w.id,buy_date:S.today})}if(st==='deleted')S.wishes=(S.wishes||[]).filter(function(x){return x!==w});
+  enqueue('setWishStatus',{id:w.id,status:st,date:S.today});closeAll();renderWish();
+  if(st==='bought'&&S.me==='innamul'&&wCardMatch(wPick(w))&&!wOnCard(w)){var co=wPick(w),stm=String(S.card.statement||S.today).slice(0,7);
+    enqueue('addCardInstallment',{wish_id:w.id,name:w.name,monthly:co.pay,total:co.m,start:stm});
+    S.card.installments=(S.card.installments||[]).concat([{name:w.name,monthly:co.pay,total:co.m,paid:0,next:1,remaining:co.m*co.pay,start:stm,wish:w.id}]);
+    /* no expense entry: the card bill already counts each instalment, a full-price entry would count it twice */
+    showTick('Dibeli',co.m+'× Rp '+rp(co.pay)+' · '+S.card.name);setTimeout(function(){toast('Masuk cicilan '+S.card.name+': '+co.m+'× Rp '+rp(co.pay)+', mulai tagihan '+dshort(S.card.statement))},1500);return}
+  if(st==='bought'){var o=wPick(w),pot=/^pot:/.test(w.plan_id||''),pl=!pot&&mySide().some(function(x){return x.id===w.plan_id})?w.plan_id:'';
+    setTimeout(function(){openAdd({amount:w.price||null,note:w.name,plan:pl});toast(pot?'Dari tabungan '+wPosName(w.plan_id)+': catat ini, lalu Tabungan › '+wPosName(w.plan_id)+' › Pakai':o&&o.pay?'Dicicil? Sesuaikan jumlah & dompetnya (misal kartu kredit)':'Ditandai dibeli · catat pengeluarannya')},80);return}
+  showTick({dropped:'Tidak jadi',deleted:'Dihapus','':'Dikembalikan'}[st],w.name)}
 /* ======================= camera scan (Dec 2026): on-device OCR =======================
    Pribiwi (5 Dec): no AI/vision API. The photo is read on the phone by Tesseract.js (WebAssembly).
    Only the engine + English text model are downloaded once from jsDelivr (then cached); the photo never leaves the phone.
@@ -3631,6 +4023,16 @@ document.addEventListener('click',function(e){
   if(t.closest('[data-shared]')){dtOpen('Antara kita',($('sharedBox').innerHTML.replace(/<div class="sec">[\s\S]*?<\/div>/,'')||'<div class="empty">Belum ada catatan bersama.</div>')+'<div class="foot">Uang belanja, minta ganti, dan ganti uang di antara kalian berdua.</div>');return}
   if(t.closest('[data-cal]')){openCal();return}
   if(t.closest('[data-xp]')){openXp();return}
+  if(t.closest('[data-wish]')){openWish();return}
+  if((g=t.closest('[data-wi]'))){var wid=g.dataset.wi;g.classList.add('tap');setTimeout(function(){g.classList.remove('tap')},420);setTimeout(function(){openWishItem(wid)},110);return}
+  if(t.closest('[data-wnew]')){openWishItem(null);return}
+  if(t.closest('[data-wdone]')){WSH.showDone=!WSH.showDone;drawWish();return}
+  if((g=t.closest('[data-wst]'))){wSetStatus(g.dataset.wst);return}
+  if((g=t.closest('[data-wwd]'))){$('wiDate').value=g.dataset.wwd;wWhenDraw();wPosInfoUpd();return}
+  if((g=t.closest('[data-wih]'))){WSH.f.holder=g.dataset.wih;wDrawAll();return}
+  if((g=t.closest('[data-wpick]'))){wSyncOpts();WSH.f.pick=+g.dataset.wpick;wDrawOpts();return}
+  if((g=t.closest('[data-wodel]'))){wSyncOpts();var wi=+g.dataset.wodel,f0=WSH.f;f0.options.splice(wi,1);if(f0.pick===wi)f0.pick=-1;else if(f0.pick>wi)f0.pick--;wDrawOpts();return}
+  if((g=t.closest('[data-wq]'))){wSyncOpts();var wm=+g.dataset.wq,wp=wPriceNow();WSH.f.options.push({m:wm||12,pay:wm&&wp?Math.ceil(wp/wm):0,lbl:wm?'0%':''});wDrawOpts();if(!wm||!wp){var ins=document.querySelectorAll('[data-wop]');if(ins.length)ins[ins.length-1].focus()}return}
   if((g=t.closest('[data-xpi]'))){openItem(g.dataset.xpi);return}
   if(t.closest('[data-xpnew]')){openItem(null);return}
   if(t.closest('[data-xpdone]')){xpShowDone=!xpShowDone;drawXp();return}
@@ -4007,6 +4409,26 @@ var EN={
 'Belum ada barang. Tambahkan saat mencatat belanja (Keluar › Barang kedaluwarsa), atau pakai tombol di atas.':'No items yet. Add them when you record a purchase (Out › Items that expire), or use the button above.',
 'Barang muncul di Beranda mulai 3 hari sebelum kedaluwarsa. Ketuk barang untuk menandai terpakai atau dibuang.':'Items show on Home from 3 days before they expire. Tap an item to mark it used or thrown away.',
 'Untuk barang yang sudah ada di rumah. Belanja baru? Tambahkan saat mencatat pengeluaran.':'For things already at home. New shopping? Add items when you record the expense.',
+/* Dec 2026: Rencana beli */
+'Rencana beli':'Planned buys','Cicilan kartu kredit ikut otomatis dari Kartu kredit (dihitung per tanggal cetak tagihan). Ketuk untuk membuka kartunya.':'Credit card instalments come from the Credit card page automatically (counted per statement date). Tap to open the card.','Sedang dicicil':'Paying off','Sedang dicicil: ':'Paying off: ','Cicilan dihitung dari tanggal beli: bayaran pertama bulan berikutnya (perkiraan).':'Instalments count from the buy date: first payment the next month (estimate).','Kapan beli':'When to buy','Uang dari':'Money from','Belum ditentukan':'Not decided','Pos bulanan':'Monthly pos','Tabungan':'Savings','Gajian berikutnya':'Next payday','Belum tahu':'Not sure yet','Beli':'Buy','Pos lain':'Other pos','Berikutnya: ':'Next: ','🛍️ Rencana beli':'🛍️ Planned buys','Barang yang mau dibeli · dilihat berdua':'Things we plan to buy · shared by both of you',
+'Tempel link (atau teks share) dari Tokopedia, Shopee, atau TikTok Shop':'Paste a link (or share text) from Tokopedia, Shopee or TikTok Shop','Link toko':'Shop link',
+'📋 Tempel':'📋 Paste','↻ Ambil harga':'↻ Get price','Buka di toko ↗':'Open in shop ↗','Harga':'Price','Misal: Stroller':'e.g. Stroller','Misal: warna abu, tunggu promo 12.12':'e.g. grey, wait for the 12.12 sale',
+'Rahasia':'Secret','hanya kamu yang bisa lihat (misal: kado)':'only you can see it (e.g. a gift)','Cara bayar':'How to pay',
+'Salin pilihan cicilan dari halaman toko (berapa bulan × berapa per bulan), lalu pilih satu.':'Copy the instalment options from the shop page (how many months × how much a month), then pick one.',
+'Bayar langsung':'Pay at once','tanpa cicilan':'no instalments','bulan ×':'months ×','Rp per bulan':'Rp per month','Lewat apa? Misal: GoPayLater, SPayLater, kartu kredit':'Paid with? e.g. GoPayLater, SPayLater, credit card',
+'Tambah':'Add','+ Cicilan lain':'+ Other instalment','✓ Sudah dibeli':'✓ Bought','Tidak jadi':'Not buying','Untuk':'For','Total harga':'Total price','Cicilan dipilih / bulan':'Chosen instalments / month',
+'Catat barang yang mau dibeli: link toko, harga, dan pilihan cicilan.':'Keep a list of things to buy: shop link, price and instalment options.',
+'Belum ada barang. Tekan “+ Tambah barang”, lalu tempel link dari Tokopedia, Shopee, atau TikTok Shop.':'Nothing yet. Tap “+ Add item”, then paste a link from Tokopedia, Shopee or TikTok Shop.',
+'Harga dari link diambil otomatis untuk Tokopedia dan TikTok Shop. Shopee tidak mengizinkan, jadi harganya diisi sendiri (atau tempel teks share-nya). Harga bisa berubah, cek lagi sebelum beli.':'Prices are read from the link for Tokopedia and TikTok Shop. Shopee doesn’t allow it, so type the price (or paste its share text). Prices change, so check again before buying.',
+'Nama dan harga terisi sendiri dari link kalau bisa. Semua bisa diubah.':'Name and price fill in from the link when possible. You can change everything.',
+'Foto dari halaman toko':'Photo from the shop page','Isi cicilan per bulan':'Type the monthly amount','Pilih cicilan ini':'Pick this instalment','Hapus pilihan':'Remove option','Berapa bulan':'How many months',
+'Hapus':'Delete','Tempel link produknya dulu.':'Paste the product link first.','Tekan lama di kotak link, lalu Tempel / Paste':'Long-press the link box, then Paste',
+'Belum ada link di situ. Tempel link produknya (https://…).':'There’s no link in there. Paste the product link (https://…).',
+'Link ini bukan dari Tokopedia, Shopee, atau TikTok Shop, jadi harganya diisi sendiri. Link tetap disimpan.':'This link isn’t from Tokopedia, Shopee or TikTok Shop, so type the price. The link is still saved.',
+'Di versi ini harga tidak diambil otomatis. Isi sendiri ya.':'This version doesn’t read prices. Please type it.','Link ini bukan dari Tokopedia, Shopee, atau TikTok Shop. Isi harga sendiri ya.':'This link isn’t from Tokopedia, Shopee or TikTok Shop. Please type the price.',
+'Tidak tersambung ke server, jadi harga belum bisa diambil. Isi sendiri atau coba ↻ lagi nanti.':'Can’t reach the server, so the price can’t be read now. Type it, or try ↻ later.',
+'Ditandai dibeli · catat pengeluarannya':'Marked as bought · record the expense','Dicicil? Sesuaikan jumlah & dompetnya (misal kartu kredit)':'On instalments? Adjust the amount & wallet (e.g. credit card)',
+'Sudah dibeli / tidak jadi (90 hari)':'Bought / not buying (90 days)','Dikembalikan':'Restored','Nama barang wajib diisi':'Item name is required',
 'Scan total struk':'Scan receipt total','Scan tanggal di kemasan':'Scan the date on the pack','Scan tanggal':'Scan date','Scan struk':'Scan receipt','↻ Putar foto':'↻ Rotate photo','Foto lagi':'New photo',
 'Teks yang terbaca':'Text it read','Ambil':'Capture','Dari galeri':'From photos','Arahkan tanggal ke dalam kotak':'Put the date inside the box','Kamera belum siap':'Camera not ready yet',
 'Kamera tidak bisa dibuka di sini. Ketuk "Foto lagi" untuk memotret atau memilih foto.':'Can’t open the camera here. Tap "New photo" to take or pick a photo.','Nama barang':'Item name','(opsional)':'(optional)','Total':'Total','akhir bulan':'end of month','Menyiapkan pembaca…':'Getting the reader ready…','Membaca foto…':'Reading the photo…','Membaca lagi dengan cara lain…':'Trying another way…',
@@ -4020,6 +4442,22 @@ var EN={
 };
 /* [pattern, replacement] for text built from pieces (amounts, dates, names) */
 var EN_RULES=[
+  /* Dec 2026: Rencana beli */
+  [/^Masuk cicilan (.+?): (\d+)× Rp (\S+), mulai tagihan (.+)$/,'Added to $1 instalments: $2× Rp $3, from the $4 statement'],
+  [/^Cicilan (\d+) dari (\d+)/,'Instalment $1 of $2'],[/^sisa (\S+)$/,'$1 left'],[/^💳 Cicilan (\d+) dari (\d+) sudah lewat · sisa (\d+)× Rp (\S+) = Rp (\S+) \(perkiraan, dari tanggal beli\)$/,'💳 $1 of $2 instalments done · $3× Rp $4 = Rp $5 left (estimate, from the buy date)'],
+  [/^Sisa pos (.+) bulan ini Rp (.+)$/,'$1 pos left this month Rp $2'],[/^Pos (.+): Rp (.+) per bulan$/,'$1 pos: Rp $2 a month'],[/^Tabungan (.+) sekarang Rp (.+)$/,'$1 savings now Rp $2'],
+  [/^cukup untuk (.+)$/,'enough for $1'],[/^kurang Rp (\S+) untuk (.+)$/,'Rp $1 short for $2'],[/^kurang Rp (\S+)$/,'Rp $1 short'],[/^cukup$/,'enough'],[/^ \(±(\d+) bulan lagi dengan \+(.+)\/bulan\)$/,' (±$1 months more at +$2/month'+')'],
+  [/cicilan (\d+)× Rp (\S+)\/bulan$/,'$1× Rp $2/month instalment'],[/(for|short for) harga Rp (\S+)$/,'$1 price Rp $2'],[/^(Rp \S+)\/bulan$/,'$1/month'],[/^Pos (.+) \(bukan pos kamu\)$/,'$1 pos (not yours)'],
+  [/^Dari tabungan (.+?): catat ini, lalu Tabungan › (.+) › Pakai$/,'From the $1 savings: record this, then Savings › $2 › Use'],
+  [/^ · cicilan dipilih $/,' · chosen instalments '],[/^\/bulan$/,'/month'],[/^ · sama dengan harga tunai \(0%\)$/,' · same as the cash price (0%)'],
+  [/^lebih mahal Rp (\S+) \((.+)\)$/,'Rp $1 more ($2)'],[/^ · lebih murah Rp (.+)$/,' · Rp $1 cheaper'],[/^Rp (.+) sekali bayar$/,'Rp $1 in one go'],
+  [/^✓ Dibeli (.+)$/,'✓ Bought $1'],[/^✕ Tidak jadi (.+)$/,'✕ Not buying $1'],[/^ · dari (.+)$/,' · from $1'],[/^dari (.+)$/,'from $1'],[/^🔒 rahasia$/,'🔒 secret'],[/^Untuk (?!rumah)(.+)$/,'For $1'],[/^Harga per (.+)$/,'Price as of $1'],
+  [/^⏳ Membaca harga dari (.+)…$/,'⏳ Reading the price from $1…'],
+  [/^✓ Harga dari (.+?) · (.+?)( \(sebelumnya Rp (.+?)\))?( · ada cicilan 0% (.+?))?\. Cek lagi sebelum beli\.$/,function(m,a,b,c,d,e,f){return '✓ Price from '+a+' · '+b+(c?' (was Rp '+d+')':'')+(e?' · 0% instalments '+f:'')+'. Check again before buying.'}],
+  [/^Shopee tidak mengizinkan harga diambil otomatis\. (Nama diambil dari link — )?isi harganya sendiri, atau tempel teks share dari aplikasi Shopee \(biasanya ada harganya\)\.$/,function(m,a){return 'Shopee doesn’t allow reading the price. '+(a?'Name taken from the link — ':'')+'type the price, or paste the share text from the Shopee app (it usually has the price).'}],
+  [/^Harga tidak ketemu di halaman (.+)\. Isi sendiri ya\.$/,'No price found on the $1 page. Please type it.'],
+  [/^Halaman (.+) tidak bisa dibaca sekarang\. Isi harga sendiri, atau coba ↻ lagi nanti\.$/,'Can’t read the $1 page now. Type the price, or try ↻ later.'],
+  [/^Dicatat (.+) · $/,'Added by $1 · '],
   /* Dec 2026: Kedaluwarsa */
   [/^Punya (.+)$/,'$1’s'],
   [/^Lewat (\d+) hr$/,'$1 d over'],[/^lewat (\d+) hr$/,'$1 d over'],[/^(\d+) hari$/,'$1 days'],[/^(\d+) hari lagi$/,'in $1 days'],[/^(\d+) barang$/,'$1 items'],[/^ · \+(\d+) lagi$/,' · +$1 more'],
@@ -4178,7 +4616,7 @@ document.querySelectorAll('[data-lang-set]').forEach(function(b){b.setAttribute(
    • drag a bottom panel (sheet) down → close it
    Both follow the finger and snap back if not dragged far enough. */
 (function(){
-  var BACK={card:'wallet',flexi:'wallet',all:'home',review:'home',calendar:'home',expiry:'home'};
+  var BACK={card:'wallet',flexi:'wallet',all:'home',review:'home',calendar:'home',expiry:'home',wish:'save'};
   var EASE='transform .3s cubic-bezier(.32,.72,0,1)';
   function curScreen(){var s=document.querySelector('.screen.on');return s&&s.id}
   function topSheet(){var on=[].slice.call(document.querySelectorAll('.sheet.on'));return on[on.length-1]||null}
@@ -4374,7 +4812,7 @@ document.addEventListener('change',function(e){var s=e.target.closest&&e.target.
 /* ======================= pull down to refresh + automatic update check =======================
    Pull down at the top of a main screen: fetches the newest numbers, and if a new version of the
    app was uploaded to GitHub it reloads into it. Opening the app also checks for a new version. */
-var BUILD='demo-202612051502';
+var BUILD='demo-202612140945';
 function checkUpdate(){
   if(IN_GOOGLE||LOCAL_DEV||!/^https:/.test(location.protocol))return Promise.resolve(false);
   return fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
