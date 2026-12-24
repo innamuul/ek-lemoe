@@ -2410,6 +2410,7 @@ function fitAll(){document.querySelectorAll(FIT_SEL).forEach(function(el){if(!el
    1. favourites: the most repeated expenses (same category, wallet, amount, pos, note, at least twice) as one-tap chips
    2. each category remembers the wallet it was last paid with (localStorage ek_catw), unless a wallet was picked by hand
    3. a note typed before picking a category picks the category it was used with most often */
+/* the note keeps its own marker, data-favnote: when it was data-fav, tapping the note counted as tapping favourite 0 (fixed 24 Dec 2026) */
 var FAV={list:[],manualW:false,userCat:false,autoCat:false};
 function favEntries(){var seen={},out=[];(S.recent||[]).concat(S.cycleEntries||[],HIST&&HIST.entries?HIST.entries:[]).forEach(function(e){
   if(!e||seen[e.id]||e.deleted)return;seen[e.id]=1;if(e.owner&&e.owner!==S.me)return;out.push(e)});return out}
@@ -2423,7 +2424,7 @@ function favDraw(){var el=$('favRow');if(!el)return;FAV.list=editId?[]:favCalc()
     return '<button type="button" class="fav" data-fav="'+i+'" aria-pressed="false"><span class="fi">'+emo(c.icon)+'</span><span class="ft"><b'+(nt?' class="nt"':'')+'>'+esc(nt||c.label)+'</b><small><span class="nt">'+rp(e.amount)+'</span> · <span class="nt">'+esc(w.name)+'</span></small></span></button>'}).join('');
   if(typeof trNode==='function')trNode(el)}
 function favUse(i){var r=FAV.list[i];if(!r)return;var e=r.e;form.cat=e.category_id;form.wallet=e.wallet_id;FAV.manualW=true;FAV.userCat=true;
-  $('amt').value='Rp '+rpIn(e.amount);if(!$('note').value.trim()||$('note').dataset.fav)$('note').value=e.note||'';$('note').dataset.fav=e.note?'1':'';
+  $('amt').value='Rp '+rpIn(e.amount);if(!$('note').value.trim()||$('note').dataset.favnote)$('note').value=e.note||'';$('note').dataset.favnote=e.note?'1':'';
   fillBuckets(e.plan_id||((catById(e.category_id)||{}).bucket)||'');if(typeof bucketLook==='function')bucketLook();
   drawTiles();walletCards('wFrom',form.wallet,false);nextRowUpd();updMap();
   document.querySelectorAll('#favRow .fav').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.fav===String(i))});
@@ -2437,15 +2438,15 @@ function noteCat(){if(editId||FAV.userCat||form.type==='transfer')return;var n=$
   var best=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a]})[0];if(!best||best===form.cat||!catById(best))return;
   form.cat=best;FAV.autoCat=true;fillBuckets((catById(best)||{}).bucket||'');drawTiles();catWApply()}
 $('add').addEventListener('click',function(ev){var t=ev.target,g;
-  if((g=t.closest('[data-fav]'))){ev.stopPropagation();favUse(+g.dataset.fav);return}
+  if((g=t.closest('#favRow [data-fav]'))){ev.stopPropagation();favUse(+g.dataset.fav);return}
   if(t.closest('#wFrom .wc'))FAV.manualW=true;
   if(t.closest('#tiles [data-cat]'))FAV.userCat=true;
   if(t.closest('#tiles [data-cat]')||t.closest('[data-pick]'))setTimeout(catWApply,0)});
 $('cats').addEventListener('click',function(ev){if(ev.target.closest('[data-pick]')){FAV.userCat=true;setTimeout(catWApply,0)}});
-$('note').addEventListener('input',function(){this.dataset.fav='';noteCat()});$('note').addEventListener('change',noteCat);
+$('note').addEventListener('input',function(){this.dataset.favnote='';noteCat()});$('note').addEventListener('change',noteCat);
 $('saveEntry').addEventListener('click',function(){try{if(editId||form.type==='transfer'||!form.cat||!form.wallet)return;var m=catW();m[form.cat]=form.wallet;localStorage.setItem('ek_catw',JSON.stringify(m))}catch(e){}},true);
 (function(){var o1=openAdd;openAdd=function(opts){opts=opts||{};FAV.manualW=!!(opts.edit||opts.from);FAV.userCat=!!(opts.edit||opts.cat);FAV.autoCat=false;
-  var r=o1.apply(this,arguments);$('note').dataset.fav='';favDraw();if(!opts.edit&&opts.cat)catWApply();return r}})();
+  var r=o1.apply(this,arguments);$('note').dataset.favnote='';favDraw();if(!opts.edit&&opts.cat)catWApply();return r}})();
 
 /* ======================= Geser jatah (21 Dec 2026) =======================
    Move budget from one pos to another for this salary cycle only (server: Config shift_<cycle>, action shiftBudget). */
@@ -4099,7 +4100,7 @@ document.addEventListener('change',function(e){var s=e.target.closest&&e.target.
 /* ======================= pull down to refresh + automatic update check =======================
    Pull down at the top of a main screen: fetches the newest numbers, and if a new version of the
    app was uploaded to GitHub it reloads into it. Opening the app also checks for a new version. */
-var BUILD='20261221-1323';
+var BUILD='20261224-2239';
 function checkUpdate(){
   if(IN_GOOGLE||LOCAL_DEV||!/^https:/.test(location.protocol))return Promise.resolve(false);
   return fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
