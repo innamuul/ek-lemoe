@@ -1036,8 +1036,9 @@ input,textarea{caret-color:var(--accent)}
 /* ===== expiry tracker (Dec 2026) ===== */
 /* Kirim file (Dec 2026) */
 :root .kfpick{position:relative;display:flex;align-items:center;gap:14px;margin:14px 16px 0;padding:14px 16px;min-height:72px;border-radius:22px;background:var(--card);cursor:pointer}
+:root button.kfpick{width:calc(100% - 32px);border:0;font:inherit;color:inherit;text-align:left;margin-top:8px}
 :root .kfpick:active{opacity:.75}
-:root .kfpick:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+:root .kfpick:focus-visible,:root .kfpick:focus-within:not(button){outline:2px solid var(--accent);outline-offset:2px}
 :root .kfpick .kfi{color:var(--accent);display:grid;place-items:center}
 :root .kfpick .kfi svg{width:28px;height:28px}
 :root .kfpick b{display:block;font-size:17px;font-weight:600}
@@ -1408,8 +1409,9 @@ html.night:root .pl.v2 .bar i:not(.over):not(.warn){background:var(--g-bar)}
 <section class="screen" id="kirim">
   <div class="title"><button class="round" data-go="wallet" aria-label="Kembali">‹</button><div><h1 style="font-size:26px">Kirim file</h1><p>Mutasi bank, screenshot, atau struk</p></div></div>
   <label class="kfpick"><span class="kfi"><svg class="li" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></svg></span><span><b>Pilih file atau foto</b><small>PDF, foto, Excel, CSV · maks 10 MB</small></span><input type="file" id="kfFile" multiple accept="image/*,application/pdf,.pdf,.csv,.txt,.xls,.xlsx"></label>
+  <button class="kfpick" id="kfPaste" type="button"><span class="kfi"><svg class="li" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4.5H7A1.5 1.5 0 0 0 5.5 6v13A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V6A1.5 1.5 0 0 0 17 4.5h-2"/><rect x="9" y="3" width="6" height="3.5" rx="1.2"/><path d="M12 10.5v6M9.5 14l2.5 2.5 2.5-2.5"/></svg></span><span><b>Tempel</b><small>Gambar atau teks yang sudah disalin</small></span></button>
   <div class="list" id="kfList" hidden></div>
-  <div class="kfnote"><textarea id="kfNote" rows="3" maxlength="4000" aria-label="Catatan" placeholder="Catatan (boleh kosong), misalnya: transfer 50rb itu buat beli sayur"></textarea></div>
+  <div class="kfnote"><textarea id="kfNote" rows="3" maxlength="100000" aria-label="Catatan" placeholder="Catatan (boleh kosong), misalnya: transfer 50rb itu buat beli sayur"></textarea></div>
   <div class="btns"><button class="black" id="kfSend" disabled>Kirim</button></div>
   <div class="foot" id="kfFoot"></div>
   <div id="kfHist"></div>
@@ -3719,7 +3721,7 @@ var EN={
 'Barang muncul di Beranda mulai 3 hari sebelum kedaluwarsa. Ketuk barang untuk menandai terpakai atau dibuang.':'Items show on Home from 3 days before they expire. Tap an item to mark it used or thrown away.',
 'Untuk barang yang sudah ada di rumah. Belanja baru? Tambahkan saat mencatat pengeluaran.':'For things already at home. New shopping? Add items when you record the expense.',
 /* Dec 2026: Rencana beli */
-'Kirim file':'Send files','Mutasi bank, screenshot, atau struk':'Bank statements, screenshots or receipts','Pilih file atau foto':'Choose files or photos','PDF, foto, Excel, CSV · maks 10 MB':'PDF, photos, Excel, CSV · max 10 MB','Catatan (boleh kosong), misalnya: transfer 50rb itu buat beli sayur':'Note (optional), e.g. the 50k transfer was for vegetables','Kirim':'Send','Mengirim…':'Sending…','Terkirim':'Sent','Sudah dikirim':'Already sent','Menunggu':'Waiting','Belum semua terkirim':'Not everything was sent','Hapus dari daftar':'Remove from list','Jenis file ini tidak bisa dikirim':'This file type can’t be sent','Terlalu besar, maksimal 10 MB':'Too big, 10 MB at most','File ini kosong':'This file is empty','File tidak bisa dibaca':'Can’t read this file','Batas kiriman hari ini sudah habis. Coba lagi besok.':'Today’s limit is used up. Try again tomorrow.','File tersimpan di Google Drive kamu dan dibaca Claude untuk mengisi catatanmu.':'Files are kept in your Google Drive and read by Claude to fill in your entries.','File kamu tidak muncul di aplikasi Innamul, tapi tersimpan di Google Drive miliknya dan dibaca Claude untuk mengisi catatanmu. Kalau PDF-nya pakai password, kasih tahu Innamul.':'Your files don’t show in Innamul’s app, but they are kept in Innamul’s Google Drive and read by Claude to fill in your entries. If a PDF has a password, tell Innamul.','Rencana beli':'Planned buys','Cicilan kartu kredit ikut otomatis dari Kartu kredit (dihitung per tanggal cetak tagihan). Ketuk untuk membuka kartunya.':'Credit card instalments come from the Credit card page automatically (counted per statement date). Tap to open the card.','Sedang dicicil':'Paying off','Sedang dicicil: ':'Paying off: ','Sedang dicicil:':'Paying off:','Berikutnya:':'Next:','Catat lagi':'Add again','Tag teman untuk bagian teman, titipan, atau dibayarin.':'Tag a friend to split, hold their money, or log a treat.','Cicilan dihitung dari tanggal beli: bayaran pertama bulan berikutnya (perkiraan).':'Instalments count from the buy date: first payment the next month (estimate).','Kapan beli':'When to buy','Uang dari':'Money from','Belum ditentukan':'Not decided','Pos bulanan':'Monthly pos','Tabungan':'Savings','Gajian berikutnya':'Next payday','Belum tahu':'Not sure yet','Beli':'Buy','Pos lain':'Other pos','Berikutnya: ':'Next: ','🛍️ Rencana beli':'🛍️ Planned buys','Barang yang mau dibeli · dilihat berdua':'Things we plan to buy · shared by both of you',
+'Kirim file':'Send files','Tempel':'Paste','Gambar atau teks yang sudah disalin':'A picture or text you copied','Tidak ada gambar atau teks yang bisa ditempel':'No picture or text to paste','Tempel tidak didukung di sini. Pakai Pilih file.':'Pasting isn’t supported here. Use Choose files.','Mutasi bank, screenshot, atau struk':'Bank statements, screenshots or receipts','Pilih file atau foto':'Choose files or photos','PDF, foto, Excel, CSV · maks 10 MB':'PDF, photos, Excel, CSV · max 10 MB','Catatan (boleh kosong), misalnya: transfer 50rb itu buat beli sayur':'Note (optional), e.g. the 50k transfer was for vegetables','Kirim':'Send','Mengirim…':'Sending…','Terkirim':'Sent','Sudah dikirim':'Already sent','Menunggu':'Waiting','Belum semua terkirim':'Not everything was sent','Hapus dari daftar':'Remove from list','Jenis file ini tidak bisa dikirim':'This file type can’t be sent','Terlalu besar, maksimal 10 MB':'Too big, 10 MB at most','File ini kosong':'This file is empty','File tidak bisa dibaca':'Can’t read this file','Batas kiriman hari ini sudah habis. Coba lagi besok.':'Today’s limit is used up. Try again tomorrow.','File tersimpan di Google Drive kamu dan dibaca Claude untuk mengisi catatanmu.':'Files are kept in your Google Drive and read by Claude to fill in your entries.','File kamu tidak muncul di aplikasi Innamul, tapi tersimpan di Google Drive miliknya dan dibaca Claude untuk mengisi catatanmu. Kalau PDF-nya pakai password, kasih tahu Innamul.':'Your files don’t show in Innamul’s app, but they are kept in Innamul’s Google Drive and read by Claude to fill in your entries. If a PDF has a password, tell Innamul.','Rencana beli':'Planned buys','Cicilan kartu kredit ikut otomatis dari Kartu kredit (dihitung per tanggal cetak tagihan). Ketuk untuk membuka kartunya.':'Credit card instalments come from the Credit card page automatically (counted per statement date). Tap to open the card.','Sedang dicicil':'Paying off','Sedang dicicil: ':'Paying off: ','Sedang dicicil:':'Paying off:','Berikutnya:':'Next:','Catat lagi':'Add again','Tag teman untuk bagian teman, titipan, atau dibayarin.':'Tag a friend to split, hold their money, or log a treat.','Cicilan dihitung dari tanggal beli: bayaran pertama bulan berikutnya (perkiraan).':'Instalments count from the buy date: first payment the next month (estimate).','Kapan beli':'When to buy','Uang dari':'Money from','Belum ditentukan':'Not decided','Pos bulanan':'Monthly pos','Tabungan':'Savings','Gajian berikutnya':'Next payday','Belum tahu':'Not sure yet','Beli':'Buy','Pos lain':'Other pos','Berikutnya: ':'Next: ','🛍️ Rencana beli':'🛍️ Planned buys','Barang yang mau dibeli · dilihat berdua':'Things we plan to buy · shared by both of you',
 'Tempel link (atau teks share) dari Tokopedia, Shopee, atau TikTok Shop':'Paste a link (or share text) from Tokopedia, Shopee or TikTok Shop','Link toko':'Shop link',
 '📋 Tempel':'📋 Paste','↻ Ambil harga':'↻ Get price','Buka di toko ↗':'Open in shop ↗','Harga':'Price','Misal: Stroller':'e.g. Stroller','Misal: warna abu, tunggu promo 12.12':'e.g. grey, wait for the 12.12 sale',
 'Rahasia':'Secret','hanya kamu yang bisa lihat (misal: kado)':'only you can see it (e.g. a gift)','Cara bayar':'How to pay',
@@ -4146,7 +4148,7 @@ function drawKirim(){
       (KF.busy||it.st==='done'?'':'<button class="kfx" data-kfx="'+i+'" aria-label="Hapus dari daftar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>')+'</div>'}).join('');
   var n=kfWait().length;$('kfSend').disabled=KF.busy||(!n&&!$('kfNote').value.trim());
   $('kfSend').textContent=KF.busy?'Mengirim…':n?'Kirim '+n+' file':'Kirim';
-  $('kfFile').disabled=$('kfNote').disabled=KF.busy;
+  $('kfFile').disabled=$('kfNote').disabled=$('kfPaste').disabled=KF.busy;
   $('kfFoot').textContent=S&&S.me==='putri'?'File kamu tidak muncul di aplikasi Innamul, tapi tersimpan di Google Drive miliknya dan dibaca Claude untuk mengisi catatanmu. Kalau PDF-nya pakai password, kasih tahu Innamul.':'File tersimpan di Google Drive kamu dan dibaca Claude untuk mengisi catatanmu.';
 }
 function drawKfHist(){var h=KF.hist||[];
@@ -4154,11 +4156,32 @@ function drawKfHist(){var h=KF.hist||[];
     return '<div class="item"><div class="mid"><div class="t nt">'+esc(f.name)+'</div><div class="s">'+dshort(y)+'</div></div><div class="xbadge '+(f.done?'grn':'mut')+'">'+(f.done?'Selesai':'Menunggu')+'</div></div>'}).join('')+'</div>':''}
 function kfB64(blob){return new Promise(function(ok,no){var r=new FileReader();r.onload=function(){ok(String(r.result).split(',')[1]||'')};r.onerror=function(){no('File tidak bisa dibaca')};r.readAsDataURL(blob)})}
 function kfPost(name,blob,cid){return kfB64(blob).then(function(data){return call('sendFile',{cid:cid,name:name,data:data})})}
-$('kfFile').addEventListener('change',function(){
+function kfAdd(files){
   if(KF.items.length&&KF.items.every(function(i){return i.st==='done'}))KF.items=[];
-  Array.prototype.forEach.call(this.files||[],function(f){var e=!KF_EXT.test(f.name)?'Jenis file ini tidak bisa dikirim':f.size>KF_MAX?'Terlalu besar, maksimal 10 MB':!f.size?'File ini kosong':'';
+  Array.prototype.forEach.call(files||[],function(f){var e=!KF_EXT.test(f.name)?'Jenis file ini tidak bisa dikirim':f.size>KF_MAX?'Terlalu besar, maksimal 10 MB':!f.size?'File ini kosong':'';
     KF.items.push({file:f,name:f.name,cid:newId(),st:e?'bad':'wait',err:e})});
-  this.value='';drawKirim()});
+  drawKirim()}
+$('kfFile').addEventListener('change',function(){var l=Array.prototype.slice.call(this.files||[]);this.value='';kfAdd(l)});
+/* Tempel: a copied picture becomes a file, copied text (e.g. a table) goes into Catatan */
+function kfPasteName(type){var d=new Date(),p=function(n){return ('0'+n).slice(-2)},x={'image/jpeg':'jpg','application/pdf':'pdf'}[type]||String(type).split('/')[1]||'png';
+  KF.pn=(KF.pn||0)+1;return 'Tempel '+p(d.getHours())+'.'+p(d.getMinutes())+' ('+KF.pn+').'+x}
+function kfPasteText(t){t=String(t||'').trim();if(!t)return false;var n=$('kfNote');n.value=(n.value.trim()?n.value.replace(/\s+$/,'')+'\n\n':'')+t;drawKirim();return true}
+function kfPasteFail(){toast('Tidak ada gambar atau teks yang bisa ditempel',true)}
+$('kfPaste').onclick=function(){if(KF.busy)return;
+  if(!navigator.clipboard||!navigator.clipboard.read){toast('Tempel tidak didukung di sini. Pakai Pilih file.',true);return}
+  navigator.clipboard.read().then(function(items){return Promise.all(items.map(function(it){
+      var ty=it.types.filter(function(t){return /^image\/(png|jpe?g|webp|heic|heif)$/.test(t)||t==='application/pdf'})[0];
+      if(ty)return it.getType(ty).then(function(b){return {f:new File([b],kfPasteName(ty),{type:ty})}});
+      if(it.types.indexOf('text/plain')>=0)return it.getType('text/plain').then(function(b){return b.text()}).then(function(t){return {t:t}});
+      return {}}))})
+    .then(function(r){var f=r.filter(function(x){return x.f}).map(function(x){return x.f}),t=r.map(function(x){return x.t||''}).filter(String).join('\n');
+      if(f.length)kfAdd(f);if(!kfPasteText(t)&&!f.length)kfPasteFail()}).catch(kfPasteFail)};
+document.addEventListener('paste',function(e){ // Ctrl+V anywhere on this page
+  if(KF.busy||!$('kirim').classList.contains('on')||document.querySelector('.sheet.on')||!e.clipboardData)return;
+  var f=Array.prototype.slice.call(e.clipboardData.files||[]);
+  if(f.length){e.preventDefault();kfAdd(f.map(function(x){return /^image\.\w+$/i.test(x.name)||!x.name?new File([x],kfPasteName(x.type),{type:x.type}):x}));return}
+  if(e.target===$('kfNote'))return; // normal paste into the note
+  if(kfPasteText(e.clipboardData.getData('text/plain')))e.preventDefault()});
 $('kfNote').addEventListener('input',drawKirim);
 $('kfList').addEventListener('click',function(e){var b=e.target.closest('[data-kfx]');if(!b||KF.busy)return;KF.items.splice(+b.dataset.kfx,1);drawKirim()});
 $('kfSend').onclick=function(){
@@ -4173,7 +4196,7 @@ $('kfSend').onclick=function(){
 /* ======================= pull down to refresh + automatic update check =======================
    Pull down at the top of a main screen: fetches the newest numbers, and if a new version of the
    app was uploaded to GitHub it reloads into it. Opening the app also checks for a new version. */
-var BUILD='20261228-2030';
+var BUILD='20261228-2310';
 function checkUpdate(){
   if(kfOpenWork())return Promise.resolve(false); // a reload would drop files picked but not sent yet
   if(IN_GOOGLE||LOCAL_DEV||!/^https:/.test(location.protocol))return Promise.resolve(false);
