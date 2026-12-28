@@ -1034,6 +1034,25 @@ input,textarea{caret-color:var(--accent)}
 :root .st{font-size:12px;padding:4px 9px}
 :root .pl .r span{font-size:14px;letter-spacing:-.3px}
 /* ===== expiry tracker (Dec 2026) ===== */
+/* Kirim file (Dec 2026) */
+:root .kfpick{position:relative;display:flex;align-items:center;gap:14px;margin:14px 16px 0;padding:14px 16px;min-height:72px;border-radius:22px;background:var(--card);cursor:pointer}
+:root .kfpick:active{opacity:.75}
+:root .kfpick:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+:root .kfpick .kfi{color:var(--accent);display:grid;place-items:center}
+:root .kfpick .kfi svg{width:28px;height:28px}
+:root .kfpick b{display:block;font-size:17px;font-weight:600}
+:root .kfpick small{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+:root .kfpick input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+:root #kfList{margin-top:12px}
+:root #kirim .item .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+:root #kirim .item .mid{min-width:0}
+:root #kirim .item .s.bad{color:var(--red)}:root #kirim .item .s.ok{color:var(--green)}
+:root .kfx{flex:none;width:44px;height:44px;margin-right:-10px;background:none;border:0;color:var(--muted);display:grid;place-items:center}
+:root .kfx svg{width:18px;height:18px}
+:root .kfnote{margin:12px 16px 0}
+:root .kfnote textarea{width:100%;box-sizing:border-box;border:0;background:var(--card);border-radius:22px;padding:14px 16px;font-size:16px;line-height:1.4;font-family:inherit;color:var(--ink);resize:none}
+:root .kfnote textarea::placeholder{color:var(--muted)}
+:root #kfSend:disabled{opacity:.4}
 :root .shortrow{grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
 :root .shortrow button{font-size:11.5px;white-space:nowrap;letter-spacing:-.1px}
 :root .shortrow span{width:52px;height:52px}
@@ -1383,6 +1402,17 @@ html.night:root .pl.v2 .bar i:not(.over):not(.warn){background:var(--g-bar)}
   <div class="btns" style="padding-top:4px"><button class="black" data-xpnew>+ Tambah barang</button></div>
   <div class="seg" id="xpSeg" role="group" aria-label="Punya siapa"></div>
   <div id="xpBody"></div>
+</section>
+
+<!-- KIRIM FILE (Dec 2026) -->
+<section class="screen" id="kirim">
+  <div class="title"><button class="round" data-go="wallet" aria-label="Kembali">‹</button><div><h1 style="font-size:26px">Kirim file</h1><p>Mutasi bank, screenshot, atau struk</p></div></div>
+  <label class="kfpick"><span class="kfi"><svg class="li" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></svg></span><span><b>Pilih file atau foto</b><small>PDF, foto, Excel, CSV · maks 10 MB</small></span><input type="file" id="kfFile" multiple accept="image/*,application/pdf,.pdf,.csv,.txt,.xls,.xlsx"></label>
+  <div class="list" id="kfList" hidden></div>
+  <div class="kfnote"><textarea id="kfNote" rows="3" maxlength="4000" aria-label="Catatan" placeholder="Catatan (boleh kosong), misalnya: transfer 50rb itu buat beli sayur"></textarea></div>
+  <div class="btns"><button class="black" id="kfSend" disabled>Kirim</button></div>
+  <div class="foot" id="kfFoot"></div>
+  <div id="kfHist"></div>
 </section>
 
 <!-- RENCANA BELI (Dec 2026) -->
@@ -2174,6 +2204,7 @@ function renderWallet(){
   var sc=[];if(S.card)sc.push('<button data-go="card"><span><svg class="li" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/></svg></span>Kartu kredit</button>');if(S.flexi)sc.push('<button data-go="flexi"><span><svg class="li" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg></span>Flexi</button>');
   if(fx.length)sc.push('<button data-fxjump><span><svg class="li" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.6 5.7 3.6 9s-1.1 6.3-3.6 9c-2.5-2.7-3.6-5.7-3.6-9S9.5 5.7 12 3z"/></svg></span>Mata uang</button>');
   if(myIdrWallets().length>1)sc.unshift('<button data-recon><span><svg class="li" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span>Cek saldo</button>'); // 21 Dec: check every balance in one go
+  if(!IN_GOOGLE)sc.push('<button data-kirim><span><svg class="li" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></svg></span>Kirim file</button>'); // Dec 2026; not in the public demo (no Drive there)
   // only things with no other way in (18 Oct): new wallet = "+ Dompet" at the top, transfer = the big +
   $('walletShort').innerHTML=sc.join('');$('walletShort').style.display=sc.length?'':'none';
   $('cardRow').innerHTML=S.card?'<div class="sec"><h2>Kartu kredit</h2></div><div class="list"><button class="item" data-go="card"><div class="ico wl">'+wIcon({name:S.card.name,icon:'💳'})+'</div><div class="mid"><div class="t">'+esc(S.card.name)+'</div><div class="s">Tagihan berikutnya ±'+short(S.card.next_bill)+'</div></div><div class="amt red">'+short(S.card.balance)+'</div>'+GO+'</button></div>':'';
@@ -2236,7 +2267,7 @@ function renderFlexi(){
 }
 
 /* ======================= navigation & sheets ======================= */
-function go(id){if(id==='home'&&!$('home').classList.contains('on'))setTimeout(playIntro,0);document.querySelectorAll('.screen').forEach(function(s){s.classList.toggle('on',s.id===id)});var tab=(id==='card'||id==='flexi')?'wallet':(id==='all'||id==='review'||id==='calendar'||id==='expiry'?'home':(id==='wish'?'save':id));
+function go(id){if(id==='home'&&!$('home').classList.contains('on'))setTimeout(playIntro,0);document.querySelectorAll('.screen').forEach(function(s){s.classList.toggle('on',s.id===id)});var tab=(id==='card'||id==='flexi'||id==='kirim')?'wallet':(id==='all'||id==='review'||id==='calendar'||id==='expiry'?'home':(id==='wish'?'save':id));
   document.querySelectorAll('.nav [data-go]').forEach(function(b){b.dataset.go===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});$('appView').scrollTop=0}
 function openSheet(id){if(id==='add')document.body.classList.add('add-open');document.querySelectorAll('.sheet.on').forEach(function(s){if(!$(id).classList.contains('stack'))s.classList.remove('on')});$(id).classList.add('on');document.body.classList.add('sheet-open')}
 function closeAll(){if(document.body.classList.contains('add-open'))setTimeout(function(){if(!$('add').classList.contains('on'))document.body.classList.remove('add-open')},140);document.querySelectorAll('.sheet').forEach(function(s){s.classList.remove('on')});document.body.classList.remove('sheet-open')}
@@ -3298,6 +3329,7 @@ document.addEventListener('click',function(e){
   if(t.closest('[data-shared]')){dtOpen('Antara kita',($('sharedBox').innerHTML.replace(/<div class="sec">[\s\S]*?<\/div>/,'')||'<div class="empty">Belum ada catatan bersama.</div>')+'<div class="foot">Uang belanja, minta ganti, dan ganti uang di antara kalian berdua.</div>');return}
   if(t.closest('[data-cal]')){openCal();return}
   if(t.closest('[data-xp]')){openXp();return}
+  if(t.closest('[data-kirim]')){openKirim();return}
   if(t.closest('[data-wish]')){openWish();return}
   if((g=t.closest('[data-wurl]'))){var wu=g.dataset.wurl;if(/^https?:\/\//.test(wu))window.open(wu,'_blank','noopener');return}
   if((g=t.closest('[data-wi]'))){var wid=g.dataset.wi;g.classList.add('tap');setTimeout(function(){g.classList.remove('tap')},420);setTimeout(function(){openWishItem(wid)},110);return}
@@ -3687,7 +3719,7 @@ var EN={
 'Barang muncul di Beranda mulai 3 hari sebelum kedaluwarsa. Ketuk barang untuk menandai terpakai atau dibuang.':'Items show on Home from 3 days before they expire. Tap an item to mark it used or thrown away.',
 'Untuk barang yang sudah ada di rumah. Belanja baru? Tambahkan saat mencatat pengeluaran.':'For things already at home. New shopping? Add items when you record the expense.',
 /* Dec 2026: Rencana beli */
-'Rencana beli':'Planned buys','Cicilan kartu kredit ikut otomatis dari Kartu kredit (dihitung per tanggal cetak tagihan). Ketuk untuk membuka kartunya.':'Credit card instalments come from the Credit card page automatically (counted per statement date). Tap to open the card.','Sedang dicicil':'Paying off','Sedang dicicil: ':'Paying off: ','Sedang dicicil:':'Paying off:','Berikutnya:':'Next:','Catat lagi':'Add again','Tag teman untuk bagian teman, titipan, atau dibayarin.':'Tag a friend to split, hold their money, or log a treat.','Cicilan dihitung dari tanggal beli: bayaran pertama bulan berikutnya (perkiraan).':'Instalments count from the buy date: first payment the next month (estimate).','Kapan beli':'When to buy','Uang dari':'Money from','Belum ditentukan':'Not decided','Pos bulanan':'Monthly pos','Tabungan':'Savings','Gajian berikutnya':'Next payday','Belum tahu':'Not sure yet','Beli':'Buy','Pos lain':'Other pos','Berikutnya: ':'Next: ','🛍️ Rencana beli':'🛍️ Planned buys','Barang yang mau dibeli · dilihat berdua':'Things we plan to buy · shared by both of you',
+'Kirim file':'Send files','Mutasi bank, screenshot, atau struk':'Bank statements, screenshots or receipts','Pilih file atau foto':'Choose files or photos','PDF, foto, Excel, CSV · maks 10 MB':'PDF, photos, Excel, CSV · max 10 MB','Catatan (boleh kosong), misalnya: transfer 50rb itu buat beli sayur':'Note (optional), e.g. the 50k transfer was for vegetables','Kirim':'Send','Mengirim…':'Sending…','Terkirim':'Sent','Sudah dikirim':'Already sent','Menunggu':'Waiting','Belum semua terkirim':'Not everything was sent','Hapus dari daftar':'Remove from list','Jenis file ini tidak bisa dikirim':'This file type can’t be sent','Terlalu besar, maksimal 10 MB':'Too big, 10 MB at most','File ini kosong':'This file is empty','File tidak bisa dibaca':'Can’t read this file','Batas kiriman hari ini sudah habis. Coba lagi besok.':'Today’s limit is used up. Try again tomorrow.','File tersimpan di Google Drive kamu dan dibaca Claude untuk mengisi catatanmu.':'Files are kept in your Google Drive and read by Claude to fill in your entries.','File kamu tidak muncul di aplikasi Innamul, tapi tersimpan di Google Drive miliknya dan dibaca Claude untuk mengisi catatanmu. Kalau PDF-nya pakai password, kasih tahu Innamul.':'Your files don’t show in Innamul’s app, but they are kept in Innamul’s Google Drive and read by Claude to fill in your entries. If a PDF has a password, tell Innamul.','Rencana beli':'Planned buys','Cicilan kartu kredit ikut otomatis dari Kartu kredit (dihitung per tanggal cetak tagihan). Ketuk untuk membuka kartunya.':'Credit card instalments come from the Credit card page automatically (counted per statement date). Tap to open the card.','Sedang dicicil':'Paying off','Sedang dicicil: ':'Paying off: ','Sedang dicicil:':'Paying off:','Berikutnya:':'Next:','Catat lagi':'Add again','Tag teman untuk bagian teman, titipan, atau dibayarin.':'Tag a friend to split, hold their money, or log a treat.','Cicilan dihitung dari tanggal beli: bayaran pertama bulan berikutnya (perkiraan).':'Instalments count from the buy date: first payment the next month (estimate).','Kapan beli':'When to buy','Uang dari':'Money from','Belum ditentukan':'Not decided','Pos bulanan':'Monthly pos','Tabungan':'Savings','Gajian berikutnya':'Next payday','Belum tahu':'Not sure yet','Beli':'Buy','Pos lain':'Other pos','Berikutnya: ':'Next: ','🛍️ Rencana beli':'🛍️ Planned buys','Barang yang mau dibeli · dilihat berdua':'Things we plan to buy · shared by both of you',
 'Tempel link (atau teks share) dari Tokopedia, Shopee, atau TikTok Shop':'Paste a link (or share text) from Tokopedia, Shopee or TikTok Shop','Link toko':'Shop link',
 '📋 Tempel':'📋 Paste','↻ Ambil harga':'↻ Get price','Buka di toko ↗':'Open in shop ↗','Harga':'Price','Misal: Stroller':'e.g. Stroller','Misal: warna abu, tunggu promo 12.12':'e.g. grey, wait for the 12.12 sale',
 'Rahasia':'Secret','hanya kamu yang bisa lihat (misal: kado)':'only you can see it (e.g. a gift)','Cara bayar':'How to pay',
@@ -3723,6 +3755,7 @@ var EN_RULES=[
   /* 21 Dec 2026: new look + UX */
   [/^Ke (?!mana)(.+)$/,'To $1'],[/^\+(\d+) pos lainnya ›$/,'+$1 more pos ›'],[/^(\d+) dompet disesuaikan$/,'$1 wallets adjusted'],[/^(\d+) cocok · (\d+) dilewati$/,'$1 match · $2 skipped'],
   [/ · geser ([+−-])/,' · moved $1'],[/ · lewat Rp /,' · over Rp '],
+  [/^Kirim 1 file$/,'Send 1 file'],[/^Kirim (\d+) file$/,'Send $1 files'],
   /* Dec 2026: Rencana beli */
   [/^Masuk cicilan (.+?): (\d+)× Rp (\S+), mulai tagihan (.+)$/,'Added to $1 instalments: $2× Rp $3, from the $4 statement'],
   [/^Cicilan (\d+) dari (\d+)/,'Instalment $1 of $2'],[/^sisa (\S+)$/,'$1 left'],[/^💳 Cicilan (\d+) dari (\d+) sudah lewat · sisa (\d+)× Rp (\S+) = Rp (\S+) \(perkiraan, dari tanggal beli\)$/,'💳 $1 of $2 instalments done · $3× Rp $4 = Rp $5 left (estimate, from the buy date)'],
@@ -4097,11 +4130,52 @@ function rvPagerInit(){var pg=$('rvPager');if(!pg)return;var ps=pg.children;
 function rvShowSel(){var el=$('rvSel'),v=$('appView');if(!el||!v)return;var r=el.getBoundingClientRect();if(r.top>innerHeight*.62)v.scrollTo({top:v.scrollTop+r.top-innerHeight*.38,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
 document.addEventListener('change',function(e){var s=e.target.closest&&e.target.closest('[data-rvsel]');if(!s)return;RV[s.dataset.rvsel]=s.value;RV.cat='';RV.day=null;drawReview()});
 
+/* ======================= Kirim file (Dec 2026) =======================
+   Statements, screenshots and receipts go to a private Drive folder per person; Claude reads them later.
+   One file per request, each with its own cid, so "Kirim lagi" after a lost answer never saves a file twice. */
+var KF={items:[],busy:false,hist:null,note:{cid:'',text:''}},KF_MAX=10*1024*1024,KF_EXT=/\.(pdf|jpe?g|png|heic|heif|webp|csv|txt|xlsx?)$/i;
+function openKirim(){closeAll();go('kirim');drawKirim();kfLoad()}
+function kfLoad(){call('myFiles').then(function(r){KF.hist=r.files||[];drawKfHist()}).catch(function(){})}
+function kfWait(){return KF.items.filter(function(i){return i.st==='wait'||i.st==='retry'})}
+function kfOpenWork(){return KF.busy||kfWait().length>0||!!$('kfNote').value.trim()}
+function kfSize(n){return n<1048576?Math.max(1,Math.round(n/1024))+' KB':(n/1048576).toFixed(1).replace('.',',')+' MB'}
+function drawKirim(){
+  $('kfList').hidden=!KF.items.length;
+  $('kfList').innerHTML=KF.items.map(function(it,i){var bad=it.st==='bad'||it.st==='retry';
+    return '<div class="item"><div class="mid"><div class="t nt">'+esc(it.name)+'</div><div class="s'+(bad?' bad':it.st==='done'?' ok':'')+'">'+(it.st==='done'?'Terkirim':it.st==='send'?'Mengirim…':bad?esc(it.err):kfSize(it.file.size))+'</div></div>'+
+      (KF.busy||it.st==='done'?'':'<button class="kfx" data-kfx="'+i+'" aria-label="Hapus dari daftar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>')+'</div>'}).join('');
+  var n=kfWait().length;$('kfSend').disabled=KF.busy||(!n&&!$('kfNote').value.trim());
+  $('kfSend').textContent=KF.busy?'Mengirim…':n?'Kirim '+n+' file':'Kirim';
+  $('kfFile').disabled=$('kfNote').disabled=KF.busy;
+  $('kfFoot').textContent=S&&S.me==='putri'?'File kamu tidak muncul di aplikasi Innamul, tapi tersimpan di Google Drive miliknya dan dibaca Claude untuk mengisi catatanmu. Kalau PDF-nya pakai password, kasih tahu Innamul.':'File tersimpan di Google Drive kamu dan dibaca Claude untuk mengisi catatanmu.';
+}
+function drawKfHist(){var h=KF.hist||[];
+  $('kfHist').innerHTML=h.length?'<div class="sec"><h2>Sudah dikirim</h2></div><div class="list">'+h.map(function(f){var d=new Date(f.at),y=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+    return '<div class="item"><div class="mid"><div class="t nt">'+esc(f.name)+'</div><div class="s">'+dshort(y)+'</div></div><div class="xbadge '+(f.done?'grn':'mut')+'">'+(f.done?'Selesai':'Menunggu')+'</div></div>'}).join('')+'</div>':''}
+function kfB64(blob){return new Promise(function(ok,no){var r=new FileReader();r.onload=function(){ok(String(r.result).split(',')[1]||'')};r.onerror=function(){no('File tidak bisa dibaca')};r.readAsDataURL(blob)})}
+function kfPost(name,blob,cid){return kfB64(blob).then(function(data){return call('sendFile',{cid:cid,name:name,data:data})})}
+$('kfFile').addEventListener('change',function(){
+  if(KF.items.length&&KF.items.every(function(i){return i.st==='done'}))KF.items=[];
+  Array.prototype.forEach.call(this.files||[],function(f){var e=!KF_EXT.test(f.name)?'Jenis file ini tidak bisa dikirim':f.size>KF_MAX?'Terlalu besar, maksimal 10 MB':!f.size?'File ini kosong':'';
+    KF.items.push({file:f,name:f.name,cid:newId(),st:e?'bad':'wait',err:e})});
+  this.value='';drawKirim()});
+$('kfNote').addEventListener('input',drawKirim);
+$('kfList').addEventListener('click',function(e){var b=e.target.closest('[data-kfx]');if(!b||KF.busy)return;KF.items.splice(+b.dataset.kfx,1);drawKirim()});
+$('kfSend').onclick=function(){
+  if(KF.busy)return;var q=kfWait(),text=$('kfNote').value.trim(),fail='',sent=0,p=Promise.resolve();
+  if(!q.length&&!text)return;KF.busy=true;drawKirim();
+  q.forEach(function(it){p=p.then(function(){it.st='send';drawKirim();
+    return kfPost(it.name,it.file,it.cid).then(function(){it.st='done';sent++},function(e){fail=String(e||'Gagal');it.st='retry';it.err=fail}).then(drawKirim)})});
+  if(text)p=p.then(function(){if(KF.note.text!==text)KF.note={cid:newId(),text:text};
+    return kfPost('catatan.txt',new Blob([text],{type:'text/plain'}),KF.note.cid).then(function(){sent++;$('kfNote').value='';KF.note={cid:'',text:''}},function(e){fail=String(e||'Gagal')})});
+  p.then(function(){KF.busy=false;drawKirim();toast(fail?'Belum semua terkirim':'Terkirim',!!fail);if(sent)kfLoad()})};
+
 /* ======================= pull down to refresh + automatic update check =======================
    Pull down at the top of a main screen: fetches the newest numbers, and if a new version of the
    app was uploaded to GitHub it reloads into it. Opening the app also checks for a new version. */
-var BUILD='20261224-2239';
+var BUILD='20261228-2030';
 function checkUpdate(){
+  if(kfOpenWork())return Promise.resolve(false); // a reload would drop files picked but not sent yet
   if(IN_GOOGLE||LOCAL_DEV||!/^https:/.test(location.protocol))return Promise.resolve(false);
   return fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
     var m=t.match(/var BUILD='([^']+)'/); if(!m||m[1]===BUILD||m[1]==='__BUILD__')return false;
