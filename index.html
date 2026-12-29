@@ -580,6 +580,8 @@ img.fl{width:62%;height:62%;object-fit:contain;display:block;pointer-events:none
 :root .sbar .round{background:var(--fill);border:0;color:var(--ink)}
 :root .round{background:var(--card);border:0}
 :root .tag{background:var(--acc-soft);color:var(--accent);border-radius:999px}
+:root .tag.quiet{background:rgba(127,127,135,.2);color:var(--ink)}
+.sbtn{display:flex;flex-direction:column;gap:6px;align-items:stretch;text-align:center}
 :root .tag.warn{background:rgba(255,149,0,.16);color:var(--orange)}
 :root .st{border-radius:999px;font-size:13px;font-weight:600}
 :root .st.ok,:root .pl .r .st.ok{background:rgba(52,199,89,.16);color:var(--green)}
@@ -1944,7 +1946,22 @@ function redrawPages(){if($('all').classList.contains('on'))drawAll();if($('revi
 function undoToast(msg,fn){var t=$('toast');t.innerHTML='';t.appendChild(document.createTextNode(msg+' '));var b=document.createElement('button');b.type='button';b.className='tundo';b.textContent='Urungkan';
   b.onclick=function(){t.className='toast';fn()};t.appendChild(b);t.className='toast on act';clearTimeout(t._t);t._t=setTimeout(function(){t.className='toast'},5000)}
 function quickPaid(planId){var p=mySide().filter(function(x){return x.id===planId})[0];if(!p)return;p.paid=!p.paid;enqueue('togglePaid',{plan_id:planId,paid:p.paid});render()}
-function quickSettle(id){(S.shared||[]).forEach(function(x){if(x.id===id)x.settled=true});enqueue('settle',{id:id});render();toast('Ditandai impas')}
+function quickSettle(id){(S.shared||[]).forEach(function(x){if(x.id===id)x.settled=true});enqueue('settle',{id:id});render();sharedRedraw();toast('Ditandai impas')}
+/* Arsip (29 Dec 2026): payback requests I won't ask for: out of Antara kita, kept in their own list */
+function sharedHtml(){var n=(S.archive||[]).length;
+  return ($('sharedBox').innerHTML.replace(/<div class="sec">[\s\S]*?<\/div>/,'')||'<div class="empty">Belum ada catatan bersama.</div>')+
+    (n?'<div class="list" style="margin-top:14px"><button class="item" data-arsip><div class="mid"><div class="t">Arsip</div><div class="s">Tidak ditagih</div></div><div class="amt">'+n+'</div>'+GO+'</button></div>':'')+
+    '<div class="foot">Uang belanja, minta ganti, dan ganti uang di antara kalian berdua.</div>'}
+function arsipHtml(){var a=S.archive||[],tot=a.reduce(function(s,x){return s+x.amount},0);
+  return a.length?'<div class="list" style="margin-bottom:14px"><div class="item"><div class="mid"><div class="t">Total arsip</div></div><div class="amt">Rp '+rp(tot)+'</div></div></div><div class="list">'+a.map(function(x){
+    return '<div class="item"><div class="mid"><div class="t">'+esc(x.label)+(x.note?' · <span class="nt">'+esc(x.note)+'</span>':'')+'</div><div class="s">'+dshort(x.date)+' · '+rp(x.amount)+'</div></div><button class="tag quiet" data-unarsip="'+esc(x.id)+'">Kembalikan</button></div>'}).join('')+'</div><div class="foot">Tidak ditagih dan tidak dihitung di Antara kita. Hanya kamu yang melihat daftar ini.</div>':'<div class="empty">Arsip kosong.</div>'}
+/* the open detail sheet is plain html: rebuild it (and the page under it) after a change */
+function sharedRedraw(){dtStack.forEach(function(p){if(p.t==='Antara kita')p.h=sharedHtml()});if(!$('detail').classList.contains('on'))return;
+  var t=$('dtTitle').textContent;if(t==='Antara kita')$('dtBody').innerHTML=sharedHtml();else if(t==='Arsip')$('dtBody').innerHTML=arsipHtml()}
+function arsipMove(id,on){var from=on?'shared':'archive',to=on?'archive':'shared',x=(S[from]||[]).filter(function(y){return y.id===id})[0];if(!x)return;
+  S[from]=S[from].filter(function(y){return y!==x});x.settled=on;S[to]=(S[to]||[]).concat(x).sort(function(a,b){return on?b.date.localeCompare(a.date):a.date.localeCompare(b.date)});
+  (S.recent||[]).concat(S.cycleEntries||[]).forEach(function(e){if(e.id===id){e.settled=on;e.archived=on}});
+  enqueue(on?'archive':'unarchive',{id:id});render();sharedRedraw();toast(on?'Masuk arsip':'Kembali ke Antara kita')}
 
 /* ======================= login ======================= */
 var who=null;
@@ -2036,7 +2053,7 @@ var rg=function(r,pct,cls){var c=2*Math.PI*r,p=Math.max(0,pct);return '<circle c
     if(x.category_id==='uang_belanja_istri'){return '<div class="item dark"><div class="ico">💸</div><div class="mid"><div class="t">'+(me?'Uang belanja ke '+esc(partner):'Uang belanja dari suami')+'</div><div class="s">'+rp(x.amount)+' · '+dshort(x.date)+'</div></div><span class="tag">'+(me?'Terkirim':'Diterima')+'</span></div>'}
     if(x.category_id==='ganti_ke_suami'){return '<div class="item"><div class="ico">↩︎</div><div class="mid"><div class="t">'+(me?esc(partner)+' mengganti uang':'Ganti uang ke suami')+'</div><div class="s">'+rp(x.amount)+' · '+dshort(x.date)+'</div></div><span class="tag">Impas</span></div>'}
     var who=mine?('Minta ganti ke '+esc(partner)):(esc(partner)+' minta diganti');
-    return '<div class="item"><div class="ico">🧾</div><div class="mid"><div class="t">'+esc(x.label)+(mine&&x.note?' · <span class="nt">'+esc(x.note)+'</span>':'')+'</div><div class="s">'+who+' · '+rp(x.amount)+'</div></div>'+(x.settled?'<span class="tag">Impas</span>':'<button class="tag warn" data-settle="'+x.id+'">Tandai impas</button>')+'</div>';
+    return '<div class="item"><div class="ico">🧾</div><div class="mid"><div class="t">'+esc(x.label)+(mine&&x.note?' · <span class="nt">'+esc(x.note)+'</span>':'')+'</div><div class="s">'+rp(x.amount)+' · '+who+'</div></div>'+(x.settled?'<span class="tag">Impas</span>':'<div class="sbtn"><button class="tag warn" data-settle="'+x.id+'">Tandai impas</button>'+(mine&&S.archive?'<button class="tag quiet" data-toarsip="'+x.id+'">Arsipkan</button>':'')+'</div>')+'</div>';
   }).join('')+'</div>':'';
   // recent
   var rec=(S.recent||[]).slice(0,8);
@@ -3328,7 +3345,10 @@ document.addEventListener('click',function(e){
   if(!t.closest('.eye')&&(g=t.closest('[data-detail]'))){var dk=g.dataset.detail;if(dk==='hero')openHeroDetail();else if(dk==='today')openTodayDetail();else if(dk==='real')openRealDetail();else if(dk==='wt')openWalletTotal();else if(dk==='pots')openPotTotal();return}
   if((g=t.closest('[data-posd]'))){openPosDetail(g.dataset.posd);return}
   if(t.closest('[data-inact]')){showInact=!showInact;renderWallet();return}
-  if(t.closest('[data-shared]')){dtOpen('Antara kita',($('sharedBox').innerHTML.replace(/<div class="sec">[\s\S]*?<\/div>/,'')||'<div class="empty">Belum ada catatan bersama.</div>')+'<div class="foot">Uang belanja, minta ganti, dan ganti uang di antara kalian berdua.</div>');return}
+  if(t.closest('[data-shared]')){dtOpen('Antara kita',sharedHtml());return}
+  if(t.closest('[data-arsip]')){dtOpen('Arsip',arsipHtml());return}
+  if((g=t.closest('[data-unarsip]'))){arsipMove(g.dataset.unarsip,false);return}
+  if((g=t.closest('[data-toarsip]'))){arsipMove(g.dataset.toarsip,true);return}
   if(t.closest('[data-cal]')){openCal();return}
   if(t.closest('[data-xp]')){openXp();return}
   if(t.closest('[data-kirim]')){openKirim();return}
@@ -3476,7 +3496,7 @@ function openTx(id){var e=(S.recent||[]).concat(S.cycleEntries||[],HIST?HIST.ent
   var b=mySide().filter(function(p){return p.id===e.plan_id})[0];
   var rows=[['Catatan',e.note||'–'],['Pos',b?b.name:'–']];if(e.with_people)rows.push(['Dengan',e.with_people]);if(e.friend_share)rows.push(e.type==='income'?['Titipan teman','Ya · tidak dihitung pemasukan']:['Bagian teman','Rp '+rp(e.friend_share)+' · bagianmu Rp '+rp(e.amount-e.friend_share)]);
   var xpE=(S.items||[]).filter(function(x){return x.entry_id&&x.entry_id===e.id});if(xpE.length)rows.push(['Kedaluwarsa',xpE.map(function(x){return x.name+' ('+dshort(x.expires)+(x.status==='used'?' ✓':x.status==='thrown'?' 🗑':'')+')'}).join(', ')]);
-  if(e.with_partner)rows.push(['Bareng pasangan','Ya']); if(e.ask_payback)rows.push(['Minta ganti',e.settled?'Impas':'Belum']);
+  if(e.with_partner)rows.push(['Bareng pasangan','Ya']); if(e.ask_payback)rows.push(['Minta ganti',e.archived?'Arsip, tidak ditagih':e.settled?'Impas':'Belum']);
   if(S.me==='innamul')rows.push(['Money Lover',(e.ml||typeLabel(e.type))+' · '+(e.ml_synced?'tersinkron':'menunggu sinkron')]);
   $('txRows').innerHTML=rows.map(function(r){return '<div class="fr"><span>'+r[0]+'</span><span class="ml-auto muted" style="text-align:right">'+esc(r[1])+'</span></div>'}).join('');
   var editable=['expense','income','transfer'].indexOf(e.type)>=0&&!(e.link_id&&e.type==='income');
@@ -3681,7 +3701,7 @@ var EN={
 'Rencana disimpan':'Plan saved','Isi jumlahnya':'Enter the amount','Isi jumlahnya dulu':'Enter the amount first','Menyimpan…':'Saving…','Memuat…':'Loading…',
 'Gagal':'Failed','Tidak tersambung':'Not connected','Tidak ada catatan.':'No entries.','Tidak ditemukan.':'Nothing found.',
 'Belum ada catatan.':'No entries yet.','Belum ada catatan. Ketuk + untuk mulai.':'No entries yet. Tap + to start.','Belum ada pos. Buat di Rencana › Ubah.':'No pots yet. Create them in Plan › Edit.',
-'Antara kita':'Between us','Impas':'Settled','Tandai impas':'Mark settled','Terkirim':'Sent','Diterima':'Received','+ Terima':'+ Receive',
+'Antara kita':'Between us','Arsip':'Archive','Arsipkan':'Archive','Kembalikan':'Move back','Total arsip':'Archive total','Tidak ditagih':'Not asked for','Arsip, tidak ditagih':'Archived, not asked for','Arsip kosong.':'The archive is empty.','Masuk arsip':'Archived','Kembali ke Antara kita':'Back in Between us','Tidak ditagih dan tidak dihitung di Antara kita. Hanya kamu yang melihat daftar ini.':'Not asked for and not counted in Between us. Only you see this list.','Impas':'Settled','Tandai impas':'Mark settled','Terkirim':'Sent','Diterima':'Received','+ Terima':'+ Receive',
 'Uang belanja dari suami':'Household money from husband','Ganti uang ke suami':'Payback to husband','Kirim ke suami':'Send to husband',
 'Pilih dompet untuk uang belanja':'Pick a wallet for the household money','uang belanja':'household money','ganti uang':'payback',
 'Buka Dompet, ketuk dompet tempat uang belanja masuk, lalu "Jadikan dompet utama".':'Open Wallets, tap the wallet the household money goes into, then "Make main wallet".',
@@ -3824,7 +3844,7 @@ var EN_RULES=[
 [/\blunas · sisa Rp\b/g,'paid off · left Rp'],[/\bsekarang Rp\b/g,'now Rp'],[/\bdisimpan di\b/g,'kept at'],[/\btarget Rp\b/g,'target Rp'],
 [/^Sudah ditabung · Rp/,'Saved · Rp'],[/^Sudah dibayar siklus ini: Rp/,'Paid this cycle: Rp'],[/\bdihitung\b/g,'counted'],
 [/^Uang belanja ke\b/,'Household money to'],[/^💸 Kirim uang belanja ke\b/,'💸 Send household money to'],[/^Kirim uang belanja ke\b/,'Send household money to'],
-[/^Minta ganti ke\b/,'Ask payback from'],[/ minta diganti$/,' asks to be paid back'],[/ mengganti uang$/,' paid you back'],[/^Bareng\b/,'With'],
+[/\bMinta ganti ke\b/,'Ask payback from'],[/ minta diganti$/,' asks to be paid back'],[/ mengganti uang$/,' paid you back'],[/^Bareng\b/,'With'],
 [/^Untukmu: pengeluaran "Uang belanja ke ([^"]+)"\. Untuk /,'For you: expense "Household money to $1". For '],
 [/: otomatis jadi pemasukan "Uang belanja dari suami", dia tidak perlu mencatat lagi\./,': it becomes income "Household money from husband" automatically, she doesn’t need to add it.'],
 [/^Untukmu: pengeluaran "Ganti uang ke suami"\. Untuk suami: otomatis tercatat sebagai uang yang kamu ganti\./,'For you: expense "Payback to husband". For your husband: recorded automatically as money you paid back.'],
@@ -4196,7 +4216,7 @@ $('kfSend').onclick=function(){
 /* ======================= pull down to refresh + automatic update check =======================
    Pull down at the top of a main screen: fetches the newest numbers, and if a new version of the
    app was uploaded to GitHub it reloads into it. Opening the app also checks for a new version. */
-var BUILD='20261228-2310';
+var BUILD='20261229-1130';
 function checkUpdate(){
   if(kfOpenWork())return Promise.resolve(false); // a reload would drop files picked but not sent yet
   if(IN_GOOGLE||LOCAL_DEV||!/^https:/.test(location.protocol))return Promise.resolve(false);
